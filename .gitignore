@@ -79,3 +79,6 @@ venv.bak/
 *.db
 *.log
 home-assistant.log*
+
+# Private live-device diagnostics (never commit installation data)
+diagnostics/

@@ -1,0 +1,60 @@
+# IWR/GTW-08 extension — findings and implementation plan
+
+## Scope and evidence status
+
+Goal: support the parameters and signals **actually present** on the owner's heating installation. This report is a source/code inventory, **not a live-device inventory**. The development environment could not establish a TCP connection to the gateway or an SSH connection to the nearby host (both timed out). Therefore **zero registers are currently confirmed present on this installation**. No Modbus write, Home Assistant change or production test was performed. Live results must remain local and private.
+
+The bundled GTW-08 XLSX explicitly says information absent on the HMI will also be absent on the gateway; several entries have minimum-version qualifiers. Any register can additionally be unavailable because of board/zone topology. The report must be updated after a conservative read-only bus inventory.
+
+At analysis time, the fork's `origin/main` and `upstream/main` pointed to the same commit (`d5a46f6`); there were no pre-existing fork-specific code differences to reconcile.
+
+## Source-level coverage
+
+| Source / comparison | Count | Interpretation |
+|---|---:|---|
+| Secondary `register_map.csv` | 886 | 406 marked R, 480 marked R/W; 96 R/W entries marked implemented for writing, 384 marked read-only in integration. |
+| Executable IWR register map, zones 1–12 | 928 | All 886 CSV keys plus 42 code-only definitions; all 928 are holding registers. 927 have at least one configured entity platform; `error_list` has none. 105 register definitions have `writable=True` in code. |
+| Vendor XLSX candidates parsed for zones 1–12 | 1,563 | Includes complete zone bank expansion, schedule blocks, holiday timestamps, hybrid/backup banks and other sections. This is a **candidate** set, not observed availability. |
+| XLSX-only and curated targets absent from code | 685 | Candidate additions (including 372 curated schedule/holiday targets). Some vendor entries need semantic review before entity creation. |
+| Combined read-only diagnostic targets | 1,613 | Deduplicated at register start address and word count. No broad undocumented address scan. |
+
+The full per-register code/CSV comparison is in `register_coverage.csv`; XLSX/source-only targets are in `source_register_gaps.csv`. Both carry `device_availability=unverified` and contain no live values. `python tools/build_register_coverage.py` regenerates them. Some XLSX-only rows use generic keys (`xlsx_s<sheet>_<address>`); a meaningful name, scaling and board applicability require review before product implementation.
+
+## Priority gaps and what already exists
+
+| Priority | Feature | Existing support | Missing or uncertain |
+|---|---|---|---|
+| P0 | Bus/topology verification | Device/board, zone and hybrid-status registers in code; coordinator serializes its own requests. | Actual active boards, zones, feature availability, firmware-dependent registers and gateway tolerance to a second client are unverified. Read-only diagnostic and private classification required. |
+| P1 | Holiday mode | Per-zone holiday room setpoint (read) and DHW holiday setpoint (read/write entity); control-mode enum includes holiday. | Vendor XLSX zone-bank registers 971/974 (start/end; 3 words each) and 978 (temporary-mode end) have no code entities. Six-byte timestamp encoding and UI workflow need verification. Holiday setpoint alone is not a full holiday mode. |
+| P1 | Heating programs | Per-zone selected program at 688 is a sensor. | Three heating programs plus cooling program: vendor XLSX starts 689/759/829/899, seven 10-word day blocks each, per active zone. Read/parse format and a coherent schedule UI are missing. Do not write opaque schedules until format and safe transaction behavior are proven. |
+| P1 | Heating curves | Zone slope 674, footpoint 675 and night footpoint 676 are read as sensors; buffer slope exists as a number entity. | No zone slope/footpoint controls. Documentation's R/W flag alone is insufficient: prove presence, ranges, resolution and effects on the installed zone controller before enabling writes. |
+| P1 | Domestic hot water | Several comfort/reduced/holiday/anti-legionella setpoints and hysteresis number entities; DHW enabled and Eco/Comfort state/selection partly exposed. | Vendor XLSX registers 477/478 for minimum heating and maximum DHW production time are missing; schedule editing and complete mode management are missing. Distinguish ordinary DHW controls from legionella protection and installer settings. |
+| P1 | Hybrid mode and energy prices | Instantaneous hybrid COP and threshold are read; one DHW Eco/Comfort select exists. | Vendor XLSX appliance registers 464–472 and 484–486, and backup bank 9221–9229 and 9232–9234, are absent from code/CSV. Includes mode, high/low electricity tariff, fossil-fuel price, CO₂ factors and boiler efficiency. Precise price registers have a minimum-version qualifier. Determine which bank controls the actual hybrid controller; avoid mirrored or contradictory writes. |
+| P1 | Bivalence / backup | Hybrid COP diagnostics present. | Vendor register 487 (outdoor temperature above which backup is blocked), 488 (backup-stage delay), 482 (backup type), and 472/9229 (primary-energy COP threshold) are absent. These are **not interchangeable** with a generic bivalence temperature. Verify the unit's control strategy and document exact semantics before any control entity. |
+| P2 | Remaining readable signals | Broad existing sensor coverage; only `error_list` lacks an entity in the executable map. | 685 source-only candidates require deduplication, semantic review, availability filtering and entity grouping. Exclude absent boards/zones and unsafe commissioning parameters. |
+
+### Existing safety/design issues to address before write expansion
+
+- The integration contains an optional raw debug-write service that bypasses the register map; do not enable or use it for this project. A future release should narrow/remove this path or provide a stronger administrative boundary.
+- `async_write_register` validates a `writable` flag and min/max but only logs a read-back mismatch. Future control work needs explicit validation of valid enum values, raw-width overflow, scale/step round-trips, active-zone/board availability, verification failure behavior and rate limits.
+- Existing default polling is 120 seconds. Diagnostic reads must not reuse a running HA coordinator connection or change production polling; one external connection can still conflict with gateways allowing one client, so live probing starts small and stops on transport errors.
+- CSV `rw_spec` is a vendor access claim, not a safety classification. No bulk promotion of the 384 unimplemented R/W entries to controls.
+
+## Ordered implementation milestones
+
+1. **Reachability and private read-only inventory.** From a host with bus access, inspect current HA connection state without changing it. Run `readonly_modbus_probe.py` with explicit host/unit ID, `--execute`, narrow `--match`, `--max-probes` and output under ignored `diagnostics/`. Begin with discovery/zone/hybrid status; one connection, one request at a time, delay >=0.2 s. Stop if HA monitoring degrades. Classify each response as plausible, sentinel, exception or transport error, and retain raw data privately.
+2. **Reconcile installed topology.** Confirm only active zones/boards, cross-check observed values with HA sensors, mark rows in a private copy of the coverage matrix. Repeat ambiguous reads at different operating states. No public raw dump.
+3. **Implement verified read entities.** Prioritize holiday timestamps/mode, schedule decoding, hybrid/prices, backup threshold and DHW timings. Include version gating, unavailable/sentinel handling, units, translations and device grouping. Tests use mock Modbus responses.
+4. **Design user-facing controls from evidence.** For each desired parameter, document access flag, exact register/bank, encoding, allowed values and interaction with local HMI/other controls. Address holiday schedule atomicity and precise/coarse price variants. Do not perform live writes under the current no-write mandate.
+5. **Controlled write phase only after separate authorization.** Add only individually approved controls, with strict bounds, encoding checks, verification/recovery, safe defaults, tests and a private staging procedure. Never use raw debug-write as an implementation shortcut.
+6. **Remaining installed registers.** Add other repeatably readable and useful signals, not every theoretical spreadsheet row; track unsupported features with explicit reasons.
+
+## Read-only tool examples
+
+```text
+python tools/readonly_modbus_probe.py --catalog source-extras --match holiday
+python tools/readonly_modbus_probe.py --catalog all --match hybrid --max-probes 20
+python tools/readonly_modbus_probe.py --execute --host <private-host> --unit-id <unit> --catalog source-extras --match holiday --max-probes 8 --output diagnostics/holiday-<date>.json
+```
+
+The first two commands only print a plan. The third performs **read operations only**; supply the private connection details locally, never in committed files or shared logs. `--max-probes 0` removes the count cap and should only be used after the short batches and connection coexistence are verified.
