@@ -204,8 +204,9 @@ def main() -> int:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf-8") as handle:
         json.dump(report, handle, indent=2)
-    print(f"Saved {len(results)} read results to {args.output}")
-    return 0 if len(results) == len(catalog) else 2
+    successful = sum(row["status"] in ("available", "sentinel", "exception") for row in results)
+    print(f"Saved {len(results)} attempts ({successful} Modbus responses) to {args.output}")
+    return 0 if successful == len(catalog) else 2
 
 
 if __name__ == "__main__":

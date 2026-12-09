@@ -38,6 +38,7 @@ The full per-register code/CSV comparison is in `register_coverage.csv`; XLSX/so
 - The integration contains an optional raw debug-write service that bypasses the register map; do not enable or use it for this project. A future release should narrow/remove this path or provide a stronger administrative boundary.
 - `async_write_register` validates a `writable` flag and min/max but only logs a read-back mismatch. Future control work needs explicit validation of valid enum values, raw-width overflow, scale/step round-trips, active-zone/board availability, verification failure behavior and rate limits.
 - Existing default polling is 120 seconds. Diagnostic reads must not reuse a running HA coordinator connection or change production polling; one external connection can still conflict with gateways allowing one client, so live probing starts small and stops on transport errors.
+- The read-only HA entity-registry/recorder fallback can establish which existing entities have ever recorded a value. It cannot prove present-time Modbus availability or inspect registers not implemented as entities. Its detailed output belongs only in ignored `diagnostics/`.
 - CSV `rw_spec` is a vendor access claim, not a safety classification. No bulk promotion of the 384 unimplemented R/W entries to controls.
 
 ## Ordered implementation milestones
