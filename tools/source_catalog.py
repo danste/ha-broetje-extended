@@ -30,7 +30,7 @@ def load_xlsx_catalog(zones: list[int]) -> list[dict]:
                 if not re.fullmatch(r"\d+", address) or not re.fullmatch(r"\d+", size):
                     continue
                 count = (int(size) + 1) // 2
-                if not 1 <= count <= 125 or dtype.upper() not in {"UINT8", "INT8", "ENUM8", "UINT16", "INT16", "UINT32", "INT32", "OCTET_STRING", "OCTETSTRING", "BITFIELD16"}:
+                if not 1 <= count <= 125 or dtype.upper() not in {"UINT8", "INT8", "ENUM8", "UINT16", "INT16", "UINT32", "INT32", "OCTET_STRING", "OCTETSTRING", "VISIBLE_STRING", "VISIBLESTRING", "BITFIELD16"}:
                     continue
                 offsets = [(zone - 1) * 512 for zone in zones] if sheet_number == 7 else [0]
                 description = cells.get("D" if sheet_number == 7 else "C", "").strip()

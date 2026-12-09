@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from readonly_modbus_probe import load_catalog, load_source_extras, read_registers  # noqa: E402
+from readonly_modbus_probe import classify_words, load_catalog, load_source_extras, read_registers  # noqa: E402
 
 
 class FakeSocket:
@@ -46,6 +46,11 @@ class ReadonlyProbeTests(unittest.TestCase):
         extras = load_source_extras([1])
         self.assertFalse({(r["address"], r["count"]) for r in code} & {(r["address"], r["count"]) for r in extras})
         self.assertIn("zone1_holiday_start", {r["key"] for r in extras})
+
+    def test_eight_bit_enum_no_data_is_not_available(self):
+        self.assertEqual(classify_words("enum8", [0xFF]), "sentinel")
+        self.assertEqual(classify_words("enum8", [1]), "available")
+        self.assertEqual(classify_words("uint16", [0xFF]), "available")
 
 
 if __name__ == "__main__":

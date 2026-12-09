@@ -2,7 +2,7 @@
 
 ## Scope and evidence status
 
-Goal: support the parameters and signals **actually present** on the owner's heating installation. This report is a source/code inventory, **not a live-device inventory**. The development environment could not establish a TCP connection to the gateway or an SSH connection to the nearby host (both timed out). Therefore **zero registers are currently confirmed present on this installation**. No Modbus write, Home Assistant change or production test was performed. Live results must remain local and private.
+Goal: support the parameters and signals **actually present** on the owner's heating installation. This public report is a source/code inventory, **not a live-device inventory**. Installation-specific read results and HA reconciliation are kept separately under git-ignored `diagnostics/` and are intentionally not committed or published. No Modbus write was performed.
 
 The bundled GTW-08 XLSX explicitly says information absent on the HMI will also be absent on the gateway; several entries have minimum-version qualifiers. Any register can additionally be unavailable because of board/zone topology. The report must be updated after a conservative read-only bus inventory.
 
@@ -14,9 +14,9 @@ At analysis time, the fork's `origin/main` and `upstream/main` pointed to the sa
 |---|---:|---|
 | Secondary `register_map.csv` | 886 | 406 marked R, 480 marked R/W; 96 R/W entries marked implemented for writing, 384 marked read-only in integration. |
 | Executable IWR register map, zones 1–12 | 928 | All 886 CSV keys plus 42 code-only definitions; all 928 are holding registers. 927 have at least one configured entity platform; `error_list` has none. 105 register definitions have `writable=True` in code. |
-| Vendor XLSX candidates parsed for zones 1–12 | 1,563 | Includes complete zone bank expansion, schedule blocks, holiday timestamps, hybrid/backup banks and other sections. This is a **candidate** set, not observed availability. |
-| XLSX-only and curated targets absent from code | 685 | Candidate additions (including 372 curated schedule/holiday targets). Some vendor entries need semantic review before entity creation. |
-| Combined read-only diagnostic targets | 1,613 | Deduplicated at register start address and word count. No broad undocumented address scan. |
+| Vendor XLSX candidates parsed for zones 1–12 | 1,575 | Includes complete zone bank expansion, schedule blocks, holiday timestamps, visible zone names, hybrid/backup banks and other sections. This is a **candidate** set, not observed availability. |
+| XLSX-only and curated targets absent from code | 698 | Candidate additions (including 372 curated schedule/holiday targets and an appliance timestamp whose byte-count cell is blank in the XLSX). Some vendor entries need semantic review before entity creation. |
+| Combined read-only diagnostic targets | 1,626 | Deduplicated at register start address and word count. No broad undocumented address scan. |
 
 The full per-register code/CSV comparison is in `register_coverage.csv`; XLSX/source-only targets are in `source_register_gaps.csv`. Both carry `device_availability=unverified` and contain no live values. `python tools/build_register_coverage.py` regenerates them. Some XLSX-only rows use generic keys (`xlsx_s<sheet>_<address>`); a meaningful name, scaling and board applicability require review before product implementation.
 
@@ -48,7 +48,7 @@ The full per-register code/CSV comparison is in `register_coverage.csv`; XLSX/so
 3. **Implement verified read entities.** Prioritize holiday timestamps/mode, schedule decoding, hybrid/prices, backup threshold and DHW timings. Include version gating, unavailable/sentinel handling, units, translations and device grouping. Tests use mock Modbus responses.
 4. **Design user-facing controls from evidence.** For each desired parameter, document access flag, exact register/bank, encoding, allowed values and interaction with local HMI/other controls. Address holiday schedule atomicity and precise/coarse price variants. Do not perform live writes under the current no-write mandate.
 5. **Controlled write phase only after separate authorization.** Add only individually approved controls, with strict bounds, encoding checks, verification/recovery, safe defaults, tests and a private staging procedure. Never use raw debug-write as an implementation shortcut.
-6. **Remaining installed registers.** Add other repeatably readable and useful signals, not every theoretical spreadsheet row; track unsupported features with explicit reasons.
+6. **Remaining installed registers.** Add other repeatably readable and useful signals, not every theoretical spreadsheet row; track unsupported features with explicit reasons. The XLSX parser includes visible zone-name strings; the appliance timestamp at register 350 is a curated 3-word candidate because the spreadsheet omits its byte-count cell, so confirm that length on-device.
 
 ## Read-only tool examples
 

@@ -1,4 +1,4 @@
-key,address,count,type,data_type,source
+key,address,count,type,data_type,source,description
 hybrid_mode_appliance,464,1,holding,uint8,xlsx-sheet5
 hybrid_electricity_high_tariff_appliance,465,1,holding,uint8,xlsx-sheet5
 hybrid_electricity_low_tariff_appliance,466,1,holding,uint8,xlsx-sheet5
@@ -28,3 +28,4 @@ hybrid_primary_energy_cop_threshold_backup,9229,1,holding,uint16,xlsx-sheet12
 hybrid_electricity_high_tariff_precise_backup,9232,1,holding,uint16,xlsx-sheet12
 hybrid_electricity_low_tariff_precise_backup,9233,1,holding,uint16,xlsx-sheet12
 hybrid_fossil_price_precise_backup,9234,1,holding,uint16,xlsx-sheet12
+appliance_time,350,3,holding,octets,xlsx-sheet4,Appliance time as six-byte vendor timestamp

@@ -85,6 +85,7 @@ def load_source_extras(zones: list[int]) -> list[dict]:
                 "platforms": [],
                 "writable_in_code": False,
                 "source": row["source"],
+                "description": row.get("description") or "",
             }
             for row in csv.DictReader(handle)
         ]
@@ -128,8 +129,16 @@ def read_registers(sock: socket.socket, transaction: int, unit: int, row: dict) 
     if payload[0] != function or len(payload) != 2 + row["count"] * 2 or payload[1] != row["count"] * 2:
         raise ValueError("Invalid Modbus read response")
     words = list(struct.unpack(">" + "H" * row["count"], payload[2:]))
-    sentinel = all(word == 0xFFFF for word in words) or (row["data_type"] == "uint8" and words == [0xFF])
-    return {"status": "sentinel" if sentinel else "available", "raw_words": words}
+    return {"status": classify_words(row["data_type"], words), "raw_words": words}
+
+
+def classify_words(data_type: str, words: list[int]) -> str:
+    """Classify transport-valid words without claiming semantic availability."""
+    if all(word == 0xFFFF for word in words):
+        return "sentinel"
+    if data_type in ("uint8", "int8", "enum8") and words == [0xFF]:
+        return "sentinel"
+    return "available"
 
 
 def receive_exact(sock: socket.socket, count: int) -> bytes:
@@ -151,7 +160,9 @@ def main() -> int:
     parser.add_argument("--delay", type=float, default=0.5, help="Minimum seconds between requests (>=0.2)")
     parser.add_argument("--timeout", type=float, default=2.0)
     parser.add_argument("--max-probes", type=int, default=50, help="0 means all selected registers")
-    parser.add_argument("--match", help="Probe only register keys containing this substring")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--match", help="Probe only register keys containing this substring")
+    selection.add_argument("--keys", nargs="+", help="Probe only these exact register keys")
     parser.add_argument("--catalog", choices=("code", "source-extras", "all"), default="all")
     parser.add_argument("--output", type=Path, help="Private JSON result file; required with --execute")
     parser.add_argument("--execute", action="store_true", help="Actually issue read requests; otherwise show a plan")
@@ -168,6 +179,12 @@ def main() -> int:
     catalog.sort(key=lambda row: (row["type"], row["address"], row["key"]))
     if args.match:
         catalog = [row for row in catalog if args.match.lower() in row["key"].lower()]
+    if args.keys:
+        requested = set(args.keys)
+        found = {row["key"] for row in catalog}
+        if missing := requested - found:
+            parser.error(f"Unknown register key(s): {', '.join(sorted(missing))}")
+        catalog = [row for row in catalog if row["key"] in requested]
     if args.max_probes:
         catalog = catalog[: args.max_probes]
     if not args.execute:
