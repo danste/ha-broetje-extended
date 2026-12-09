@@ -132,8 +132,22 @@ pump_speed,459,1,holding,Appliance,Pump speed,R,R,sensors,no,unverified
 actual_power,460,2,holding,Appliance,Actual power,R,R,sensors,no,unverified
 hybrid_cop,462,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 hybrid_cop_threshold,463,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
+hybrid_mode_appliance,464,1,holding,code-only,Strategy used by the hybrid controller to choose between heat pump and backup heat source.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_electricity_high_tariff_appliance,465,1,holding,code-only,Configured high-tariff electricity price. The vendor does not specify a currency unit; raw value.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_electricity_low_tariff_appliance,466,1,holding,code-only,Configured low-tariff electricity price. The vendor does not specify a currency unit; raw value.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_fossil_price_appliance,467,1,holding,code-only,Configured gas or oil price. The vendor does not specify a currency unit; raw value.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_electricity_co2_heat_appliance,468,1,holding,code-only,"Configured CO₂ factor for electricity in heating mode; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
+hybrid_electricity_co2_dhw_appliance,469,1,holding,code-only,"Configured CO₂ factor for electricity in domestic-hot-water mode; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
+hybrid_fossil_co2_appliance,470,1,holding,code-only,"Configured CO₂ factor for gas or oil; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
+hybrid_boiler_efficiency_appliance,471,1,holding,code-only,Boiler efficiency configured in the hybrid controller; vendor scale factor 0.01.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_primary_energy_cop_threshold_appliance,472,1,holding,code-only,COP threshold above which the heat pump is allowed when primary-energy strategy is selected.,not in CSV,not in CSV,sensors,no,unverified
+dhw_minimum_heating_time,477,1,holding,code-only,"Minimum central-heating time before domestic hot-water production, in hours.",not in CSV,not in CSV,sensors,no,unverified
+dhw_maximum_production_time,478,1,holding,code-only,"Maximum allowed domestic hot-water production time, in hours.",not in CSV,not in CSV,sensors,no,unverified
 dhw_eco_comfort_mode,479,1,holding,code-only,,not in CSV,not in CSV,selects,yes,unverified
 hp_defrost,481,1,holding,Appliance,Heat pump defrost (0=No; 1=Yes),R,R,binary_sensors,no,unverified
+backup_type_appliance,482,1,holding,code-only,"Type of supplementary heat source, such as electric backup or boiler.",not in CSV,not in CSV,sensors,no,unverified
+backup_block_outdoor_temperature,487,1,holding,code-only,Outdoor temperature above which supplementary heat is blocked during normal central heating; not a universal bivalence temperature.,not in CSV,not in CSV,sensors,no,unverified
+backup_stage_start_delay,488,1,holding,code-only,"Delay before the next backup stage starts in central-heating mode, in minutes.",not in CSV,not in CSV,sensors,no,unverified
 ch_enabled,500,1,holding,Appliance - Control,Central heating enabled (0=Off; 1=On),R/W,R,sensors,no,unverified
 dhw_enabled,501,1,holding,Appliance - Control,DHW enabled (0=Off; 1=On),R/W,R,sensors,no,unverified
 cooling_enabled,502,1,holding,Appliance - Control,Cooling enabled (0=Off; 1=Active cooling; 2=Free cooling),R/W,R,sensors,no,unverified
@@ -925,5 +939,14 @@ zone12_activity,7681,1,holding,Zones - Measurements,Zone 12 activity (0=Off; 1=E
 zone12_operating_mode,7682,1,holding,Zones - Measurements,Zone 12 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
 zone12_pump,7684,1,holding,Zones - Measurements,Zone 12 pump,R,R,binary_sensors,no,unverified
 zone12_flow_measurement,7685,1,holding,Zones - Measurements,Zone 12 flow measurement,R,R,binary_sensors,no,unverified
+hybrid_mode_backup,9221,1,holding,code-only,Strategy used by the hybrid controller to choose between heat pump and backup heat source.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_electricity_high_tariff_backup,9222,1,holding,code-only,Configured high-tariff electricity price. The vendor does not specify a currency unit; raw value.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_electricity_low_tariff_backup,9223,1,holding,code-only,Configured low-tariff electricity price. The vendor does not specify a currency unit; raw value.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_fossil_price_backup,9224,1,holding,code-only,Configured gas or oil price. The vendor does not specify a currency unit; raw value.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_electricity_co2_heat_backup,9225,1,holding,code-only,"Configured CO₂ factor for electricity in heating mode; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
+hybrid_electricity_co2_dhw_backup,9226,1,holding,code-only,"Configured CO₂ factor for electricity in domestic-hot-water mode; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
+hybrid_fossil_co2_backup,9227,1,holding,code-only,"Configured CO₂ factor for gas or oil; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
+hybrid_boiler_efficiency_backup,9228,1,holding,code-only,Boiler efficiency configured in the hybrid controller; vendor scale factor 0.01.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_primary_energy_cop_threshold_backup,9229,1,holding,code-only,COP threshold above which the heat pump is allowed when primary-energy strategy is selected.,not in CSV,not in CSV,sensors,no,unverified
 cop,9230,1,holding,Appliance - Efficiency,COP,R,R,sensors,no,unverified
 cop_threshold,9231,1,holding,Appliance - Efficiency,COP threshold,R,R,sensors,no,unverified

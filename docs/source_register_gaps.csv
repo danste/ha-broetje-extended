@@ -34,29 +34,15 @@ xlsx_s5_454,454,2,xlsx-sheet5,counter of the operating hours of the condenser pu
 xlsx_s5_456,456,1,xlsx-sheet5,"the actual current of the ODU as measured by the ODU, is used in the ODU unit to protect against too high current",R,1.02,unverified
 xlsx_s5_457,457,1,xlsx-sheet5,"operation mode of the outdoor unit, in the current contrôle scheme onfle the HEAT(1) and COOL(2) modes are used, The current default is HEAT(1)",R,1.02,unverified
 xlsx_s5_458,458,1,xlsx-sheet5,system flow temperature setpoint including backups,R,1.02,unverified
-hybrid_mode_appliance,464,1,xlsx-sheet5,Hybrid mode selected,R/W,1.03,unverified
-hybrid_electricity_high_tariff_appliance,465,1,xlsx-sheet5,Hybrid Electricity cost in high tarif,R/W,1.03,unverified
-hybrid_electricity_low_tariff_appliance,466,1,xlsx-sheet5,Hybrid Electricity cost in low tarif,R/W,1.03,unverified
-hybrid_fossil_price_appliance,467,1,xlsx-sheet5,cost of ofssil energy (oil or gas) - piece per litre or peu m3,R/W,1.03,unverified
-hybrid_electricity_co2_heat_appliance,468,1,xlsx-sheet5,Electrical CO2 emission in heating mode,R/W,1.03,unverified
-hybrid_electricity_co2_dhw_appliance,469,1,xlsx-sheet5,Electrical CO2 emission in DHW mode,R/W,1.03,unverified
-hybrid_fossil_co2_appliance,470,1,xlsx-sheet5,Gas or Oil CO2 emission,R/W,1.03,unverified
-hybrid_boiler_efficiency_appliance,471,1,xlsx-sheet5,Boiler in appliance efficiency,R/W,1.03,unverified
-hybrid_primary_energy_cop_threshold_appliance,472,1,xlsx-sheet5,COP threshold above which heat pump is authorized to operate when hybrid mode is primary energy,R/W,1.03,unverified
 xlsx_s5_473,473,1,xlsx-sheet5,Logic contact to take into account for Blocking input 1,R/W,1.02,unverified
 xlsx_s5_474,474,1,xlsx-sheet5,Logic contact to take into account for Blocking input 2,R/W,1.02,unverified
 xlsx_s5_475,475,1,xlsx-sheet5,Blocking input 2 setting,R/W,1.02,unverified
 xlsx_s5_476,476,1,xlsx-sheet5,Function blocking input,R/W,1.02,unverified
-dhw_minimum_heating_time,477,1,xlsx-sheet5,Minimum heating time before Domestic Hot Water production,R/W,1.02,unverified
-dhw_maximum_production_time,478,1,xlsx-sheet5,Maximum time allowed to produce Domestic Hot Water,R/W,1.02,unverified
 xlsx_s5_480,480,1,xlsx-sheet5,Low Noise Mode state,R,1.02,unverified
-backup_type_appliance,482,1,xlsx-sheet5,Set the type of backup used in the heat pump.,R/W,1.03,unverified
 xlsx_s5_483,483,1,xlsx-sheet5,Actual relative power produced for PDO output,R,1.03,unverified
 hybrid_electricity_high_tariff_precise_appliance,484,1,xlsx-sheet5,Hybrid Electricity cost in high tarif accurate,R/W,1.03,unverified
 hybrid_electricity_low_tariff_precise_appliance,485,1,xlsx-sheet5,Hybrid Electricity cost in low tarif accurate,R/W,1.03,unverified
 hybrid_fossil_price_precise_appliance,486,1,xlsx-sheet5,Cost of fossil energy (oil or gas) - price per liter or per m3 accurate,R/W,1.03,unverified
-backup_block_outdoor_temperature,487,1,xlsx-sheet5,Outside temperature level above which the backup operation is blocked for a standard heating mode,R/W,1.03,unverified
-backup_stage_start_delay,488,1,xlsx-sheet5,Delay for starting the next generator (backup stage) in central heating mode,R/W,1.03,unverified
 xlsx_s5_489,489,1,xlsx-sheet5,Minimum oustide temperature below which Heat Pump is stopped,R/W,1.03,unverified
 xlsx_s5_490,490,1,xlsx-sheet5,Enabling Heat pump Silent mode,R/W,1.03,unverified
 xlsx_s5_491,491,1,xlsx-sheet5,Start time for low noise function,R/W,1.03,unverified
@@ -674,15 +660,6 @@ xlsx_s12_9216,9216,1,xlsx-sheet12,system flow temperature setpoint including bac
 xlsx_s12_9217,9217,1,xlsx-sheet12,current pump speed,R,1.02,unverified
 xlsx_s12_9218,9218,2,xlsx-sheet12,signal used to capture actual power calculation,R,1.02,unverified
 xlsx_s12_9220,9220,1,xlsx-sheet12,Service is required,R,1.02,unverified
-hybrid_mode_backup,9221,1,xlsx-sheet12,Hybrid mode selected,R/W,1.02,unverified
-hybrid_electricity_high_tariff_backup,9222,1,xlsx-sheet12,Hybrid Electricity cost in high tarif,R/W,1.02,unverified
-hybrid_electricity_low_tariff_backup,9223,1,xlsx-sheet12,Hybrid Electricity cost in low tarif,R/W,1.02,unverified
-hybrid_fossil_price_backup,9224,1,xlsx-sheet12,cost of ofssil energy (oil or gas) - piece per litre or peu m3,R/W,1.02,unverified
-hybrid_electricity_co2_heat_backup,9225,1,xlsx-sheet12,Electrical CO2 emission in heating mode,R/W,1.02,unverified
-hybrid_electricity_co2_dhw_backup,9226,1,xlsx-sheet12,Electrical CO2 emission in DHW mode,R/W,1.02,unverified
-hybrid_fossil_co2_backup,9227,1,xlsx-sheet12,Gas or Oil CO2 emission,R/W,1.02,unverified
-hybrid_boiler_efficiency_backup,9228,1,xlsx-sheet12,Boiler in appliance efficiency,R/W,1.02,unverified
-hybrid_primary_energy_cop_threshold_backup,9229,1,xlsx-sheet12,COP threshold above which heat pump is authorized to operate when hybrid mode is primary energy,R/W,1.02,unverified
 hybrid_electricity_high_tariff_precise_backup,9232,1,xlsx-sheet12,Hybrid Electricity cost in high tarif accurate,R/W,1.03,unverified
 hybrid_electricity_low_tariff_precise_backup,9233,1,xlsx-sheet12,Hybrid Electricity cost in low tarif accurate,R/W,1.03,unverified
 hybrid_fossil_price_precise_backup,9234,1,xlsx-sheet12,cost of fossil energy (oil or gas) - piece per litre or per m3 accurate,R/W,1.03,unverified

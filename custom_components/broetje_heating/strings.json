@@ -39,7 +39,7 @@
       },
       "iwr_zone_method": {
         "title": "Zone Configuration",
-        "description": "Choose how to configure the heating zones for your IWR system.",
+        "description": "A zone is an independently controlled heating, cooling or domestic-hot-water circuit, not necessarily a room. Choose how to configure these circuits.",
         "menu_options": {
           "iwr_zones_auto": "Autodetect zones",
           "iwr_zones_manual": "Manual selection"
@@ -47,14 +47,14 @@
       },
       "iwr_zones_auto": {
         "title": "Autodetected Zones",
-        "description": "The following zones were detected on your system. Active zones are pre-selected. Adjust the selection as needed.",
+        "description": "A zone can be a heating, cooling or domestic-hot-water circuit. Detected active zones are pre-selected; adjust if needed.",
         "data": {
           "zones": "Zones"
         }
       },
       "iwr_zones_manual": {
         "title": "Manual Zone Selection",
-        "description": "Select the zones configured on your system.",
+        "description": "Select the configured heating, cooling or domestic-hot-water circuits (zones).",
         "data": {
           "zones": "Zones"
         }
@@ -116,6 +116,78 @@
   },
   "entity": {
     "sensor": {
+      "dhw_minimum_heating_time": {
+        "name": "Minimum heating time before hot water"
+      },
+      "dhw_maximum_production_time": {
+        "name": "Maximum hot-water production time"
+      },
+      "backup_type_appliance": {
+        "name": "Backup heater type",
+        "state": {"none":"None","electric_one_stage":"Electric, one stage","electric_two_stage":"Electric, two stages","boiler":"Boiler"}
+      },
+      "backup_block_outdoor_temperature": {
+        "name": "Backup lockout outdoor temperature"
+      },
+      "backup_stage_start_delay": {
+        "name": "Backup stage start delay"
+      },
+      "hybrid_mode_appliance": {
+        "name": "Hybrid mode (appliance)",
+        "state": {"disabled":"Off","cost":"Cost optimized","primary_energy":"Primary-energy optimized","co2":"CO₂ optimized"}
+      },
+      "hybrid_electricity_high_tariff_appliance": {
+        "name": "Electricity price, high tariff (appliance)"
+      },
+      "hybrid_electricity_low_tariff_appliance": {
+        "name": "Electricity price, low tariff (appliance)"
+      },
+      "hybrid_fossil_price_appliance": {
+        "name": "Gas or oil price (appliance)"
+      },
+      "hybrid_electricity_co2_heat_appliance": {
+        "name": "Electricity CO₂ factor, heating (appliance)"
+      },
+      "hybrid_electricity_co2_dhw_appliance": {
+        "name": "Electricity CO₂ factor, hot water (appliance)"
+      },
+      "hybrid_fossil_co2_appliance": {
+        "name": "Gas/oil CO₂ factor (appliance)"
+      },
+      "hybrid_boiler_efficiency_appliance": {
+        "name": "Boiler efficiency (appliance)"
+      },
+      "hybrid_primary_energy_cop_threshold_appliance": {
+        "name": "Primary-energy COP threshold (appliance)"
+      },
+      "hybrid_mode_backup": {
+        "name": "Hybrid mode (backup controller)",
+        "state": {"disabled":"Off","cost":"Cost optimized","primary_energy":"Primary-energy optimized","co2":"CO₂ optimized"}
+      },
+      "hybrid_electricity_high_tariff_backup": {
+        "name": "Electricity price, high tariff (backup controller)"
+      },
+      "hybrid_electricity_low_tariff_backup": {
+        "name": "Electricity price, low tariff (backup controller)"
+      },
+      "hybrid_fossil_price_backup": {
+        "name": "Gas or oil price (backup controller)"
+      },
+      "hybrid_electricity_co2_heat_backup": {
+        "name": "Electricity CO₂ factor, heating (backup controller)"
+      },
+      "hybrid_electricity_co2_dhw_backup": {
+        "name": "Electricity CO₂ factor, hot water (backup controller)"
+      },
+      "hybrid_fossil_co2_backup": {
+        "name": "Gas/oil CO₂ factor (backup controller)"
+      },
+      "hybrid_boiler_efficiency_backup": {
+        "name": "Boiler efficiency (backup controller)"
+      },
+      "hybrid_primary_energy_cop_threshold_backup": {
+        "name": "Primary-energy COP threshold (backup controller)"
+      },
       "hc1_operating_mode": {
         "name": "HC1 Operating mode",
         "state": {

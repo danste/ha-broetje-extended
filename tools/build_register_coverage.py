@@ -23,7 +23,7 @@ def main() -> None:
                 "count": item["count"],
                 "type": item["type"],
                 "category": spec.get("category", "code-only"),
-                "description": spec.get("description_en", ""),
+                "description": spec.get("description_en", "") or item.get("description", ""),
                 "documented_access": spec.get("rw_spec", "not in CSV"),
                 "csv_implemented_access": spec.get("rw_implemented", "not in CSV"),
                 "platforms": "+".join(item["platforms"]) or "none",

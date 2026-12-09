@@ -1,0 +1,134 @@
+"""Documented IWR registers added as read-only diagnostic entities.
+
+These definitions are generic. A sentinel response still means unavailable on a
+particular device. No writable flag or control entity is created here.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Final
+
+from ..const import REG_HOLDING, SUBDEV_HYBRID
+
+HYBRID_MODES: Final = {
+    0: "disabled",
+    1: "cost",
+    2: "primary_energy",
+    3: "co2",
+}
+BACKUP_TYPES: Final = {
+    0: "none",
+    1: "electric_one_stage",
+    2: "electric_two_stage",
+    3: "boiler",
+}
+
+
+def _register(address: int, data_type: str, scale: float = 1) -> dict[str, Any]:
+    return {
+        "address": address,
+        "type": REG_HOLDING,
+        "count": 1,
+        "data_type": data_type,
+        "scale": scale,
+        # A vendor R/W marker is not a safety classification.
+        "writable": False,
+    }
+
+
+IWR_VERIFIED_READ_REGISTERS: Final = {
+    "dhw_minimum_heating_time": _register(477, "uint8"),
+    "dhw_maximum_production_time": _register(478, "uint8"),
+    "backup_type_appliance": _register(482, "uint8"),
+    "backup_block_outdoor_temperature": _register(487, "int16", 0.01),
+    "backup_stage_start_delay": _register(488, "uint16"),
+}
+
+_HYBRID_FIELDS: Final = {
+    "mode": ("uint8", 1),
+    "electricity_high_tariff": ("uint8", 1),
+    "electricity_low_tariff": ("uint8", 1),
+    "fossil_price": ("uint8", 1),
+    "electricity_co2_heat": ("uint8", 1),
+    "electricity_co2_dhw": ("uint8", 1),
+    "fossil_co2": ("uint8", 1),
+    "boiler_efficiency": ("uint8", 0.01),
+    "primary_energy_cop_threshold": ("uint16", 0.01),
+}
+
+for _bank, _addresses in {
+    "appliance": (464, 465, 466, 467, 468, 469, 470, 471, 472),
+    "backup": (9221, 9222, 9223, 9224, 9225, 9226, 9227, 9228, 9229),
+}.items():
+    for (_field, (_dtype, _scale)), _address in zip(
+        _HYBRID_FIELDS.items(), _addresses, strict=True
+    ):
+        IWR_VERIFIED_READ_REGISTERS[f"hybrid_{_field}_{_bank}"] = _register(
+            _address, _dtype, _scale
+        )
+
+_DESCRIPTIONS: Final = {
+    "dhw_minimum_heating_time": "Mindestdauer des Heizbetriebs vor einer Warmwasserbereitung; Stunden.",
+    "dhw_maximum_production_time": "Längste erlaubte Dauer einer Warmwasserbereitung; Stunden.",
+    "backup_type_appliance": "Art des zusätzlichen Wärmeerzeugers, z. B. Elektroheizung oder Heizkessel.",
+    "backup_block_outdoor_temperature": "Oberhalb dieser Außentemperatur wird der Zusatzerzeuger im normalen Heizbetrieb gesperrt; nicht mit einer allgemeinen Bivalenztemperatur gleichsetzen.",
+    "backup_stage_start_delay": "Wartezeit vor dem Start der nächsten Zusatzerzeuger-Stufe im Heizbetrieb; Minuten.",
+    "mode": "Strategie, nach der die Hybridregelung zwischen Wärmepumpe und Zusatzerzeuger entscheidet.",
+    "electricity_high_tariff": "Hinterlegter Strompreis für den Hochtarif. Die Herstellertabelle nennt keine Währungseinheit; angezeigter Rohwert.",
+    "electricity_low_tariff": "Hinterlegter Strompreis für den Niedertarif. Die Herstellertabelle nennt keine Währungseinheit; angezeigter Rohwert.",
+    "fossil_price": "Hinterlegter Preis für Gas oder Öl. Die Herstellertabelle nennt keine Währungseinheit; angezeigter Rohwert.",
+    "electricity_co2_heat": "Hinterlegter CO₂-Faktor für Strom im Heizbetrieb; die Herstellertabelle nennt keine eindeutige Einheit, daher Rohwert.",
+    "electricity_co2_dhw": "Hinterlegter CO₂-Faktor für Strom bei der Warmwasserbereitung; ohne gesicherte Einheit, daher Rohwert.",
+    "fossil_co2": "Hinterlegter CO₂-Faktor für Gas oder Öl; ohne gesicherte Einheit, daher Rohwert.",
+    "boiler_efficiency": "In der Hybridregelung hinterlegter Kesselwirkungsgrad; Skalierung 0,01 laut Hersteller.",
+    "primary_energy_cop_threshold": "COP-Grenze, oberhalb der die Wärmepumpe bei der Strategie Primärenergie freigegeben wird.",
+}
+
+_DESCRIPTIONS_EN: Final = {
+    "dhw_minimum_heating_time": "Minimum central-heating time before domestic hot-water production, in hours.",
+    "dhw_maximum_production_time": "Maximum allowed domestic hot-water production time, in hours.",
+    "backup_type_appliance": "Type of supplementary heat source, such as electric backup or boiler.",
+    "backup_block_outdoor_temperature": "Outdoor temperature above which supplementary heat is blocked during normal central heating; not a universal bivalence temperature.",
+    "backup_stage_start_delay": "Delay before the next backup stage starts in central-heating mode, in minutes.",
+    "mode": "Strategy used by the hybrid controller to choose between heat pump and backup heat source.",
+    "electricity_high_tariff": "Configured high-tariff electricity price. The vendor does not specify a currency unit; raw value.",
+    "electricity_low_tariff": "Configured low-tariff electricity price. The vendor does not specify a currency unit; raw value.",
+    "fossil_price": "Configured gas or oil price. The vendor does not specify a currency unit; raw value.",
+    "electricity_co2_heat": "Configured CO₂ factor for electricity in heating mode; vendor unit unspecified, raw value.",
+    "electricity_co2_dhw": "Configured CO₂ factor for electricity in domestic-hot-water mode; vendor unit unspecified, raw value.",
+    "fossil_co2": "Configured CO₂ factor for gas or oil; vendor unit unspecified, raw value.",
+    "boiler_efficiency": "Boiler efficiency configured in the hybrid controller; vendor scale factor 0.01.",
+    "primary_energy_cop_threshold": "COP threshold above which the heat pump is allowed when primary-energy strategy is selected.",
+}
+
+IWR_VERIFIED_READ_SENSORS: Final[dict[str, dict[str, Any]]] = {}
+for _key in IWR_VERIFIED_READ_REGISTERS:
+    _field = _key.removeprefix("hybrid_").removesuffix("_appliance").removesuffix("_backup")
+    _config: dict[str, Any] = {
+        "register": _key,
+        "translation_key": _key,
+        "description_de": _DESCRIPTIONS.get(_key, _DESCRIPTIONS.get(_field)),
+        "description_en": _DESCRIPTIONS_EN.get(_key, _DESCRIPTIONS_EN.get(_field)),
+        "icon": "mdi:information-outline",
+    }
+    if _key.endswith("_backup"):
+        _config["sub_device"] = SUBDEV_HYBRID
+    if _field == "mode":
+        _config.update(device_class="enum", enum_map="iwr_hybrid_mode")
+    elif _key == "backup_type_appliance":
+        _config.update(device_class="enum", enum_map="iwr_backup_type")
+    elif _key == "backup_block_outdoor_temperature":
+        _config.update(device_class="temperature", unit="°C", state_class="measurement")
+    elif _key in {"dhw_minimum_heating_time", "dhw_maximum_production_time"}:
+        _config.update(device_class="duration", unit="h", state_class="measurement")
+    elif _key == "backup_stage_start_delay":
+        _config.update(device_class="duration", unit="min", state_class="measurement")
+    elif _field in {"boiler_efficiency", "primary_energy_cop_threshold"}:
+        _config["state_class"] = "measurement"
+    # Price registers intentionally have no unit or state class: the source
+    # specifies neither currency nor pricing basis.
+    IWR_VERIFIED_READ_SENSORS[_key] = _config
+
+IWR_VERIFIED_READ_CLASSIFICATION: Final = {
+    key: ("diagnostic", True) for key in IWR_VERIFIED_READ_SENSORS
+}

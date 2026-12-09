@@ -40,6 +40,7 @@ UNIT_MAP = {
     "kWh": UnitOfEnergy.KILO_WATT_HOUR,
     "kW": UnitOfPower.KILO_WATT,
     "h": UnitOfTime.HOURS,
+    "min": UnitOfTime.MINUTES,
     "%": PERCENTAGE,
 }
 

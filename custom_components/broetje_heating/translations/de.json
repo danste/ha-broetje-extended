@@ -38,25 +38,25 @@
         }
       },
       "iwr_zone_method": {
-        "title": "Heizkreiskonfiguration",
-        "description": "Wählen Sie, wie die Heizkreise für Ihr IWR-System konfiguriert werden sollen.",
+        "title": "Zonenkonfiguration",
+        "description": "Eine Zone ist ein separat geregelter Heiz-, Kühl- oder Warmwasserkreis, nicht unbedingt ein Zimmer. Wählen Sie die Konfiguration dieser Kreise.",
         "menu_options": {
-          "iwr_zones_auto": "Heizkreise automatisch erkennen",
+          "iwr_zones_auto": "Zonen automatisch erkennen",
           "iwr_zones_manual": "Manuelle Auswahl"
         }
       },
       "iwr_zones_auto": {
-        "title": "Erkannte Heizkreise",
-        "description": "Die folgenden Heizkreise wurden an Ihrem System erkannt. Aktive Kreise sind vorausgewählt. Passen Sie die Auswahl bei Bedarf an.",
+        "title": "Erkannte Zonen",
+        "description": "Eine Zone kann ein Heiz-, Kühl- oder Warmwasserkreis sein. Erkannte aktive Zonen sind vorausgewählt.",
         "data": {
-          "zones": "Heizkreise"
+          "zones": "Zonen"
         }
       },
       "iwr_zones_manual": {
-        "title": "Manuelle Heizkreisauswahl",
-        "description": "Wählen Sie die an Ihrem System konfigurierten Heizkreise aus.",
+        "title": "Manuelle Zonenauswahl",
+        "description": "Wählen Sie die konfigurierten Heiz-, Kühl- und Warmwasserkreise (Zonen) aus.",
         "data": {
-          "zones": "Heizkreise"
+          "zones": "Zonen"
         }
       }
     },
@@ -116,6 +116,78 @@
   },
   "entity": {
     "sensor": {
+      "dhw_minimum_heating_time": {
+        "name": "Mindest-Heizzeit vor Warmwasser"
+      },
+      "dhw_maximum_production_time": {
+        "name": "Maximale Warmwasserbereitungszeit"
+      },
+      "backup_type_appliance": {
+        "name": "Art des Zusatzerzeugers",
+        "state": {"none":"Keiner","electric_one_stage":"Elektroheizung, einstufig","electric_two_stage":"Elektroheizung, zweistufig","boiler":"Heizkessel"}
+      },
+      "backup_block_outdoor_temperature": {
+        "name": "Sperrtemperatur des Zusatzerzeugers"
+      },
+      "backup_stage_start_delay": {
+        "name": "Startverzögerung der nächsten Zusatzstufe"
+      },
+      "hybrid_mode_appliance": {
+        "name": "Hybridmodus (Gerät)",
+        "state": {"disabled":"Aus","cost":"Kostenoptimiert","primary_energy":"Primärenergieoptimiert","co2":"CO₂-optimiert"}
+      },
+      "hybrid_electricity_high_tariff_appliance": {
+        "name": "Strompreis Hochtarif (Gerät)"
+      },
+      "hybrid_electricity_low_tariff_appliance": {
+        "name": "Strompreis Niedertarif (Gerät)"
+      },
+      "hybrid_fossil_price_appliance": {
+        "name": "Gas- oder Ölpreis (Gerät)"
+      },
+      "hybrid_electricity_co2_heat_appliance": {
+        "name": "CO₂-Faktor Strom Heizen (Gerät)"
+      },
+      "hybrid_electricity_co2_dhw_appliance": {
+        "name": "CO₂-Faktor Strom Warmwasser (Gerät)"
+      },
+      "hybrid_fossil_co2_appliance": {
+        "name": "CO₂-Faktor Gas/Öl (Gerät)"
+      },
+      "hybrid_boiler_efficiency_appliance": {
+        "name": "Kesselwirkungsgrad (Gerät)"
+      },
+      "hybrid_primary_energy_cop_threshold_appliance": {
+        "name": "COP-Grenze Primärenergie (Gerät)"
+      },
+      "hybrid_mode_backup": {
+        "name": "Hybridmodus (Zusatzerzeuger)",
+        "state": {"disabled":"Aus","cost":"Kostenoptimiert","primary_energy":"Primärenergieoptimiert","co2":"CO₂-optimiert"}
+      },
+      "hybrid_electricity_high_tariff_backup": {
+        "name": "Strompreis Hochtarif (Zusatzerzeuger)"
+      },
+      "hybrid_electricity_low_tariff_backup": {
+        "name": "Strompreis Niedertarif (Zusatzerzeuger)"
+      },
+      "hybrid_fossil_price_backup": {
+        "name": "Gas- oder Ölpreis (Zusatzerzeuger)"
+      },
+      "hybrid_electricity_co2_heat_backup": {
+        "name": "CO₂-Faktor Strom Heizen (Zusatzerzeuger)"
+      },
+      "hybrid_electricity_co2_dhw_backup": {
+        "name": "CO₂-Faktor Strom Warmwasser (Zusatzerzeuger)"
+      },
+      "hybrid_fossil_co2_backup": {
+        "name": "CO₂-Faktor Gas/Öl (Zusatzerzeuger)"
+      },
+      "hybrid_boiler_efficiency_backup": {
+        "name": "Kesselwirkungsgrad (Zusatzerzeuger)"
+      },
+      "hybrid_primary_energy_cop_threshold_backup": {
+        "name": "COP-Grenze Primärenergie (Zusatzerzeuger)"
+      },
       "hc1_operating_mode": {
         "name": "HK1 Betriebsart",
         "state": {

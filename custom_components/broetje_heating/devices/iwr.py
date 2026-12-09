@@ -14,6 +14,13 @@ from ..const import (
     SUBDEV_HYBRID,
     SUBDEV_SERVICE,
 )
+from .iwr_verified_reads import (
+    BACKUP_TYPES,
+    HYBRID_MODES,
+    IWR_VERIFIED_READ_CLASSIFICATION,
+    IWR_VERIFIED_READ_REGISTERS,
+    IWR_VERIFIED_READ_SENSORS,
+)
 
 ZONE_ADDR_OFFSET: Final = 512
 ZONE_TYPE_BASE_ADDR: Final = 640
@@ -233,6 +240,21 @@ IWR_ZONE_ENTITY_CLASSIFICATION: Final[dict[str, tuple[str | None, bool]]] = {
     "zone_mixing_valve_opening": ("diagnostic", False),
     "zone_swimming_pool_pump": ("diagnostic", False),
     "zone_electrical_backup_output": ("diagnostic", False),
+}
+
+# Plain-language help for priority zone parameters. A zone can be a heating,
+# cooling or DHW circuit; a value only applies where the zone supports it.
+IWR_ZONE_PARAMETER_DESCRIPTIONS_DE: Final = {
+    "zone_heating_curve_gradient": "Steigung der Heizkurve: bestimmt, wie stark die Vorlauftemperatur bei sinkender Außentemperatur steigt. Nur für Heizkreise sinnvoll.",
+    "zone_heating_curve_footpoint": "Fußpunkt der Heizkurve: Grundniveau der Vorlauftemperatur für diese Heizzone.",
+    "zone_heating_curve_footpoint_night": "Fußpunkt der Heizkurve während der Nachtabsenkung.",
+    "zone_holiday_setpoint": "Abgesenkter Raumtemperatur-Sollwert während einer Ferienphase; allein noch kein aktivierter Ferienmodus.",
+    "zone_dhw_comfort_setpoint": "Warmwasser-Zieltemperatur im Komfortbetrieb. Nur für Warmwasserzonen sinnvoll.",
+    "zone_dhw_reduced_setpoint": "Warmwasser-Zieltemperatur im reduzierten Betrieb.",
+    "zone_dhw_holiday_setpoint": "Warmwasser-Zieltemperatur während einer Ferienphase.",
+    "zone_dhw_antilegionella_setpoint": "Temperatur für die Legionellenschutzfunktion; nicht ohne Sicherheitsprüfung ändern.",
+    "zone_time_program_selected": "Nummer des aktuell ausgewählten Zeitprogramms; zeigt noch nicht die Schaltzeiten der einzelnen Wochentage.",
+    "zone_control_mode": "Betriebsart dieser Zone, zum Beispiel Automatik oder Ferien. Eine Zone ist ein separat geregelter Heiz-, Kühl- oder Warmwasserkreis.",
 }
 
 # Board discovery entities — all diagnostic, disabled by default.
@@ -3827,11 +3849,13 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
     # Merge static + dynamic registers
     register_map = {
         **_IWR_STATIC_REGISTER_MAP,
+        **IWR_VERIFIED_READ_REGISTERS,
         **_build_zone_registers(zones),
         **_build_board_registers(),
     }
     sensors = {
         **_IWR_STATIC_SENSORS,
+        **IWR_VERIFIED_READ_SENSORS,
         **_build_zone_sensors(zones),
         **_build_board_sensors(),
     }
@@ -3842,6 +3866,16 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
     numbers = {**_IWR_STATIC_NUMBERS, **_build_zone_numbers(zones)}
     selects = {**_IWR_STATIC_SELECTS, **_build_zone_selects(zones)}
     climates = _build_zone_climates(zones)
+
+    # Do not mutate module-level entity definitions when adding contextual help.
+    sensors = {key: value.copy() for key, value in sensors.items()}
+    numbers = {key: value.copy() for key, value in numbers.items()}
+    selects = {key: value.copy() for key, value in selects.items()}
+    for entity in (*sensors.values(), *numbers.values(), *selects.values()):
+        if description := IWR_ZONE_PARAMETER_DESCRIPTIONS_DE.get(
+            entity.get("translation_key", "")
+        ):
+            entity["description_de"] = description
 
     # Remove sensor entries for registers that now have number/select entities
     for key in list(sensors):
@@ -3856,8 +3890,13 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
         "numbers": numbers,
         "selects": selects,
         "climates": climates,
-        "enum_maps": IWR_ENUM_MAPS,
-        "entity_classification": _build_entity_classification(
-            sensors, binary_sensors, numbers, selects
-        ),
+        "enum_maps": {
+            **IWR_ENUM_MAPS,
+            "iwr_hybrid_mode": HYBRID_MODES,
+            "iwr_backup_type": BACKUP_TYPES,
+        },
+        "entity_classification": {
+            **_build_entity_classification(sensors, binary_sensors, numbers, selects),
+            **IWR_VERIFIED_READ_CLASSIFICATION,
+        },
     }

@@ -44,6 +44,10 @@ def load_catalog(zones: list[int]) -> list[dict]:
     from broetje_probe.devices.iwr import get_iwr_device_config
 
     config = get_iwr_device_config(zones=zones)
+    descriptions = {
+        sensor["register"]: sensor.get("description_en", "")
+        for sensor in config["sensors"].values()
+    }
     platforms = {key: set() for key in config["register_map"]}
     for platform in ("sensors", "binary_sensors", "numbers", "selects"):
         for definition in config[platform].values():
@@ -66,6 +70,7 @@ def load_catalog(zones: list[int]) -> list[dict]:
                 "scale": definition.get("scale", 1),
                 "platforms": sorted(platforms[key]),
                 "writable_in_code": bool(definition.get("writable")),
+                "description": descriptions.get(key, ""),
             }
         )
     return sorted(entries, key=lambda row: (row["type"], row["address"], row["key"]))
@@ -98,6 +103,14 @@ def load_source_extras(zones: list[int]) -> list[dict]:
                 entries.append({"key": f"zone{zone}_program{program}_day{day + 1}", "address": base + offset + day * 10, "count": 10, "type": "holding", "data_type": "octets", "scale": 1, "platforms": [], "writable_in_code": False, "source": "xlsx-sheet7"})
         for name, address in (("holiday_start", 971), ("holiday_end", 974), ("temporary_mode_end", 978)):
             entries.append({"key": f"zone{zone}_{name}", "address": address + offset, "count": 3, "type": "holding", "data_type": "octets", "scale": 1, "platforms": [], "writable_in_code": False, "source": "xlsx-sheet7"})
+    code_covered = {
+        (row["type"], row["address"], row["count"])
+        for row in load_catalog(zones)
+    }
+    entries = [
+        row for row in entries
+        if (row["type"], row["address"], row["count"]) not in code_covered
+    ]
     xlsx_rows = load_xlsx_catalog(zones)
     details = {(row["source"], row["address"], row["count"]): row for row in xlsx_rows}
     for row in entries:
@@ -105,7 +118,9 @@ def load_source_extras(zones: list[int]) -> list[dict]:
         if source_row:
             for field in ("description", "documented_access", "present_from_version"):
                 row[field] = source_row[field]
-    covered = {(row["type"], row["address"], row["count"]) for row in load_catalog(zones) + entries}
+    covered = code_covered | {
+        (row["type"], row["address"], row["count"]) for row in entries
+    }
     for row in xlsx_rows:
         identity = (row["type"], row["address"], row["count"])
         if identity not in covered:

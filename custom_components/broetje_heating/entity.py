@@ -97,6 +97,15 @@ class BroetjeEntity(CoordinatorEntity[BroetjeModbusCoordinator]):
             "data_type": reg_config.get("data_type", "int16"),
         }
 
+        entity_config = (
+            self.coordinator.sensors.get(self._entity_key)
+            or self.coordinator.numbers.get(self._entity_key)
+            or self.coordinator.selects.get(self._entity_key)
+            or {}
+        )
+        if description := entity_config.get("description_de"):
+            attrs["beschreibung"] = description
+
         scale = reg_config.get("scale", 1)
         if scale != 1:
             attrs["scaling_factor"] = scale
