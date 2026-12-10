@@ -119,7 +119,7 @@ neben der bisherigen Version für dasselbe Gateway installiert werden.
 2. Auf "Integrationen" klicken
 3. Die drei Punkte oben rechts anklicken
 4. "Benutzerdefinierte Repositories" auswählen
-5. `https://github.com/henrywiechert/ha-broetje` hinzufügen und "Integration" als Kategorie wählen
+5. `https://github.com/danste/ha-broetje-extended` hinzufügen und "Integration" als Kategorie wählen. Dieser Fork verwendet dieselbe HA-Domain wie Upstream und ersetzt dessen Installationsdateien; beide Versionen nicht parallel installieren.
 6. "Hinzufügen" klicken
 7. Nach "Brötje" suchen und installieren
 8. Home Assistant neu starten
