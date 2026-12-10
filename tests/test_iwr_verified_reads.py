@@ -131,6 +131,42 @@ class VerifiedIwrReadsTest(unittest.TestCase):
                 self.assertIn(key, config["sensors"])
                 self.assertEqual(config["entity_classification"][key], ("diagnostic", enabled))
 
+    def test_all_additional_available_targets_are_read_only(self):
+        registers, sensors, classification = self.iwr.build_additional_read_config([1, 2, 3])
+        self.assertEqual(len(registers), 65)
+        self.assertEqual(set(registers), set(sensors))
+        self.assertEqual(set(registers), set(classification))
+        config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
+        for key, register in registers.items():
+            with self.subTest(key=key):
+                self.assertFalse(register["writable"])
+                self.assertIn(key, config["sensors"])
+                self.assertNotIn(key, config["numbers"])
+                self.assertNotIn(key, config["selects"])
+                self.assertTrue(sensors[key]["name_de"])
+                self.assertTrue(sensors[key]["description_de"])
+        critical = [key for key, sensor in sensors.items() if sensor["criticality"]]
+        self.assertEqual(len(critical), 20)
+        self.assertTrue(all(not classification[key][1] for key in critical))
+        self.assertEqual(registers["appliance_time"]["data_type"], "cia_time_of_day")
+        self.assertEqual(registers["xlsx_s7_642"]["data_type"], "string")
+        self.assertEqual(registers["xlsx_s7_2005"]["scale"], 0.01)
+
+    def test_existing_controls_are_classified_without_new_write_paths(self):
+        config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
+        for platform in ("numbers", "selects"):
+            for key, entity in config[platform].items():
+                with self.subTest(key=key):
+                    expected = (
+                        "safety" if entity["translation_key"]
+                        == "zone_dhw_antilegionella_setpoint" else "control"
+                    )
+                    self.assertEqual(entity["criticality"], expected)
+        self.assertEqual(
+            config["numbers"]["zone2_dhw_antilegionella_setpoint"]["icon"],
+            "mdi:alert",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

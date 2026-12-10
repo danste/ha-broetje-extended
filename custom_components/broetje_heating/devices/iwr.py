@@ -22,6 +22,7 @@ from .iwr_verified_reads import (
     IWR_VERIFIED_READ_SENSORS,
 )
 from .iwr_time_reads import build_time_read_config
+from .iwr_additional_reads import build_additional_read_config
 
 ZONE_ADDR_OFFSET: Final = 512
 ZONE_TYPE_BASE_ADDR: Final = 640
@@ -3830,7 +3831,7 @@ def _build_entity_classification(
 
     all_entities = {**sensors, **binary_sensors, **numbers, **selects}
     for entity_key, config in all_entities.items():
-        translation_key = config.get("translation_key", entity_key)
+        translation_key = config.get("translation_key") or entity_key
 
         if entity_key in IWR_STATIC_ENTITY_CLASSIFICATION:
             classification[entity_key] = IWR_STATIC_ENTITY_CLASSIFICATION[entity_key]
@@ -3848,12 +3849,16 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
     if zones is None:
         zones = [1]
     time_registers, time_sensors, time_classification = build_time_read_config(zones)
+    additional_registers, additional_sensors, additional_classification = (
+        build_additional_read_config(zones)
+    )
     # Merge static + dynamic registers
     register_map = {
         **_IWR_STATIC_REGISTER_MAP,
         **IWR_VERIFIED_READ_REGISTERS,
         **_build_zone_registers(zones),
         **time_registers,
+        **additional_registers,
         **_build_board_registers(),
     }
     sensors = {
@@ -3861,6 +3866,7 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
         **IWR_VERIFIED_READ_SENSORS,
         **_build_zone_sensors(zones),
         **time_sensors,
+        **additional_sensors,
         **_build_board_sensors(),
     }
     binary_sensors = {
@@ -3875,6 +3881,16 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
     sensors = {key: value.copy() for key, value in sensors.items()}
     numbers = {key: value.copy() for key, value in numbers.items()}
     selects = {key: value.copy() for key, value in selects.items()}
+    # Existing controls remain unchanged; classify their impact visibly. This
+    # does not promote any additional register to a writable entity.
+    for entity in (*numbers.values(), *selects.values()):
+        entity["criticality"] = (
+            "safety"
+            if entity.get("translation_key") == "zone_dhw_antilegionella_setpoint"
+            else "control"
+        )
+        if entity["criticality"] == "safety":
+            entity["icon"] = "mdi:alert"
     for entity in (*sensors.values(), *numbers.values(), *selects.values()):
         if description := IWR_ZONE_PARAMETER_DESCRIPTIONS_DE.get(
             entity.get("translation_key", "")
@@ -3903,5 +3919,6 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
             **_build_entity_classification(sensors, binary_sensors, numbers, selects),
             **IWR_VERIFIED_READ_CLASSIFICATION,
             **time_classification,
+            **additional_classification,
         },
     }

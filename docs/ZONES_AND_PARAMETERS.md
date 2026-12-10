@@ -39,6 +39,10 @@ Preisregister werden derzeit nicht als Entitäten angeboten, wenn die Anlage
 dafür nur „kein Wert“ liefert. Ebenso bedeutet eine lesbare Registerantwort
 keine Freigabe zum Schreiben.
 
+## Weitere Diagnosesensoren
+
+Weitere dokumentierte, privat als lesbar klassifizierte Skalare und Datenblöcke werden als reine Diagnosesensoren dargestellt. Deutsche Namen und das Attribut `beschreibung` erklären ihre Bedeutung; unklare Maßeinheiten und Bitkodierungen bleiben Rohwerte. Sicherheitskritische Zusatzsensoren tragen `⚠`, regelungsrelevante `⚙`; beide sind zunächst deaktiviert. Das Attribut `parameterklasse` unterscheidet „nur lesen“ von bereits vorhandenen Bedienelementen. Bestehende Bedienelemente bleiben funktional unverändert; der Legionellenschutz-Sollwert ist als sicherheitskritisch markiert. Sentinel-Werte erscheinen weiterhin als „Nicht verfügbar“.
+
 ## Ferienzeiten und Tagesprogramme
 
 - **Ferienbeginn und Ferienende** sowie das Ende einer temporären Betriebsart

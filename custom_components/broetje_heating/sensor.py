@@ -96,6 +96,12 @@ class BroetjeSensor(BroetjeEntity, SensorEntity):
 
         self._register_key = sensor_config["register"]
         self._attr_translation_key = sensor_config.get("translation_key", entity_key)
+        if sensor_config.get("name_de"):
+            language = coordinator.hass.config.language
+            self._attr_name = (
+                sensor_config["name_de"] if language.startswith("de")
+                else sensor_config.get("name_en", sensor_config["name_de"])
+            )
         self._value_format = sensor_config.get("value_format")
         self._device_categories = sensor_config.get("device_categories", {})
 
@@ -162,6 +168,9 @@ class BroetjeSensor(BroetjeEntity, SensorEntity):
                 category_code, f"0x{category_code:02X}"
             )
             return f"{category_name}-{variant:02d}"
+
+        if self._value_format == "hex":
+            return f"0x{int(value):02X}"
 
         # Round temperature values to 1 decimal
         if self._attr_device_class == SensorDeviceClass.TEMPERATURE:

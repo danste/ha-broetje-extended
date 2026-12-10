@@ -67,6 +67,7 @@ Alle Brötje Wärmepumpen oder Gasthermen mit einem der beiden oben genannten Mo
 - **Lese- und Schreibunterstützung (ausgewählte Register)**: Schwerpunkt bleibt Monitoring; für ausgewählte IWR Holding-Register ist sicheres Schreiben über `number`/`select`/`climate` Entitäten möglich
 - **IWR**: Die Entitätenzahl hängt von den ausgewählten Zonen und optionalen Tagesprogrammen ab — Hauptgerät, Zonenparameter und Messwerte, Geräteinformationen, Wartung, Fehlerdiagnose
 - **Rein lesende Zeitdiagnose**: Ferienbeginn/-ende und Ende einer temporären Betriebsart je Zone; Tagesprogramm-Sensoren sind zur Schonung der Abfrage standardmäßig deaktiviert. Siehe [Zonen und Parameter](docs/ZONES_AND_PARAMETERS.md).
+- **Zusätzliche lesende Diagnoseparameter**: dokumentierte Geräte-, Zonen- und Zusatzerzeugerwerte mit verständlicher Beschreibung. Sicherheitskritische (`⚠`) und regelungsrelevante (`⚙`) Zusatzsensoren sind zunächst deaktiviert; sie sind keine Bedienelemente.
 - **ISR**: 117 Entitäten (100 Sensoren + 17 Binärsensoren) in 6 Kategorien
 - **Zonenerkennung** (IWR): Erkennt aktive Zonen automatisch durch Auslesen der Zonentyp- und Zonenfunktionsregister vom Gerät; aktive Zonen werden vorausgewählt, inaktive angezeigt aber nicht ausgewählt. Manuelle Auswahl ebenfalls möglich.
 - **Climate-Subsystem** (IWR): Pro Zone werden Home-Assistant-`climate` Entitäten bereitgestellt (Thermostat-Karte kompatibel) mit Isttemperatur, Solltemperatur und HVAC-Modus/Aktion.

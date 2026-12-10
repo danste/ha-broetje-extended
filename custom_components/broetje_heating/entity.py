@@ -105,6 +105,15 @@ class BroetjeEntity(CoordinatorEntity[BroetjeModbusCoordinator]):
         )
         if description := entity_config.get("description_de"):
             attrs["beschreibung"] = description
+        if criticality := entity_config.get("criticality"):
+            is_control = (
+                self._entity_key in self.coordinator.numbers
+                or self._entity_key in self.coordinator.selects
+            )
+            attrs["parameterklasse"] = (
+                ("sicherheitskritisch" if criticality == "safety" else "regelungsrelevant")
+                + (" – Bedienelement" if is_control else " – nur lesen")
+            )
 
         scale = reg_config.get("scale", 1)
         if scale != 1:

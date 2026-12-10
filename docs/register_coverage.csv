@@ -1,5 +1,7 @@
 register_key,address,count,type,category,description,documented_access,csv_implemented_access,platforms,writable_in_code,device_availability
+xlsx_s2_1,1,10,holding,code-only,Manufacturer code; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 gateway_device_type,11,1,holding,Device Information,Gateway device type,R,R,sensors,no,unverified
+xlsx_s2_12,12,1,holding,code-only,Alternative Modbus mapping; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 devices_connected,128,1,holding,System Discovery,Devices connected,R,R,sensors,no,unverified
 board1_device_type,129,1,holding,System Discovery,Board 1 device type,R,R,sensors,no,unverified
 board1_software_version,130,1,holding,System Discovery,Board 1 software version,R,R,sensors,no,unverified
@@ -59,10 +61,14 @@ zones_dhw,193,1,holding,System Discovery,DHW zones,R,R,sensors,no,unverified
 zones_process_heat,194,1,holding,System Discovery,Process heat zones,R,R,sensors,no,unverified
 zones_swimming_pool,195,1,holding,System Discovery,Swimming pool zones,R,R,sensors,no,unverified
 zones_others,196,1,holding,System Discovery,Other zones,R,R,sensors,no,unverified
+xlsx_s3_197,197,1,holding,code-only,Buffer tank present; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s3_198,198,1,holding,code-only,Cascade role; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s3_200,200,1,holding,code-only,Discovery reset status; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 control_power,256,1,holding,Main Controller Monitoring,Control power setpoint,R/W,R,sensors,no,unverified
 control_temperature,257,1,holding,Main Controller Monitoring,Control temperature setpoint,R/W,R,sensors,no,unverified
 control_algorithm_type,258,1,holding,Main Controller Monitoring,Control algorithm type (0=Remote temperature and power; 1=Remote power; 2=Remote temperature; 3=Monitoring only),R/W,R,sensors,no,unverified
 control_heat_demand_type,259,1,holding,Main Controller Monitoring,Control heat demand type (0=Standby; 7=Heating; 8=Cooling),R/W,R,sensors,no,unverified
+xlsx_s4_260,260,1,holding,code-only,External heat demand setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 system_power,272,1,holding,Main Controller Monitoring,System power,R,R,sensors,no,unverified
 cu_flow_temperature,273,1,holding,Main Controller Monitoring,Flow temperature (CU),R,R,sensors,no,unverified
 cu_return_temperature,274,1,holding,Main Controller Monitoring,Return temperature (CU),R,R,sensors,no,unverified
@@ -73,6 +79,7 @@ demand_heat_engine_active,275,1,holding,Main Controller Monitoring,Heat engine a
 demand_manual_heat,275,1,holding,Main Controller Monitoring,Manual heat demand [bit 3],R,R,binary_sensors,no,unverified
 demand_mixing_circuits,275,1,holding,Main Controller Monitoring,Mixing circuits allowed [bit 1],R,R,binary_sensors,no,unverified
 demand_valves_open_safety,275,1,holding,Main Controller Monitoring,Valves open / pump running (safety) [bit 2],R,R,binary_sensors,no,unverified
+xlsx_s4_276,276,1,holding,code-only,Special status bitfield; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 error_list,277,1,holding,Main Controller Monitoring,error_list,R,R,none,no,unverified
 status_backup1_on,279,1,holding,Main Controller Monitoring,Electrical backup 1 on [bit 2],R,R,binary_sensors,no,unverified
 status_backup2_on,279,1,holding,Main Controller Monitoring,Electrical backup 2 on [bit 3],R,R,binary_sensors,no,unverified
@@ -89,6 +96,19 @@ output_ch_active,280,1,holding,Main Controller Monitoring,CH active [bit 5],R,R,
 output_cooling_active,280,1,holding,Main Controller Monitoring,Cooling active [bit 6],R,R,binary_sensors,no,unverified
 output_dhw_active,280,1,holding,Main Controller Monitoring,DHW active [bit 4],R,R,binary_sensors,no,unverified
 output_pump,280,1,holding,Main Controller Monitoring,Pump [bit 0],R,R,binary_sensors,no,unverified
+xlsx_s4_288,288,2,holding,code-only,Burner starts; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s4_290,290,2,holding,code-only,Burner operating hours; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s4_292,292,1,holding,code-only,"Operation since service, raw; documented read-only diagnostic display.",not in CSV,not in CSV,sensors,no,unverified
+xlsx_s4_293,293,2,holding,code-only,Compressor starts since service; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s4_295,295,2,holding,code-only,Backup stage 1 starts; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s4_297,297,2,holding,code-only,"Backup stage 1 runtime, raw; documented read-only diagnostic display.",not in CSV,not in CSV,sensors,no,unverified
+xlsx_s4_299,299,2,holding,code-only,Backup stage 2 starts; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s4_301,301,2,holding,code-only,Backup stage 2 operating hours; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s4_303,303,2,holding,code-only,Appliance operating hours; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s4_340,340,1,holding,code-only,HMI status field 1; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s4_341,341,1,holding,code-only,HMI status field 2; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s4_342,342,1,holding,code-only,HMI status field 3; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+appliance_time,350,3,holding,code-only,Appliance clock; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 outside_temperature,384,1,holding,Appliance - Temperatures,Outside temperature,R,R,sensors,no,unverified
 seasonal_mode,385,1,holding,Appliance - Temperatures,Seasonal mode (0=Winter; 1=Frost protection; 2=Summer neutral band; 3=Summer),R,R,sensors,no,unverified
 summer_winter_threshold,386,1,holding,Appliance - Temperatures,Summer/winter switchover temperature,R/W,R,sensors,no,unverified
@@ -111,6 +131,9 @@ sub_status,412,1,holding,Appliance - Measurements,"Sub status (0=Standby; 1=Anti
 relative_power,413,1,holding,Appliance - Measurements,Relative power,R,R,sensors,no,unverified
 power_setpoint,414,1,holding,Appliance - Measurements,Power setpoint,R,R,sensors,no,unverified
 ionization_current,415,1,holding,Appliance - Measurements,Ionization current,R,R,sensors,no,unverified
+xlsx_s5_416,416,1,holding,code-only,Internal heat demand power; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s5_417,417,1,holding,code-only,Internal heat demand temperature; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s5_418,418,1,holding,code-only,Internal heat demand type; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 total_starts,419,2,holding,Appliance - Measurements,Total starts,R,R,sensors,no,unverified
 total_operating_hours,421,2,holding,Appliance - Measurements,Total operating hours,R,R,sensors,no,unverified
 backup1_starts,423,2,holding,Appliance - Measurements,Backup 1 starts,R,R,sensors,no,unverified
@@ -128,6 +151,7 @@ thermal_delivered_ch,445,2,holding,Appliance,Thermal energy delivered CH,R,R,sen
 thermal_delivered_dhw,447,2,holding,Appliance,Thermal energy delivered DHW,R,R,sensors,no,unverified
 thermal_delivered_cooling,449,2,holding,Appliance,Thermal energy delivered cooling,R,R,sensors,no,unverified
 energy_delivered_backup,451,2,holding,Appliance,Energy delivered backup,R,R,sensors,no,unverified
+xlsx_s5_458,458,1,holding,code-only,System flow temperature setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 pump_speed,459,1,holding,Appliance,Pump speed,R,R,sensors,no,unverified
 actual_power,460,2,holding,Appliance,Actual power,R,R,sensors,no,unverified
 hybrid_cop,462,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
@@ -141,13 +165,23 @@ hybrid_electricity_co2_dhw_appliance,469,1,holding,code-only,"Configured CO₂ f
 hybrid_fossil_co2_appliance,470,1,holding,code-only,"Configured CO₂ factor for gas or oil; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
 hybrid_boiler_efficiency_appliance,471,1,holding,code-only,Boiler efficiency configured in the hybrid controller; vendor scale factor 0.01.,not in CSV,not in CSV,sensors,no,unverified
 hybrid_primary_energy_cop_threshold_appliance,472,1,holding,code-only,COP threshold above which the heat pump is allowed when primary-energy strategy is selected.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s5_473,473,1,holding,code-only,Blocking input 1 contact logic; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s5_474,474,1,holding,code-only,Blocking input 2 contact logic; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s5_475,475,1,holding,code-only,Blocking input 2 function; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s5_476,476,1,holding,code-only,Blocking input function; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 dhw_minimum_heating_time,477,1,holding,code-only,"Minimum central-heating time before domestic hot-water production, in hours.",not in CSV,not in CSV,sensors,no,unverified
 dhw_maximum_production_time,478,1,holding,code-only,"Maximum allowed domestic hot-water production time, in hours.",not in CSV,not in CSV,sensors,no,unverified
 dhw_eco_comfort_mode,479,1,holding,code-only,,not in CSV,not in CSV,selects,yes,unverified
+xlsx_s5_480,480,1,holding,code-only,Current silent mode; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 hp_defrost,481,1,holding,Appliance,Heat pump defrost (0=No; 1=Yes),R,R,binary_sensors,no,unverified
 backup_type_appliance,482,1,holding,code-only,"Type of supplementary heat source, such as electric backup or boiler.",not in CSV,not in CSV,sensors,no,unverified
 backup_block_outdoor_temperature,487,1,holding,code-only,Outdoor temperature above which supplementary heat is blocked during normal central heating; not a universal bivalence temperature.,not in CSV,not in CSV,sensors,no,unverified
 backup_stage_start_delay,488,1,holding,code-only,"Delay before the next backup stage starts in central-heating mode, in minutes.",not in CSV,not in CSV,sensors,no,unverified
+xlsx_s5_489,489,1,holding,code-only,Heat-pump low-temperature stop; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s5_490,490,1,holding,code-only,Silent mode setting; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s5_491,491,1,holding,code-only,"Silent mode start time, raw; documented read-only diagnostic display.",not in CSV,not in CSV,sensors,no,unverified
+xlsx_s5_492,492,1,holding,code-only,"Silent mode end time, raw; documented read-only diagnostic display.",not in CSV,not in CSV,sensors,no,unverified
+xlsx_s5_493,493,2,holding,code-only,Total pump starts; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 ch_enabled,500,1,holding,Appliance - Control,Central heating enabled (0=Off; 1=On),R/W,R,sensors,no,unverified
 dhw_enabled,501,1,holding,Appliance - Control,DHW enabled (0=Off; 1=On),R/W,R,sensors,no,unverified
 cooling_enabled,502,1,holding,Appliance - Control,Cooling enabled (0=Off; 1=Active cooling; 2=Free cooling),R/W,R,sensors,no,unverified
@@ -157,6 +191,7 @@ service_notification,513,1,holding,Service,Service notification (0=None; 1=Servi
 hours_producing_since_service,514,1,holding,Service,Hours producing since service,R,R,sensors,no,unverified
 hours_since_service,515,1,holding,Service,Hours since service,R,R,sensors,no,unverified
 starts_since_service,516,2,holding,Service,Starts since service,R,R,sensors,no,unverified
+xlsx_s6_530,530,1,holding,code-only,Current generic error code; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 error_present,531,1,holding,Service,Error present,R,R,binary_sensors,no,unverified
 board1_error_code,532,1,holding,Service,Board 1 error code,R,R,sensors,no,unverified
 board1_error_severity,533,1,holding,Service,Board 1 error severity (0=Locking; 3=Blocking; 6=Warning; 255=No error),R,R,sensors,no,unverified
@@ -168,7 +203,9 @@ board4_error_code,538,1,holding,Service,Board 4 error code,R,R,sensors,no,unveri
 board4_error_severity,539,1,holding,Service,Board 4 error severity (0=Locking; 3=Blocking; 6=Warning; 255=No error),R,R,sensors,no,unverified
 zone1_zone_type,640,1,holding,Zones - Parameters,Zone 1 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone1_function,641,1,holding,Zones - Parameters,Zone 1 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_642,642,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone1_device_type,645,1,holding,Zones - Parameters,Zone 1 device type,R,R,sensors,no,unverified
+xlsx_s7_646,646,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone1_fixed_flow_setpoint,648,1,holding,Zones - Parameters,Zone 1 fixed flow setpoint,R,R,sensors,no,unverified
 zone1_control_mode,649,1,holding,Zones - Parameters,Zone 1 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone1_comfort_setpoint_1,650,1,holding,Zones - Parameters,Zone 1 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -241,6 +278,7 @@ zone1_program4_day7,959,10,holding,code-only,Switch times and setpoint activitie
 zone1_holiday_start,971,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone1_holiday_end,974,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone1_temporary_mode_end,978,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_981,981,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone1_flow_temp,1100,1,holding,Zones - Measurements,Zone 1 flow temperature,R,R,sensors,no,unverified
 zone1_flow_setpoint,1101,1,holding,Zones - Measurements,Zone 1 flow setpoint,R,R,sensors,no,unverified
 zone1_room_setpoint,1102,1,holding,Zones - Measurements,Zone 1 room setpoint,R,R,sensors,no,unverified
@@ -262,7 +300,9 @@ zone1_dhw_tank_temp_bottom,1119,1,holding,code-only,,not in CSV,not in CSV,senso
 zone1_dhw_tank_temp_top,1120,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 zone2_zone_type,1152,1,holding,Zones - Parameters,Zone 2 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone2_function,1153,1,holding,Zones - Parameters,Zone 2 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_1154,1154,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone2_device_type,1157,1,holding,Zones - Parameters,Zone 2 device type,R,R,sensors,no,unverified
+xlsx_s7_1158,1158,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone2_fixed_flow_setpoint,1160,1,holding,Zones - Parameters,Zone 2 fixed flow setpoint,R,R,sensors,no,unverified
 zone2_control_mode,1161,1,holding,Zones - Parameters,Zone 2 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone2_comfort_setpoint_1,1162,1,holding,Zones - Parameters,Zone 2 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -335,6 +375,7 @@ zone2_program4_day7,1471,10,holding,code-only,Switch times and setpoint activiti
 zone2_holiday_start,1483,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone2_holiday_end,1486,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone2_temporary_mode_end,1490,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_1493,1493,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone2_flow_temp,1612,1,holding,Zones - Measurements,Zone 2 flow temperature,R,R,sensors,no,unverified
 zone2_flow_setpoint,1613,1,holding,Zones - Measurements,Zone 2 flow setpoint,R,R,sensors,no,unverified
 zone2_room_setpoint,1614,1,holding,Zones - Measurements,Zone 2 room setpoint,R,R,sensors,no,unverified
@@ -356,7 +397,9 @@ zone2_dhw_tank_temp_bottom,1631,1,holding,code-only,,not in CSV,not in CSV,senso
 zone2_dhw_tank_temp_top,1632,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 zone3_zone_type,1664,1,holding,Zones - Parameters,Zone 3 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone3_function,1665,1,holding,Zones - Parameters,Zone 3 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_1666,1666,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone3_device_type,1669,1,holding,Zones - Parameters,Zone 3 device type,R,R,sensors,no,unverified
+xlsx_s7_1670,1670,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone3_fixed_flow_setpoint,1672,1,holding,Zones - Parameters,Zone 3 fixed flow setpoint,R,R,sensors,no,unverified
 zone3_control_mode,1673,1,holding,Zones - Parameters,Zone 3 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone3_comfort_setpoint_1,1674,1,holding,Zones - Parameters,Zone 3 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -429,6 +472,7 @@ zone3_program4_day7,1983,10,holding,code-only,Switch times and setpoint activiti
 zone3_holiday_start,1995,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone3_holiday_end,1998,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone3_temporary_mode_end,2002,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_2005,2005,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone3_flow_temp,2124,1,holding,Zones - Measurements,Zone 3 flow temperature,R,R,sensors,no,unverified
 zone3_flow_setpoint,2125,1,holding,Zones - Measurements,Zone 3 flow setpoint,R,R,sensors,no,unverified
 zone3_room_setpoint,2126,1,holding,Zones - Measurements,Zone 3 room setpoint,R,R,sensors,no,unverified
@@ -450,7 +494,9 @@ zone3_dhw_tank_temp_bottom,2143,1,holding,code-only,,not in CSV,not in CSV,senso
 zone3_dhw_tank_temp_top,2144,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 zone4_zone_type,2176,1,holding,Zones - Parameters,Zone 4 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone4_function,2177,1,holding,Zones - Parameters,Zone 4 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_2178,2178,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone4_device_type,2181,1,holding,Zones - Parameters,Zone 4 device type,R,R,sensors,no,unverified
+xlsx_s7_2182,2182,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone4_fixed_flow_setpoint,2184,1,holding,Zones - Parameters,Zone 4 fixed flow setpoint,R,R,sensors,no,unverified
 zone4_control_mode,2185,1,holding,Zones - Parameters,Zone 4 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone4_comfort_setpoint_1,2186,1,holding,Zones - Parameters,Zone 4 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -523,6 +569,7 @@ zone4_program4_day7,2495,10,holding,code-only,Switch times and setpoint activiti
 zone4_holiday_start,2507,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone4_holiday_end,2510,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone4_temporary_mode_end,2514,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_2517,2517,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone4_flow_temp,2636,1,holding,Zones - Measurements,Zone 4 flow temperature,R,R,sensors,no,unverified
 zone4_flow_setpoint,2637,1,holding,Zones - Measurements,Zone 4 flow setpoint,R,R,sensors,no,unverified
 zone4_room_setpoint,2638,1,holding,Zones - Measurements,Zone 4 room setpoint,R,R,sensors,no,unverified
@@ -544,7 +591,9 @@ zone4_dhw_tank_temp_bottom,2655,1,holding,code-only,,not in CSV,not in CSV,senso
 zone4_dhw_tank_temp_top,2656,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 zone5_zone_type,2688,1,holding,Zones - Parameters,Zone 5 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone5_function,2689,1,holding,Zones - Parameters,Zone 5 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_2690,2690,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone5_device_type,2693,1,holding,Zones - Parameters,Zone 5 device type,R,R,sensors,no,unverified
+xlsx_s7_2694,2694,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone5_fixed_flow_setpoint,2696,1,holding,Zones - Parameters,Zone 5 fixed flow setpoint,R,R,sensors,no,unverified
 zone5_control_mode,2697,1,holding,Zones - Parameters,Zone 5 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone5_comfort_setpoint_1,2698,1,holding,Zones - Parameters,Zone 5 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -617,6 +666,7 @@ zone5_program4_day7,3007,10,holding,code-only,Switch times and setpoint activiti
 zone5_holiday_start,3019,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone5_holiday_end,3022,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone5_temporary_mode_end,3026,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_3029,3029,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone5_flow_temp,3148,1,holding,Zones - Measurements,Zone 5 flow temperature,R,R,sensors,no,unverified
 zone5_flow_setpoint,3149,1,holding,Zones - Measurements,Zone 5 flow setpoint,R,R,sensors,no,unverified
 zone5_room_setpoint,3150,1,holding,Zones - Measurements,Zone 5 room setpoint,R,R,sensors,no,unverified
@@ -638,7 +688,9 @@ zone5_dhw_tank_temp_bottom,3167,1,holding,code-only,,not in CSV,not in CSV,senso
 zone5_dhw_tank_temp_top,3168,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 zone6_zone_type,3200,1,holding,Zones - Parameters,Zone 6 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone6_function,3201,1,holding,Zones - Parameters,Zone 6 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_3202,3202,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone6_device_type,3205,1,holding,Zones - Parameters,Zone 6 device type,R,R,sensors,no,unverified
+xlsx_s7_3206,3206,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone6_fixed_flow_setpoint,3208,1,holding,Zones - Parameters,Zone 6 fixed flow setpoint,R,R,sensors,no,unverified
 zone6_control_mode,3209,1,holding,Zones - Parameters,Zone 6 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone6_comfort_setpoint_1,3210,1,holding,Zones - Parameters,Zone 6 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -711,6 +763,7 @@ zone6_program4_day7,3519,10,holding,code-only,Switch times and setpoint activiti
 zone6_holiday_start,3531,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone6_holiday_end,3534,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone6_temporary_mode_end,3538,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_3541,3541,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone6_flow_temp,3660,1,holding,Zones - Measurements,Zone 6 flow temperature,R,R,sensors,no,unverified
 zone6_flow_setpoint,3661,1,holding,Zones - Measurements,Zone 6 flow setpoint,R,R,sensors,no,unverified
 zone6_room_setpoint,3662,1,holding,Zones - Measurements,Zone 6 room setpoint,R,R,sensors,no,unverified
@@ -732,7 +785,9 @@ zone6_dhw_tank_temp_bottom,3679,1,holding,code-only,,not in CSV,not in CSV,senso
 zone6_dhw_tank_temp_top,3680,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 zone7_zone_type,3712,1,holding,Zones - Parameters,Zone 7 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone7_function,3713,1,holding,Zones - Parameters,Zone 7 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_3714,3714,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone7_device_type,3717,1,holding,Zones - Parameters,Zone 7 device type,R,R,sensors,no,unverified
+xlsx_s7_3718,3718,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone7_fixed_flow_setpoint,3720,1,holding,Zones - Parameters,Zone 7 fixed flow setpoint,R,R,sensors,no,unverified
 zone7_control_mode,3721,1,holding,Zones - Parameters,Zone 7 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone7_comfort_setpoint_1,3722,1,holding,Zones - Parameters,Zone 7 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -805,6 +860,7 @@ zone7_program4_day7,4031,10,holding,code-only,Switch times and setpoint activiti
 zone7_holiday_start,4043,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone7_holiday_end,4046,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone7_temporary_mode_end,4050,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_4053,4053,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone7_flow_temp,4172,1,holding,Zones - Measurements,Zone 7 flow temperature,R,R,sensors,no,unverified
 zone7_flow_setpoint,4173,1,holding,Zones - Measurements,Zone 7 flow setpoint,R,R,sensors,no,unverified
 zone7_room_setpoint,4174,1,holding,Zones - Measurements,Zone 7 room setpoint,R,R,sensors,no,unverified
@@ -822,7 +878,9 @@ zone7_dhw_tank_temp_bottom,4191,1,holding,code-only,,not in CSV,not in CSV,senso
 zone7_dhw_tank_temp_top,4192,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 zone8_zone_type,4224,1,holding,Zones - Parameters,Zone 8 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone8_function,4225,1,holding,Zones - Parameters,Zone 8 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_4226,4226,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone8_device_type,4229,1,holding,Zones - Parameters,Zone 8 device type,R,R,sensors,no,unverified
+xlsx_s7_4230,4230,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone8_fixed_flow_setpoint,4232,1,holding,Zones - Parameters,Zone 8 fixed flow setpoint,R,R,sensors,no,unverified
 zone8_control_mode,4233,1,holding,Zones - Parameters,Zone 8 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone8_comfort_setpoint_1,4234,1,holding,Zones - Parameters,Zone 8 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -895,6 +953,7 @@ zone8_program4_day7,4543,10,holding,code-only,Switch times and setpoint activiti
 zone8_holiday_start,4555,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone8_holiday_end,4558,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone8_temporary_mode_end,4562,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_4565,4565,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone8_flow_temp,4684,1,holding,Zones - Measurements,Zone 8 flow temperature,R,R,sensors,no,unverified
 zone8_flow_setpoint,4685,1,holding,Zones - Measurements,Zone 8 flow setpoint,R,R,sensors,no,unverified
 zone8_room_setpoint,4686,1,holding,Zones - Measurements,Zone 8 room setpoint,R,R,sensors,no,unverified
@@ -911,7 +970,9 @@ zone8_dhw_tank_temp_bottom,4703,1,holding,code-only,,not in CSV,not in CSV,senso
 zone8_dhw_tank_temp_top,4704,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 zone9_zone_type,4736,1,holding,Zones - Parameters,Zone 9 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone9_function,4737,1,holding,Zones - Parameters,Zone 9 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_4738,4738,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone9_device_type,4741,1,holding,Zones - Parameters,Zone 9 device type,R,R,sensors,no,unverified
+xlsx_s7_4742,4742,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone9_fixed_flow_setpoint,4744,1,holding,Zones - Parameters,Zone 9 fixed flow setpoint,R,R,sensors,no,unverified
 zone9_control_mode,4745,1,holding,Zones - Parameters,Zone 9 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone9_comfort_setpoint_1,4746,1,holding,Zones - Parameters,Zone 9 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -985,6 +1046,7 @@ zone9_program4_day7,5055,10,holding,code-only,Switch times and setpoint activiti
 zone9_holiday_start,5067,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone9_holiday_end,5070,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone9_temporary_mode_end,5074,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_5077,5077,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone7_activity,5121,1,holding,Zones - Measurements,Zone 7 activity (0=Off; 1=Eco; 2=Comfort; 3=Anti-legionella),R,R,sensors,no,unverified
 zone7_operating_mode,5122,1,holding,Zones - Measurements,Zone 7 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
 zone7_pump,5124,1,holding,Zones - Measurements,Zone 7 pump,R,R,binary_sensors,no,unverified
@@ -1006,7 +1068,9 @@ zone9_dhw_tank_temp_bottom,5215,1,holding,code-only,,not in CSV,not in CSV,senso
 zone9_dhw_tank_temp_top,5216,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 zone10_zone_type,5248,1,holding,Zones - Parameters,Zone 10 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone10_function,5249,1,holding,Zones - Parameters,Zone 10 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_5250,5250,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone10_device_type,5253,1,holding,Zones - Parameters,Zone 10 device type,R,R,sensors,no,unverified
+xlsx_s7_5254,5254,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone10_fixed_flow_setpoint,5256,1,holding,Zones - Parameters,Zone 10 fixed flow setpoint,R,R,sensors,no,unverified
 zone10_control_mode,5257,1,holding,Zones - Parameters,Zone 10 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone10_comfort_setpoint_1,5258,1,holding,Zones - Parameters,Zone 10 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -1079,6 +1143,7 @@ zone10_program4_day7,5567,10,holding,code-only,Switch times and setpoint activit
 zone10_holiday_start,5579,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone10_holiday_end,5582,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone10_temporary_mode_end,5586,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_5589,5589,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone8_activity,5633,1,holding,Zones - Measurements,Zone 8 activity (0=Off; 1=Eco; 2=Comfort; 3=Anti-legionella),R,R,sensors,no,unverified
 zone8_operating_mode,5634,1,holding,Zones - Measurements,Zone 8 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
 zone8_pump,5636,1,holding,Zones - Measurements,Zone 8 pump,R,R,binary_sensors,no,unverified
@@ -1100,7 +1165,9 @@ zone10_dhw_tank_temp_bottom,5727,1,holding,code-only,,not in CSV,not in CSV,sens
 zone10_dhw_tank_temp_top,5728,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 zone11_zone_type,5760,1,holding,Zones - Parameters,Zone 11 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone11_function,5761,1,holding,Zones - Parameters,Zone 11 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_5762,5762,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone11_device_type,5765,1,holding,Zones - Parameters,Zone 11 device type,R,R,sensors,no,unverified
+xlsx_s7_5766,5766,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone11_fixed_flow_setpoint,5768,1,holding,Zones - Parameters,Zone 11 fixed flow setpoint,R,R,sensors,no,unverified
 zone11_control_mode,5769,1,holding,Zones - Parameters,Zone 11 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone11_comfort_setpoint_1,5770,1,holding,Zones - Parameters,Zone 11 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -1173,6 +1240,7 @@ zone11_program4_day7,6079,10,holding,code-only,Switch times and setpoint activit
 zone11_holiday_start,6091,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone11_holiday_end,6094,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone11_temporary_mode_end,6098,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_6101,6101,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone9_activity,6145,1,holding,Zones - Measurements,Zone 9 activity (0=Off; 1=Eco; 2=Comfort; 3=Anti-legionella),R,R,sensors,no,unverified
 zone9_operating_mode,6146,1,holding,Zones - Measurements,Zone 9 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
 zone9_pump,6148,1,holding,Zones - Measurements,Zone 9 pump,R,R,binary_sensors,no,unverified
@@ -1194,7 +1262,9 @@ zone11_dhw_tank_temp_bottom,6239,1,holding,code-only,,not in CSV,not in CSV,sens
 zone11_dhw_tank_temp_top,6240,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 zone12_zone_type,6272,1,holding,Zones - Parameters,Zone 12 type (0=Not present; 1=CH only; 2=CH and cooling; 3=DHW; 4=Process heat; 5=Swimming pool; 254=Other),R,R,sensors,no,unverified
 zone12_function,6273,1,holding,Zones - Parameters,Zone 12 function (0=Disabled; 1=Direct; 2=Mixing circuit; 3=Swimming pool; 4=High temperature; 5=Fan convector; 6=DHW tank; 7=Electrical DHW; 8=Time program; 9=Process heat; 10=DHW layered; 11=DHW internal tank; 12=DHW commercial tank; 13=Occupied; 254=DHW primary),R,R,sensors,no,unverified
+xlsx_s7_6274,6274,3,holding,code-only,Zone short name; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone12_device_type,6277,1,holding,Zones - Parameters,Zone 12 device type,R,R,sensors,no,unverified
+xlsx_s7_6278,6278,1,holding,code-only,Zone owner instance; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone12_fixed_flow_setpoint,6280,1,holding,Zones - Parameters,Zone 12 fixed flow setpoint,R,R,sensors,no,unverified
 zone12_control_mode,6281,1,holding,Zones - Parameters,Zone 12 control mode (0=Scheduling; 1=Manual; 2=Off),R/W,R/W,climates+selects,yes,unverified
 zone12_comfort_setpoint_1,6282,1,holding,Zones - Parameters,Zone 12 comfort setpoint 1,R/W,R,sensors,no,unverified
@@ -1267,6 +1337,7 @@ zone12_program4_day7,6591,10,holding,code-only,Switch times and setpoint activit
 zone12_holiday_start,6603,3,holding,code-only,Start of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone12_holiday_end,6606,3,holding,code-only,End of the configured holiday period in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
 zone12_temporary_mode_end,6610,3,holding,code-only,End of a temporary zone mode in device-local time. Empty timestamps are unavailable.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s7_6613,6613,1,holding,code-only,Cooling flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 zone10_activity,6657,1,holding,Zones - Measurements,Zone 10 activity (0=Off; 1=Eco; 2=Comfort; 3=Anti-legionella),R,R,sensors,no,unverified
 zone10_operating_mode,6658,1,holding,Zones - Measurements,Zone 10 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
 zone10_pump,6660,1,holding,Zones - Measurements,Zone 10 pump,R,R,binary_sensors,no,unverified
@@ -1292,6 +1363,8 @@ zone11_activity,7169,1,holding,Zones - Measurements,Zone 11 activity (0=Off; 1=E
 zone11_operating_mode,7170,1,holding,Zones - Measurements,Zone 11 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
 zone11_pump,7172,1,holding,Zones - Measurements,Zone 11 pump,R,R,binary_sensors,no,unverified
 zone11_flow_measurement,7173,1,holding,Zones - Measurements,Zone 11 flow measurement,R,R,binary_sensors,no,unverified
+xlsx_s9_7207,7207,1,holding,code-only,"Required generators, raw; documented read-only diagnostic display.",not in CSV,not in CSV,sensors,no,unverified
+xlsx_s9_7208,7208,1,holding,code-only,"Temporary generator order, raw; documented read-only diagnostic display.",not in CSV,not in CSV,sensors,no,unverified
 buffer_hysteresis_start,7500,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
 buffer_hysteresis_stop,7501,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
 buffer_pump_post_run,7502,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
@@ -1311,6 +1384,19 @@ zone12_activity,7681,1,holding,Zones - Measurements,Zone 12 activity (0=Off; 1=E
 zone12_operating_mode,7682,1,holding,Zones - Measurements,Zone 12 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
 zone12_pump,7684,1,holding,Zones - Measurements,Zone 12 pump,R,R,binary_sensors,no,unverified
 zone12_flow_measurement,7685,1,holding,Zones - Measurements,Zone 12 flow measurement,R,R,binary_sensors,no,unverified
+xlsx_s12_9200,9200,1,holding,code-only,Backup flow temperature; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9202,9202,1,holding,code-only,Backup hot-water setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9203,9203,1,holding,code-only,Backup water pressure; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9204,9204,1,holding,code-only,Backup main status; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9205,9205,1,holding,code-only,Backup substatus; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9206,9206,2,holding,code-only,Backup burner or compressor starts; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9208,9208,2,holding,code-only,Backup burner hours; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9210,9210,2,holding,code-only,Backup operating hours; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9212,9212,2,holding,code-only,Backup heating energy consumed; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9214,9214,2,holding,code-only,Backup hot-water energy consumed; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9216,9216,1,holding,code-only,Backup system flow setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9217,9217,1,holding,code-only,"Backup pump speed, scaled; documented read-only diagnostic display.",not in CSV,not in CSV,sensors,no,unverified
+xlsx_s12_9220,9220,1,holding,code-only,Backup service required; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 hybrid_mode_backup,9221,1,holding,code-only,Strategy used by the hybrid controller to choose between heat pump and backup heat source.,not in CSV,not in CSV,sensors,no,unverified
 hybrid_electricity_high_tariff_backup,9222,1,holding,code-only,Configured high-tariff electricity price. The vendor does not specify a currency unit; raw value.,not in CSV,not in CSV,sensors,no,unverified
 hybrid_electricity_low_tariff_backup,9223,1,holding,code-only,Configured low-tariff electricity price. The vendor does not specify a currency unit; raw value.,not in CSV,not in CSV,sensors,no,unverified
@@ -1322,3 +1408,9 @@ hybrid_boiler_efficiency_backup,9228,1,holding,code-only,Boiler efficiency confi
 hybrid_primary_energy_cop_threshold_backup,9229,1,holding,code-only,COP threshold above which the heat pump is allowed when primary-energy strategy is selected.,not in CSV,not in CSV,sensors,no,unverified
 cop,9230,1,holding,Appliance - Efficiency,COP,R,R,sensors,no,unverified
 cop_threshold,9231,1,holding,Appliance - Efficiency,COP threshold,R,R,sensors,no,unverified
+xlsx_s13_21020,21020,1,holding,code-only,Communication-loss demand mode; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s13_21021,21021,1,holding,code-only,Communication-loss fallback strategy; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s13_21022,21022,1,holding,code-only,Fallback demand hold time; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s13_21023,21023,1,holding,code-only,Fallback power setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s13_21024,21024,1,holding,code-only,Fallback temperature setpoint; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
+xlsx_s13_21025,21025,1,holding,code-only,Fallback demand type; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified

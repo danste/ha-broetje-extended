@@ -1,54 +1,19 @@
 register_key,address,count,source,description,documented_access,present_from_version,device_availability
-xlsx_s2_1,1,10,xlsx-sheet2,Manufacturer Code (= VAT code) of the device,R,1.00,unverified
-xlsx_s2_12,12,1,xlsx-sheet2,Alternative Modbus mapping,r/W,1.02,unverified
 xlsx_s3_157,157,3,xlsx-sheet3,"Article Number of device located on instance 5( CU-EHC, EEC, SCB,..)",R,1.00,unverified
 xlsx_s3_163,163,3,xlsx-sheet3,"Article Number of device located on instance 6( CU-EHC, EEC, SCB,..)",R,1.00,unverified
 xlsx_s3_169,169,3,xlsx-sheet3,"Article Number of device located on instance 7( CU-EHC, EEC, SCB,..)",R,1.00,unverified
 xlsx_s3_175,175,3,xlsx-sheet3,"Article Number of device located on instance 8( CU-EHC, EEC, SCB,..)",R,1.00,unverified
 xlsx_s3_181,181,3,xlsx-sheet3,"Article Number of device located on instance 9( CU-EHC, EEC, SCB,..)",R,1.00,unverified
-xlsx_s3_197,197,1,xlsx-sheet3,Buffer Tank is active on the appliance,R,,unverified
-xlsx_s3_198,198,1,xlsx-sheet3,the appliance is part of a cascade,R,,unverified
-xlsx_s3_200,200,1,xlsx-sheet3,Reset discovery table. Set to 0x5A to execute the order. Reset to 0 by the GTW-08,R/W,1.00,unverified
-xlsx_s4_260,260,1,xlsx-sheet4,External Remote Management: Heat demand  Temperature setpoint  Cooling to send to the CU device,R/W,1.02,unverified
-xlsx_s4_276,276,1,xlsx-sheet4,Special Status bitfield of the appliance /cascade,R,1.00,unverified
 xlsx_s4_278,278,1,xlsx-sheet4,Appliance error priority,R,1.00,unverified
-xlsx_s4_288,288,2,xlsx-sheet4,Counter burner starts,R,1.00,unverified
-xlsx_s4_290,290,2,xlsx-sheet4,Counter Burning Hours,R,1.00,unverified
-xlsx_s4_292,292,1,xlsx-sheet4,Number of hours appliance was active after service,R,1.00,unverified
-xlsx_s4_293,293,2,xlsx-sheet4,Number of successful Compressor Starts after service,R,1.00,unverified
-xlsx_s4_295,295,2,xlsx-sheet4,counter Backup1 starts,R,1.00,unverified
-xlsx_s4_297,297,2,xlsx-sheet4,counter Backup1 Hours,R,1.00,unverified
-xlsx_s4_299,299,2,xlsx-sheet4,counter Backup2 starts,R,1.00,unverified
-xlsx_s4_301,301,2,xlsx-sheet4,counter Backup2 Hours,R,1.00,unverified
-xlsx_s4_303,303,2,xlsx-sheet4,Number of hours appliance was active,R,1.00,unverified
-xlsx_s4_340,340,1,xlsx-sheet4,Status bitfields number 1. Relevant for the HMI output,R,1.02,unverified
-xlsx_s4_341,341,1,xlsx-sheet4,Status bitfields number 2. Relevant for the HMI output,R,1.02,unverified
-xlsx_s4_342,342,1,xlsx-sheet4,Status bitfields number 3. Relevant for the HMI output,R,1.02,unverified
-appliance_time,350,3,xlsx-sheet4,Appliance time as six-byte vendor timestamp,check source,,unverified
 xlsx_s5_390,390,1,xlsx-sheet5,Alarm codes when there is an alarm condition,R,"1,03",unverified
-xlsx_s5_416,416,1,xlsx-sheet5,Internal heat demand  - Power,R,1.00,unverified
-xlsx_s5_417,417,1,xlsx-sheet5,Internal heat demand - temperature Setpoint,R,,unverified
-xlsx_s5_418,418,1,xlsx-sheet5,Internal heat demand - heatdemandType,R,,unverified
 xlsx_s5_453,453,1,xlsx-sheet5,current speed of the condenser pump,R,1.02,unverified
 xlsx_s5_454,454,2,xlsx-sheet5,counter of the operating hours of the condenser pump (also called Hp Pump),R,1.02,unverified
 xlsx_s5_456,456,1,xlsx-sheet5,"the actual current of the ODU as measured by the ODU, is used in the ODU unit to protect against too high current",R,1.02,unverified
 xlsx_s5_457,457,1,xlsx-sheet5,"operation mode of the outdoor unit, in the current contrôle scheme onfle the HEAT(1) and COOL(2) modes are used, The current default is HEAT(1)",R,1.02,unverified
-xlsx_s5_458,458,1,xlsx-sheet5,system flow temperature setpoint including backups,R,1.02,unverified
-xlsx_s5_473,473,1,xlsx-sheet5,Logic contact to take into account for Blocking input 1,R/W,1.02,unverified
-xlsx_s5_474,474,1,xlsx-sheet5,Logic contact to take into account for Blocking input 2,R/W,1.02,unverified
-xlsx_s5_475,475,1,xlsx-sheet5,Blocking input 2 setting,R/W,1.02,unverified
-xlsx_s5_476,476,1,xlsx-sheet5,Function blocking input,R/W,1.02,unverified
-xlsx_s5_480,480,1,xlsx-sheet5,Low Noise Mode state,R,1.02,unverified
 xlsx_s5_483,483,1,xlsx-sheet5,Actual relative power produced for PDO output,R,1.03,unverified
 hybrid_electricity_high_tariff_precise_appliance,484,1,xlsx-sheet5,Hybrid Electricity cost in high tarif accurate,R/W,1.03,unverified
 hybrid_electricity_low_tariff_precise_appliance,485,1,xlsx-sheet5,Hybrid Electricity cost in low tarif accurate,R/W,1.03,unverified
 hybrid_fossil_price_precise_appliance,486,1,xlsx-sheet5,Cost of fossil energy (oil or gas) - price per liter or per m3 accurate,R/W,1.03,unverified
-xlsx_s5_489,489,1,xlsx-sheet5,Minimum oustide temperature below which Heat Pump is stopped,R/W,1.03,unverified
-xlsx_s5_490,490,1,xlsx-sheet5,Enabling Heat pump Silent mode,R/W,1.03,unverified
-xlsx_s5_491,491,1,xlsx-sheet5,Start time for low noise function,R/W,1.03,unverified
-xlsx_s5_492,492,1,xlsx-sheet5,stop time for low noise,R/W,1.03,unverified
-xlsx_s5_493,493,2,xlsx-sheet5,Total amount of pump starts,R,1.03,unverified
-xlsx_s6_530,530,1,xlsx-sheet6,Current error generic code,R,,unverified
 xlsx_s6_540,540,1,xlsx-sheet6,Code error of the device located on instance 5(CF System Discovery table Modbus Address 153),R,1.00,unverified
 xlsx_s6_541,541,1,xlsx-sheet6,Error gravity  error of the device located on instance 5,R,1.00,unverified
 xlsx_s6_542,542,1,xlsx-sheet6,Code error of the device located on instance 6(CF System Discovery table Modbus Address 159),R,1.00,unverified
@@ -61,64 +26,28 @@ xlsx_s6_548,548,1,xlsx-sheet6,Code error of the device located on instance 9(CF 
 xlsx_s6_549,549,1,xlsx-sheet6,Error gravity  error of the device located on instance 9,R,1.00,unverified
 xlsx_s6_550,550,1,xlsx-sheet6,Code error of the device located on instance 10(CF System Discovery table Modbus Address 183),R,1.00,unverified
 xlsx_s6_551,551,1,xlsx-sheet6,Error gravity  error of the device located on instance 10,R,1.00,unverified
-xlsx_s7_642,642,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_646,646,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_981,981,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
-xlsx_s7_1154,1154,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_1158,1158,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_1493,1493,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
-xlsx_s7_1666,1666,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_1670,1670,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_2005,2005,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
-xlsx_s7_2178,2178,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_2182,2182,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_2517,2517,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
 xlsx_s7_2653,2653,2,xlsx-sheet7,Numbers of pump starts,R,1.00,unverified
-xlsx_s7_2690,2690,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_2694,2694,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_3029,3029,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
-xlsx_s7_3202,3202,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_3206,3206,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_3541,3541,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
-xlsx_s7_3714,3714,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_3718,3718,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_4053,4053,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
 xlsx_s7_4179,4179,1,xlsx-sheet7,Current active zone activity,R,1.00,unverified
 xlsx_s7_4180,4180,1,xlsx-sheet7,Current running mode on the Zone,R,1.00,unverified
 xlsx_s7_4182,4182,1,xlsx-sheet7,Zone pump is running,R,1.00,unverified
 xlsx_s7_4183,4183,1,xlsx-sheet7,Mixing valve closed,R,1.00,unverified
-xlsx_s7_4226,4226,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_4230,4230,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_4565,4565,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
 xlsx_s7_4691,4691,1,xlsx-sheet7,Current active zone activity,R,1.00,unverified
 xlsx_s7_4692,4692,1,xlsx-sheet7,Current running mode on the Zone,R,1.00,unverified
 xlsx_s7_4694,4694,1,xlsx-sheet7,Zone pump is running,R,1.00,unverified
 xlsx_s7_4695,4695,1,xlsx-sheet7,Mixing valve closed,R,1.00,unverified
 xlsx_s7_4701,4701,2,xlsx-sheet7,Numbers of pump starts,R,1.00,unverified
-xlsx_s7_4738,4738,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_4742,4742,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_5077,5077,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
 xlsx_s7_5203,5203,1,xlsx-sheet7,Current active zone activity,R,1.00,unverified
 xlsx_s7_5204,5204,1,xlsx-sheet7,Current running mode on the Zone,R,1.00,unverified
 xlsx_s7_5206,5206,1,xlsx-sheet7,Zone pump is running,R,1.00,unverified
 xlsx_s7_5207,5207,1,xlsx-sheet7,Mixing valve closed,R,1.00,unverified
-xlsx_s7_5250,5250,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_5254,5254,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_5589,5589,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
 xlsx_s7_5715,5715,1,xlsx-sheet7,Current active zone activity,R,1.00,unverified
 xlsx_s7_5716,5716,1,xlsx-sheet7,Current running mode on the Zone,R,1.00,unverified
 xlsx_s7_5718,5718,1,xlsx-sheet7,Zone pump is running,R,1.00,unverified
 xlsx_s7_5719,5719,1,xlsx-sheet7,Mixing valve closed,R,1.00,unverified
-xlsx_s7_5762,5762,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_5766,5766,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_6101,6101,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
 xlsx_s7_6227,6227,1,xlsx-sheet7,Current active zone activity,R,1.00,unverified
 xlsx_s7_6228,6228,1,xlsx-sheet7,Current running mode on the Zone,R,1.00,unverified
 xlsx_s7_6230,6230,1,xlsx-sheet7,Zone pump is running,R,1.00,unverified
 xlsx_s7_6231,6231,1,xlsx-sheet7,Mixing valve closed,R,1.00,unverified
-xlsx_s7_6274,6274,3,xlsx-sheet7,Zone Short Name,R,1.00,unverified
-xlsx_s7_6278,6278,1,xlsx-sheet7,device instance owning the zone (CF system discovery Table),R,1.00,unverified
-xlsx_s7_6613,6613,1,xlsx-sheet7,Flow temperature set point requested during cooling,R/W,,unverified
 xlsx_s7_6739,6739,1,xlsx-sheet7,Current active zone activity,R,1.00,unverified
 xlsx_s7_6740,6740,1,xlsx-sheet7,Current running mode on the Zone,R,1.00,unverified
 xlsx_s7_6742,6742,1,xlsx-sheet7,Zone pump is running,R,1.00,unverified
@@ -214,8 +143,6 @@ xlsx_s9_7201,7201,1,xlsx-sheet9,Logical number that represents the physical loca
 xlsx_s9_7202,7202,1,xlsx-sheet9,The availability of the device for the cascade,R/W,1.02,unverified
 xlsx_s9_7203,7203,1,xlsx-sheet9,The minimum power of an appliance in the cascade system,R/W,1.02,unverified
 xlsx_s9_7205,7205,1,xlsx-sheet9,The maximum power of an appliance in the cascade system,R/W,1.02,unverified
-xlsx_s9_7207,7207,1,xlsx-sheet9,List of appliances needed to fulfil the heat demand,R,1.02,unverified
-xlsx_s9_7208,7208,1,xlsx-sheet9,The temporary stored permutation order,R,1.02,unverified
 xlsx_s9_7209,7209,1,xlsx-sheet9,The status of all producers found on the S-Bus,R,1.02,unverified
 xlsx_s9_7210,7210,1,xlsx-sheet9,The generic error codes of all producers found on the S-Bus,R,1.02,unverified
 xlsx_s9_7211,7211,2,xlsx-sheet9,Matrix describing the error priority and the error custom code per brand,R,1.02,unverified
@@ -273,30 +200,11 @@ xlsx_s11_9009,9009,1,xlsx-sheet11,Digital input 1 configuration,R/W,1.02,unverif
 xlsx_s11_9010,9010,1,xlsx-sheet11,Digital input 2 configuration,R/W,1.02,unverified
 xlsx_s11_9011,9011,1,xlsx-sheet11,digital input 1 contact logic configuration,R/W,1.02,unverified
 xlsx_s11_9012,9012,1,xlsx-sheet11,digital input 2 contact logic configuration,R/W,1.02,unverified
-xlsx_s12_9200,9200,1,xlsx-sheet12,Flow temperature,R,1.02,unverified
 xlsx_s12_9201,9201,1,xlsx-sheet12,Return temperature,R,1.02,unverified
-xlsx_s12_9202,9202,1,xlsx-sheet12,Internal setpoint used for hot water production,R,1.02,unverified
-xlsx_s12_9203,9203,1,xlsx-sheet12,actual Water pressure,R,1.02,unverified
-xlsx_s12_9204,9204,1,xlsx-sheet12,Status of appliance,R,1.02,unverified
-xlsx_s12_9205,9205,1,xlsx-sheet12,Sub Status of appliance,R,1.02,unverified
-xlsx_s12_9206,9206,2,xlsx-sheet12,Counter burner/compressor starts,R,1.02,unverified
-xlsx_s12_9208,9208,2,xlsx-sheet12,Counter Burning Hours,R,1.02,unverified
-xlsx_s12_9210,9210,2,xlsx-sheet12,Number of hours appliance was active,R,1.02,unverified
-xlsx_s12_9212,9212,2,xlsx-sheet12,NTotal energy consumed for production of central heat,R,1.02,unverified
-xlsx_s12_9214,9214,2,xlsx-sheet12,Total energy consumed for production of domestic hot water.,R,1.02,unverified
-xlsx_s12_9216,9216,1,xlsx-sheet12,system flow temperature setpoint including backups,R,1.02,unverified
-xlsx_s12_9217,9217,1,xlsx-sheet12,current pump speed,R,1.02,unverified
 xlsx_s12_9218,9218,2,xlsx-sheet12,signal used to capture actual power calculation,R,1.02,unverified
-xlsx_s12_9220,9220,1,xlsx-sheet12,Service is required,R,1.02,unverified
 hybrid_electricity_high_tariff_precise_backup,9232,1,xlsx-sheet12,Hybrid Electricity cost in high tarif accurate,R/W,1.03,unverified
 hybrid_electricity_low_tariff_precise_backup,9233,1,xlsx-sheet12,Hybrid Electricity cost in low tarif accurate,R/W,1.03,unverified
 hybrid_fossil_price_precise_backup,9234,1,xlsx-sheet12,cost of fossil energy (oil or gas) - piece per litre or per m3 accurate,R/W,1.03,unverified
-xlsx_s13_21020,21020,1,xlsx-sheet13,The heat demand mode which is used in case of a communication error,R/W,1.02,unverified
-xlsx_s13_21021,21021,1,xlsx-sheet13,Fallback strategy to apply,R/W,1.02,unverified
-xlsx_s13_21022,21022,1,xlsx-sheet13,Number Of Minutes To Maintain Heat Demand in fallback mode,R/W,1.02,unverified
-xlsx_s13_21023,21023,1,xlsx-sheet13,fallback power setpoint,R/W,1.02,unverified
-xlsx_s13_21024,21024,1,xlsx-sheet13,fallback temperature setpoint,R/W,1.02,unverified
-xlsx_s13_21025,21025,1,xlsx-sheet13,fallback heat demand type,R/W,1.02,unverified
 xlsx_s13_21026,21026,1,xlsx-sheet13,0 - 10V input selection  (temperature or power setpoint),R/W,1.02,unverified
 xlsx_s13_21027,21027,1,xlsx-sheet13,Measure of the Voltage on the 0-10V Input,R,1.02,unverified
 xlsx_s13_21028,21028,1,xlsx-sheet13,Parameter to activate the 2nd return sensor,R/W,1.02,unverified

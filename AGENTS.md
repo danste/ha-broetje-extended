@@ -15,6 +15,8 @@ This fork extends the existing `broetje_heating` Home Assistant integration for 
 
 ## Source-of-truth hierarchy
 
+`devices/iwr_additional_reads.py` holds further documented read-only scalar and opaque-block diagnostics. Safety-relevant and technical entities are opt-in. It must not add writable controls.
+
 1. Observed, repeatable read responses from this installation (recorded privately, with firmware/zone context).
 2. Vendor register specification, including minimum firmware version, units, signedness, scaling and access flag.
 3. Current integration's executable register/entity map.

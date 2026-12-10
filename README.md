@@ -67,6 +67,7 @@ All Brötje heatpumps and gasboilers with one of the listed Modbus interfaces.
 - **Read + write support (selected registers)**: Monitoring remains read-focused, with safe write support for selected IWR holding registers exposed as `number`/`select`/`climate` entities
 - **IWR**: Entity count depends on selected zones and optional day schedules — main appliance, zone parameters & measurements, device info, service, error diagnostics
 - **Read-only time diagnostics**: Holiday start/end and temporary-mode end per zone; daily heating/cooling program sensors are disabled by default to limit polling. See [Zones and parameters](docs/ZONES_AND_PARAMETERS.md).
+- **Additional read-only diagnostics**: documented appliance, zone and backup-generator values with plain-language descriptions. Safety-relevant (`⚠`) and control-relevant (`⚙`) extra sensors are disabled by default and are not controls.
 - **ISR**: 117 entities (100 sensors + 17 binary sensors) across 6 categories
 - **Zone detection** (IWR): Automatically detects active zones by reading zone type and function registers from the device; active zones are pre-selected, inactive ones shown but unchecked. Manual selection also available.
 - **Climate subsystem** (IWR): Zone thermostat entities are exposed via Home Assistant `climate` entities (Thermostat card compatible) with current temperature, target setpoint, and HVAC mode/action mapping.
