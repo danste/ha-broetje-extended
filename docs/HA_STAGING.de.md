@@ -19,20 +19,18 @@ Bei einem Gateway ohne nachgewiesene Mehrfachverbindung ist das kein
 zuverlässiger Live-Vergleich. Für diese Anlage ist der sichere Weg ein
 **Vorher-/Nachher-Vergleich mit demselben Konfigurationseintrag**.
 
-## Lokal bauen und prüfen
+## Lokal prüfen und per Git übernehmen
 
 Im Repository-Stammverzeichnis:
 
 ```text
 python -m unittest discover -s tests -v
-python tools/build_ha_package.py
+git status --short
+git log -1 --oneline
 ```
 
-Der zweite Befehl erzeugt `dist/broetje-heating-0.4.17b1.zip`. Im Archiv liegt
-genau der Pfad `custom_components/broetje_heating/`. `dist/` und die privaten
-`diagnostics/`-Dateien sind von Git ausgeschlossen; Busmitschnitte und
-Verbindungsdaten werden nicht verpackt. Vor der Installation den ausgegebenen
-SHA-256-Wert prüfen.
+Die Änderungen werden ausschließlich als Git-Commits bereitgestellt; es wird
+kein ZIP-Artefakt erzeugt. Private `diagnostics/`-Dateien gehören nicht in Git.
 
 ## Spätere Einbindung (hier noch nicht durchgeführt)
 
@@ -41,9 +39,9 @@ SHA-256-Wert prüfen.
    Entitätsbestand festhalten. Das vorhandene rein lesende Werkzeug
    `tools/inspect_ha_entities.py` kann Registry-/Recorder-Status erfassen;
    Ausgaben bleiben ausschließlich unter `diagnostics/`.
-2. Home Assistant für ein Wartungsfenster anhalten. Das ZIP ins HA-
-   Konfigurationsverzeichnis entpacken, sodass der enthaltene Ordner
-   `custom_components` den bisherigen Integrationsordner überlagert. **Keinen
+2. Home Assistant für ein Wartungsfenster anhalten. Den geprüften Git-Commit
+   auschecken und den enthaltenen Ordner `custom_components/broetje_heating/`
+   in die bestehende HA-Konfiguration übernehmen. **Keinen
    zweiten Brötje-Konfigurationseintrag anlegen.** HA neu starten. Der bestehende
    Eintrag und seine eindeutigen Entitätskennungen sollen erhalten bleiben.
 3. Im Integrationsprotokoll nach Import-/Einrichtungsfehlern sehen, dann

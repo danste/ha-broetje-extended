@@ -106,6 +106,14 @@ class BroetjeEntity(CoordinatorEntity[BroetjeModbusCoordinator]):
         )
         if description := entity_config.get("description_de"):
             attrs["beschreibung"] = description
+        if self._entity_key in self.coordinator.numbers:
+            attrs["hmi_wertebereich"] = "nicht verifiziert"
+            attrs["ha_schutzbereich"] = (
+                f"{reg_config['min']}–{reg_config['max']} "
+                f"(Schritt {reg_config['step']}; keine bestätigten Display-Grenzen)"
+            ) if all(key in reg_config for key in ("min", "max", "step")) else "nicht festgelegt"
+        elif self._entity_key in self.coordinator.sensors and reg_config.get("writable"):
+            attrs["hmi_wertebereich"] = "nicht verifiziert; nur lesend in HA"
         if criticality := entity_config.get("criticality"):
             is_control = (
                 self._entity_key in self.coordinator.numbers

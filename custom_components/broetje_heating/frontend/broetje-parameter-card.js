@@ -61,6 +61,13 @@ class BroetjeParameterCard extends HTMLElement {
       description.className = "description";
       description.textContent = state.attributes.beschreibung || "Keine Beschreibung hinterlegt.";
       row.append(top, description);
+      if (state.attributes.hmi_wertebereich) {
+        const bounds = document.createElement("div");
+        bounds.className = "description";
+        bounds.textContent = `Display-Wertebereich: ${state.attributes.hmi_wertebereich}` +
+          (state.attributes.ha_schutzbereich ? ` · HA-Schutzbereich: ${state.attributes.ha_schutzbereich}` : "");
+        row.append(bounds);
+      }
       const button = document.createElement("button");
       button.textContent = id.startsWith("number.") || id.startsWith("select.")
         ? "Einstellung öffnen" : "Details öffnen";

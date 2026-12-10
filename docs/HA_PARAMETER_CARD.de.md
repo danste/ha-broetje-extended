@@ -43,6 +43,16 @@ Nur folgende IWR-Register sind als Standard-Bedienelemente freigegeben:
 | TWW Komfort / Reduziert / Ferien | 665–667 + 512 je Zone | Nur Warmwasserzone, 10–80 °C, 0,5 °C |
 | TWW ECO / Komfort | 479 | Nur bei erkanntem Hybrid-Zusatzerzeuger, Werte 0/1 |
 
+**Wichtige Einordnung:** Die Zahlenbereiche 5–30 °C und 10–80 °C sowie die
+Schrittweite 0,5 °C sind derzeit HA-Schutzgrenzen aus der Integration. Die
+Videos zeigen die aktuellen Werte und die Bearbeitbarkeit, aber keine
+vollständigen Display-Minima/-Maxima oder Schrittweiten. Daher kennzeichnet HA
+den `hmi_wertebereich` dieser Zahlen ausdrücklich als **nicht verifiziert**;
+die Parameterkarte zeigt diese Kennzeichnung dauerhaft. Diese Grenzen sind
+nicht als exakte Gerätespezifikation zu interpretieren. Die Enum-Werte der
+Betriebsarten und Zeitprogrammauswahl sind dagegen in der Registerliste
+explizit beschrieben.
+
 Vor jedem Schreiben werden Zonentyp und aktueller Registerwert neu gelesen.
 Der Schreibwert wird auf Grenzen, Schrittweite, Datenbreite und exakte
 Skalierung geprüft. Nach dem Schreiben muss derselbe Rohwert zurückgelesen
