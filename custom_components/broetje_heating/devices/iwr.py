@@ -2725,8 +2725,8 @@ def _build_zone_registers(zones: list[int]) -> dict[str, Any]:
             "data_type": "uint16",
             "scale": IWR_SCALE_TEMP,
             "writable": True,
-            "min": 10.0,
-            "max": 80.0,
+            "min": 40.0,
+            "max": 65.0,
             "step": 0.5,
         }
         # 666 - DHW reduced setpoint (UINT16, 0.01°C, R/W)
@@ -2738,7 +2738,7 @@ def _build_zone_registers(zones: list[int]) -> dict[str, Any]:
             "scale": IWR_SCALE_TEMP,
             "writable": True,
             "min": 10.0,
-            "max": 80.0,
+            "max": 60.0,
             "step": 0.5,
         }
         # 667 - DHW holiday setpoint (UINT16, 0.01°C, R/W)
@@ -2750,7 +2750,7 @@ def _build_zone_registers(zones: list[int]) -> dict[str, Any]:
             "scale": IWR_SCALE_TEMP,
             "writable": True,
             "min": 10.0,
-            "max": 80.0,
+            "max": 60.0,
             "step": 0.5,
         }
         # 668 - DHW anti-legionella setpoint (UINT16, 0.01°C, R/W)

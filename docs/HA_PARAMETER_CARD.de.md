@@ -40,18 +40,20 @@ Nur folgende IWR-Register sind als Standard-Bedienelemente freigegeben:
 | Manuelle Raumtemperatur | 664 + 512 je Zone | Nur Heiz-/Kühlzone, 5–30 °C, 0,5 °C |
 | Zonen-Betriebsart | 649 + 512 je Zone | Nur aktiver Kreis, dokumentierte Werte 0–2 |
 | Gewähltes Zeitprogramm | 688 + 512 je Zone | Nur aktiver Kreis, Programm 1–3; Schaltzeiten bleiben unverändert |
-| TWW Komfort / Reduziert / Ferien | 665–667 + 512 je Zone | Nur Warmwasserzone, 10–80 °C, 0,5 °C |
+| TWW Komfort | 665 + 512 je Zone | Nur Warmwasserzone, 40–65 °C, 0,5 °C |
+| TWW Reduziert / Ferien | 666–667 + 512 je Zone | Nur Warmwasserzone, 10–60 °C, 0,5 °C |
 | TWW ECO / Komfort | 479 | Nur bei erkanntem Hybrid-Zusatzerzeuger, Werte 0/1 |
 
-**Wichtige Einordnung:** Die Zahlenbereiche 5–30 °C und 10–80 °C sowie die
-Schrittweite 0,5 °C sind derzeit HA-Schutzgrenzen aus der Integration. Die
-Videos zeigen die aktuellen Werte und die Bearbeitbarkeit, aber keine
-vollständigen Display-Minima/-Maxima oder Schrittweiten. Daher kennzeichnet HA
-den `hmi_wertebereich` dieser Zahlen ausdrücklich als **nicht verifiziert**;
-die Parameterkarte zeigt diese Kennzeichnung dauerhaft. Diese Grenzen sind
-nicht als exakte Gerätespezifikation zu interpretieren. Die Enum-Werte der
-Betriebsarten und Zeitprogrammauswahl sind dagegen in der Registerliste
-explizit beschrieben.
+**Wichtige Einordnung:** Die Zahlenbereiche sind HA-Schutzgrenzen. Die
+Warmwasserbereiche 40–65 °C (Komfort) und 10–60 °C (Reduziert/Ferien) stammen
+aus der [Brötje-Anleitung BLW Mono 6–11, EHC-04](https://polo.broetje.de/pdf/not-7756124-06.pdf).
+EHC-04 und SCB-04 B sind in den Eigentümer-Videos sichtbar; das genaue
+Gerätemodell ist noch nicht bestätigt. Daher bleiben diese Bereiche und die
+Schrittweite 0,5 °C in HA als **nicht für die konkrete Anlage verifiziert**
+gekennzeichnet. Bei abweichender Modell-/Firmware-Dokumentation müssen sie
+erneut geprüft werden. Der manuelle Raum-Sollwert bleibt bei 5–30 °C als
+Schutzbereich. Die Enum-Werte der Betriebsarten und Zeitprogrammauswahl sind
+in der Registerliste beschrieben.
 
 Vor jedem Schreiben werden Zonentyp und aktueller Registerwert neu gelesen.
 Der Schreibwert wird auf Grenzen, Schrittweite, Datenbreite und exakte
