@@ -65,7 +65,8 @@ All Brötje heatpumps and gasboilers with one of the listed Modbus interfaces.
 - **Two module types**: IWR/GTW-08 and ISR Plus, selectable during setup
 - **Parallel operation**: Both modules can run side by side for different appliances
 - **Read + write support (selected registers)**: Monitoring remains read-focused, with safe write support for selected IWR holding registers exposed as `number`/`select`/`climate` entities
-- **IWR**: ~213 entities (1 zone) up to ~884 entities (12 zones) — main appliance, zone parameters & measurements, device info, service, error diagnostics
+- **IWR**: Entity count depends on selected zones and optional day schedules — main appliance, zone parameters & measurements, device info, service, error diagnostics
+- **Read-only time diagnostics**: Holiday start/end and temporary-mode end per zone; daily heating/cooling program sensors are disabled by default to limit polling. See [Zones and parameters](docs/ZONES_AND_PARAMETERS.md).
 - **ISR**: 117 entities (100 sensors + 17 binary sensors) across 6 categories
 - **Zone detection** (IWR): Automatically detects active zones by reading zone type and function registers from the device; active zones are pre-selected, inactive ones shown but unchecked. Manual selection also available.
 - **Climate subsystem** (IWR): Zone thermostat entities are exposed via Home Assistant `climate` entities (Thermostat card compatible) with current temperature, target setpoint, and HVAC mode/action mapping.
@@ -74,7 +75,7 @@ All Brötje heatpumps and gasboilers with one of the listed Modbus interfaces.
 - **Configurable zones** (IWR): 1–12 zones selectable during setup or reconfigurable via integration options
 - **Configurable scan interval**: Adjustable polling interval via integration options (default: 120 seconds)
 - **German and English translations**
-- **Sentinel value filtering**: Invalid Modbus readings (0xFF, 0xFFFF, 0xFFFFFFFF) are shown as "Unavailable" instead of bogus numbers, dependent on their datatype
+- **Sentinel value filtering**: Invalid Modbus readings (including signed 0x8000/0x80000000) are shown as "Unavailable" instead of bogus numbers, dependent on their datatype
 
 ### ISR Coverage
 

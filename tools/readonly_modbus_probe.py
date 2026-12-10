@@ -153,6 +153,12 @@ def classify_words(data_type: str, words: list[int]) -> str:
         return "sentinel"
     if data_type in ("uint8", "int8", "enum8") and words == [0xFF]:
         return "sentinel"
+    if data_type == "int8" and words == [0x80]:
+        return "sentinel"
+    if data_type == "int16" and words == [0x8000]:
+        return "sentinel"
+    if data_type == "int32" and words == [0x8000, 0x0000]:
+        return "sentinel"
     return "available"
 
 

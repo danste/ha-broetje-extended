@@ -21,6 +21,7 @@ from .iwr_verified_reads import (
     IWR_VERIFIED_READ_REGISTERS,
     IWR_VERIFIED_READ_SENSORS,
 )
+from .iwr_time_reads import build_time_read_config
 
 ZONE_ADDR_OFFSET: Final = 512
 ZONE_TYPE_BASE_ADDR: Final = 640
@@ -3846,17 +3847,20 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
     """Build the complete IWR device config for the given zone numbers (1-based)."""
     if zones is None:
         zones = [1]
+    time_registers, time_sensors, time_classification = build_time_read_config(zones)
     # Merge static + dynamic registers
     register_map = {
         **_IWR_STATIC_REGISTER_MAP,
         **IWR_VERIFIED_READ_REGISTERS,
         **_build_zone_registers(zones),
+        **time_registers,
         **_build_board_registers(),
     }
     sensors = {
         **_IWR_STATIC_SENSORS,
         **IWR_VERIFIED_READ_SENSORS,
         **_build_zone_sensors(zones),
+        **time_sensors,
         **_build_board_sensors(),
     }
     binary_sensors = {
@@ -3898,5 +3902,6 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
         "entity_classification": {
             **_build_entity_classification(sensors, binary_sensors, numbers, selects),
             **IWR_VERIFIED_READ_CLASSIFICATION,
+            **time_classification,
         },
     }

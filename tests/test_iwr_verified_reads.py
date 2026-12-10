@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import re
 import sys
 import types
 import unittest
@@ -101,6 +102,34 @@ class VerifiedIwrReadsTest(unittest.TestCase):
         ):
             with self.subTest(key=key):
                 self.assertTrue(config[platform][key]["description_de"])
+
+    def test_time_registers_are_read_only_and_schedules_opt_in(self):
+        config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
+        time_keys = [
+            key for key in config["register_map"]
+            if re.fullmatch(
+                r"zone[123]_(?:program[1-4]_day[1-7]|holiday_start|holiday_end|temporary_mode_end)",
+                key,
+            )
+        ]
+        self.assertEqual(len(time_keys), 93)
+        self.assertEqual(sum(config["entity_classification"][key][1] for key in time_keys), 9)
+        for key in time_keys:
+            self.assertTrue(config["sensors"][key]["description_de"])
+            self.assertTrue(config["sensors"][key]["description_en"])
+        for key, address, count, enabled in (
+            ("zone1_holiday_start", 971, 3, True),
+            ("zone2_holiday_end", 1486, 3, True),
+            ("zone3_temporary_mode_end", 2002, 3, True),
+            ("zone1_program1_day1", 689, 10, False),
+            ("zone2_program4_day7", 1471, 10, False),
+        ):
+            with self.subTest(key=key):
+                register = config["register_map"][key]
+                self.assertEqual((register["address"], register["count"]), (address, count))
+                self.assertFalse(register["writable"])
+                self.assertIn(key, config["sensors"])
+                self.assertEqual(config["entity_classification"][key], ("diagnostic", enabled))
 
 
 if __name__ == "__main__":

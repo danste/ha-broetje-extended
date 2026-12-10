@@ -105,6 +105,8 @@ class BroetjeSensor(BroetjeEntity, SensorEntity):
             placeholders["zone"] = str(zone_number)
         if board_number := sensor_config.get("board_number"):
             placeholders["board"] = str(board_number)
+        if program_number := sensor_config.get("program_number"):
+            placeholders["program"] = str(program_number)
         if placeholders:
             self._attr_translation_placeholders = placeholders
 

@@ -45,12 +45,15 @@ class ReadonlyProbeTests(unittest.TestCase):
         code = load_catalog([1])
         extras = load_source_extras([1])
         self.assertFalse({(r["address"], r["count"]) for r in code} & {(r["address"], r["count"]) for r in extras})
-        self.assertIn("zone1_holiday_start", {r["key"] for r in extras})
+        self.assertIn("zone1_holiday_start", {r["key"] for r in code})
 
     def test_eight_bit_enum_no_data_is_not_available(self):
         self.assertEqual(classify_words("enum8", [0xFF]), "sentinel")
         self.assertEqual(classify_words("enum8", [1]), "available")
         self.assertEqual(classify_words("uint16", [0xFF]), "available")
+        self.assertEqual(classify_words("int8", [0x80]), "sentinel")
+        self.assertEqual(classify_words("int16", [0x8000]), "sentinel")
+        self.assertEqual(classify_words("int32", [0x8000, 0]), "sentinel")
 
 
 if __name__ == "__main__":

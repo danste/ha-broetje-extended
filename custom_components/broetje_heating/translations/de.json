@@ -116,6 +116,36 @@
   },
   "entity": {
     "sensor": {
+      "zone_holiday_start": {
+        "name": "Zone {zone}: Ferienbeginn"
+      },
+      "zone_holiday_end": {
+        "name": "Zone {zone}: Ferienende"
+      },
+      "zone_temporary_mode_end": {
+        "name": "Zone {zone}: Ende der temporären Betriebsart"
+      },
+      "zone_schedule_monday": {
+        "name": "Zone {zone}: Programm {program}, Montag"
+      },
+      "zone_schedule_tuesday": {
+        "name": "Zone {zone}: Programm {program}, Dienstag"
+      },
+      "zone_schedule_wednesday": {
+        "name": "Zone {zone}: Programm {program}, Mittwoch"
+      },
+      "zone_schedule_thursday": {
+        "name": "Zone {zone}: Programm {program}, Donnerstag"
+      },
+      "zone_schedule_friday": {
+        "name": "Zone {zone}: Programm {program}, Freitag"
+      },
+      "zone_schedule_saturday": {
+        "name": "Zone {zone}: Programm {program}, Samstag"
+      },
+      "zone_schedule_sunday": {
+        "name": "Zone {zone}: Programm {program}, Sonntag"
+      },
       "dhw_minimum_heating_time": {
         "name": "Mindest-Heizzeit vor Warmwasser"
       },

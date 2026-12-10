@@ -65,7 +65,8 @@ Alle Brötje Wärmepumpen oder Gasthermen mit einem der beiden oben genannten Mo
 - **Zwei Modultypen**: IWR/GTW-08 und ISR Plus, bei der Einrichtung auswählbar
 - **Parallelbetrieb**: Beide Module können gleichzeitig für verschiedene Geräte laufen
 - **Lese- und Schreibunterstützung (ausgewählte Register)**: Schwerpunkt bleibt Monitoring; für ausgewählte IWR Holding-Register ist sicheres Schreiben über `number`/`select`/`climate` Entitäten möglich
-- **IWR**: ~213 Entitäten (1 Zone) bis ~884 Entitäten (12 Zonen) — Hauptgerät, Zonenparameter & -messwerte, Geräteinformationen, Wartung, Fehlerdiagnose
+- **IWR**: Die Entitätenzahl hängt von den ausgewählten Zonen und optionalen Tagesprogrammen ab — Hauptgerät, Zonenparameter und Messwerte, Geräteinformationen, Wartung, Fehlerdiagnose
+- **Rein lesende Zeitdiagnose**: Ferienbeginn/-ende und Ende einer temporären Betriebsart je Zone; Tagesprogramm-Sensoren sind zur Schonung der Abfrage standardmäßig deaktiviert. Siehe [Zonen und Parameter](docs/ZONES_AND_PARAMETERS.md).
 - **ISR**: 117 Entitäten (100 Sensoren + 17 Binärsensoren) in 6 Kategorien
 - **Zonenerkennung** (IWR): Erkennt aktive Zonen automatisch durch Auslesen der Zonentyp- und Zonenfunktionsregister vom Gerät; aktive Zonen werden vorausgewählt, inaktive angezeigt aber nicht ausgewählt. Manuelle Auswahl ebenfalls möglich.
 - **Climate-Subsystem** (IWR): Pro Zone werden Home-Assistant-`climate` Entitäten bereitgestellt (Thermostat-Karte kompatibel) mit Isttemperatur, Solltemperatur und HVAC-Modus/Aktion.
@@ -74,7 +75,7 @@ Alle Brötje Wärmepumpen oder Gasthermen mit einem der beiden oben genannten Mo
 - **Konfigurierbare Zonen** (IWR): 1–12 Zonen bei der Einrichtung auswählbar oder über Integrationsoptionen neu konfigurierbar
 - **Konfigurierbares Abfrageintervall**: Über Integrationsoptionen einstellbar (Standard: 120 Sekunden)
 - **Deutsche und englische Übersetzungen**
-- **Sentinel-Wert-Filterung**: Ungültige Modbus-Werte (0xFFFF, 0xFFFFFFFF) werden als „Nicht verfügbar" angezeigt statt als unsinnige Zahlen
+- **Sentinel-Wert-Filterung**: Ungültige Modbus-Werte (auch vorzeichenbehaftete 0x8000/0x80000000) werden als „Nicht verfügbar“ statt als unsinnige Zahlen angezeigt
 
 ### ISR Abdeckung
 

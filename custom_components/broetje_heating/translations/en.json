@@ -116,6 +116,36 @@
   },
   "entity": {
     "sensor": {
+      "zone_holiday_start": {
+        "name": "Zone {zone}: holiday start"
+      },
+      "zone_holiday_end": {
+        "name": "Zone {zone}: holiday end"
+      },
+      "zone_temporary_mode_end": {
+        "name": "Zone {zone}: temporary mode end"
+      },
+      "zone_schedule_monday": {
+        "name": "Zone {zone}: program {program}, Monday"
+      },
+      "zone_schedule_tuesday": {
+        "name": "Zone {zone}: program {program}, Tuesday"
+      },
+      "zone_schedule_wednesday": {
+        "name": "Zone {zone}: program {program}, Wednesday"
+      },
+      "zone_schedule_thursday": {
+        "name": "Zone {zone}: program {program}, Thursday"
+      },
+      "zone_schedule_friday": {
+        "name": "Zone {zone}: program {program}, Friday"
+      },
+      "zone_schedule_saturday": {
+        "name": "Zone {zone}: program {program}, Saturday"
+      },
+      "zone_schedule_sunday": {
+        "name": "Zone {zone}: program {program}, Sunday"
+      },
       "dhw_minimum_heating_time": {
         "name": "Minimum heating time before hot water"
       },

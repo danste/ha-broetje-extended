@@ -39,10 +39,26 @@ Preisregister werden derzeit nicht als Entitäten angeboten, wenn die Anlage
 dafür nur „kein Wert“ liefert. Ebenso bedeutet eine lesbare Registerantwort
 keine Freigabe zum Schreiben.
 
-## Noch ausstehend
+## Ferienzeiten und Tagesprogramme
 
-Ferien-Zeitstempel und Tagesprogramme sind als Datenblöcke lesbar, aber ihr
-Zeit-/Byteformat ist noch nicht ausreichend validiert. Eine falsch dekodierte
-Ferienzeit oder Schaltzeit wäre irreführend. Heizkurvenwerte sind bereits als
-Lesesensoren vorhanden; sichere Bedienelemente gehören in eine später separat
-freizugebende Schreibphase.
+- **Ferienbeginn und Ferienende** sowie das Ende einer temporären Betriebsart
+  werden je Zone aus dem sechs Byte langen CiA-301-Zeitformat gelesen. Angezeigt
+  wird die **lokale Gerätezeit ohne Zeitzonenbehauptung**; leere/ungültige
+  Werte erscheinen als nicht verfügbar. Ob ein Ferienzeitraum gerade aktiv ist,
+  ergibt sich daraus allein noch nicht. Ein nichtleerer Wert muss noch mit dem
+  Gerätedisplay abgeglichen werden.
+- **Tagesprogramme** enthalten bis zu sechs Umschaltungen in Zehn-Minuten-
+  Schritten. Die Sensoren zeigen Uhrzeit und zugehörige Aktivität/Sollwertart.
+  Unbekannte Kennungen werden als Hex-Code angezeigt, nicht geraten. Das
+  dokumentierte Leermuster bleibt nicht verfügbar. Programm 1–3 sind
+  Heizprogramme, Programm 4 das Kühlprogramm; Wochentag 1 ist Montag.
+- Die Tagesprogramm-Sensoren sind **standardmäßig deaktiviert**. Werden alle
+  aktiviert, sind pro Zone 28 zusätzliche Zehn-Register-Blöcke je Pollingrunde
+  nötig. Eine kompakte Wochenansicht mit sparsamem Polling ist noch offen.
+
+Grundlagen: [Remeha GTW-08-Parameterliste, CiA-301-Zeitformat](https://tools.remeha.nl/wp-content/uploads/sites/11/2020/10/NOT-7740789-01-GTW08-Parameterlijst.pdf#page=10)
+und die [Dokumentation einer unabhängigen GTW-08-Zeitprogramm-Implementierung](https://aio-remeha-modbus.readthedocs.io/en/latest/api/aio_remeha_modbus.gtw08.time_program.html).
+Die Dekoder wurden unabhängig für dieses Projekt implementiert; die produktive
+Home-Assistant-Installation wurde nicht verändert. Heizkurvenwerte sind bereits
+als Lesesensoren vorhanden. Sichere Bedienelemente gehören in eine später
+separat freizugebende Schreibphase.

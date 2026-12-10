@@ -31,6 +31,7 @@ from .const import (
     SUBDEV_SOLAR,
 )
 from .devices import CONF_DEVICE_TYPE, DEVICE_MODELS, DeviceType, get_device_config
+from .iwr_time_formats import decode_cia_time_of_day, decode_day_schedule
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -218,6 +219,9 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
             # If entity doesn't exist in registry yet, assume we need it
             if entity_id is None:
+                # Large, opt-in day schedules must not be polled on first setup.
+                if not self.entity_classification.get(sensor_key, (None, True))[1]:
+                    continue
                 needed_registers.add(sensor_config["register"])
                 continue
 
@@ -310,8 +314,11 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if not register_keys:
             return []
 
-        # Modbus limits: max 125 registers per read, we use 100 for safety
-        MAX_BATCH_SIZE = 100
+        # Modbus allows 125 words, but the device may support fewer.
+        # The GTW-08 vendor specification documents approximately 40 words
+        # per multi-register request. In particular, do not read a whole
+        # 70-word weekly schedule as one request.
+        MAX_BATCH_SIZE = 40 if self._device_type == DeviceType.IWR else 100
         # Max gap between registers to still batch them together.
         # Must be 0 (truly consecutive only) because the Brötje device has gaps
         # in its register map (e.g., 24594 exists, 24595 doesn't, 24596 exists).
@@ -448,12 +455,12 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     # Standard Modbus sentinel values indicating "not available" / "no data".
     # These are checked against the raw decoded value BEFORE scaling.
     _SENTINEL_VALUES: ClassVar[dict[str, set[int]]] = {
-        "int16": {-1},  # 0xFFFF signed
+        "int16": {-1, -32768},  # 0xFFFF legacy; 0x8000 vendor invalid
         "uint16": {0xFFFF},  # 65535
         # UINT8 values occupy a full 16-bit register; accept both the 8-bit
         # "no data" sentinel and a 0xFFFF fill from devices that pad it.
         "uint8": {0xFF, 0xFFFF},
-        "int32": {-1},  # 0xFFFFFFFF signed
+        "int32": {-1, -2147483648},  # 0xFFFFFFFF legacy; 0x80000000 vendor invalid
         "uint32": {0xFFFFFFFF},  # 4294967295
     }
 
@@ -466,6 +473,11 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         data_type = config.get("data_type", "int16")
         scale = config.get("scale", 1.0)
         bit = config.get("bit")
+
+        if data_type == "cia_time_of_day":
+            return decode_cia_time_of_day(registers)
+        if data_type == "day_schedule":
+            return decode_day_schedule(registers, self.hass.config.language)
 
         if data_type == "bool":
             value = registers[0]
