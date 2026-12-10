@@ -108,6 +108,11 @@ Alle Brötje Wärmepumpen oder Gasthermen mit einem der beiden oben genannten Mo
 
 ## Installation
 
+**Entwicklungsbranch:** Für einen reversiblen, schreibgeschützten HA-Teststand
+siehe [HA-Staging-Anleitung](docs/HA_STAGING.de.md). Der Fork nutzt dieselbe
+Integrations-Domain wie Upstream und kann daher nicht als zweite Live-Integration
+neben der bisherigen Version für dasselbe Gateway installiert werden.
+
 ### HACS (Empfohlen)
 
 1. HACS in Home Assistant öffnen

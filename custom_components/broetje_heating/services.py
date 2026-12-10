@@ -30,6 +30,7 @@ from .const import (
     DOMAIN,
     REG_HOLDING,
     REG_INPUT,
+    READ_ONLY_BUILD,
     SERVICE_READ_REGISTER,
     SERVICE_WRITE_REGISTER,
 )
@@ -161,10 +162,11 @@ def async_setup_services(hass: HomeAssistant) -> None:
         schema=SERVICE_READ_REGISTER_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )
-    hass.services.async_register(
-        DOMAIN,
-        SERVICE_WRITE_REGISTER,
-        _async_write_register,
-        schema=SERVICE_WRITE_REGISTER_SCHEMA,
-        supports_response=SupportsResponse.ONLY,
-    )
+    if not READ_ONLY_BUILD:
+        hass.services.async_register(
+            DOMAIN,
+            SERVICE_WRITE_REGISTER,
+            _async_write_register,
+            schema=SERVICE_WRITE_REGISTER_SCHEMA,
+            supports_response=SupportsResponse.ONLY,
+        )

@@ -26,6 +26,7 @@ from .const import (
     MANUFACTURER,
     REG_HOLDING,
     REG_INPUT,
+    READ_ONLY_BUILD,
     SUBDEV_BUFFER_TANK,
     SUBDEV_HYBRID,
     SUBDEV_SOLAR,
@@ -552,6 +553,8 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         encodes to register words, writes via Modbus, and verifies with
         a read-back.
         """
+        if READ_ONLY_BUILD:
+            raise HomeAssistantError("This Brötje preview build is read-only")
         if register_key not in self.register_map:
             raise HomeAssistantError(f"Unknown register: {register_key}")
 
@@ -659,6 +662,8 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         to the wrong address can put the heat pump into an undefined or
         unsafe state. For the debug_write_register service only.
         """
+        if READ_ONLY_BUILD:
+            raise HomeAssistantError("This Brötje preview build is read-only")
         _LOGGER.warning(
             "DEBUG WRITE: writing raw values %s to holding register address %d",
             values,

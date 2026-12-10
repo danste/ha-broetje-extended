@@ -4,6 +4,10 @@ from typing import Final
 
 DOMAIN: Final = "broetje_heating"
 
+# Development preview: all Modbus write paths are blocked in this branch.
+# This also applies to pre-existing number/select/climate controls.
+READ_ONLY_BUILD: Final = True
+
 # Default values
 DEFAULT_PORT: Final = 502
 DEFAULT_UNIT_ID: Final = 1

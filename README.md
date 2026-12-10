@@ -108,6 +108,11 @@ All Brötje heatpumps and gasboilers with one of the listed Modbus interfaces.
 
 ## Installation
 
+**Development branch:** See the [HA staging guide](docs/HA_STAGING.md) for a
+reversible, read-only preview. This fork uses the same integration domain as
+upstream and cannot be installed as a second live copy beside it for the same
+gateway.
+
 ### HACS (Recommended)
 
 1. Open HACS in Home Assistant
