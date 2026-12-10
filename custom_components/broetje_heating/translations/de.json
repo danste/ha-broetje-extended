@@ -1965,6 +1965,14 @@
           "manual": "Manuell",
           "off": "Aus"
         }
+      },
+      "zone_time_program_selected": {
+        "name": "Heizkreis {zone} ausgewähltes Zeitprogramm",
+        "state": {
+          "time_program_1": "Zeitprogramm 1",
+          "time_program_2": "Zeitprogramm 2",
+          "time_program_3": "Zeitprogramm 3"
+        }
       }
     }
   },

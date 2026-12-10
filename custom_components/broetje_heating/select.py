@@ -79,6 +79,13 @@ class BroetjeSelect(BroetjeEntity, SelectEntity):
 
         return self._enum_map.get(int(value))
 
+    @property
+    def available(self) -> bool:
+        """Only offer controls whose register and active zone are present."""
+        return super().available and self.coordinator.is_control_available(
+            self._register_key
+        )
+
     async def async_select_option(self, option: str) -> None:
         """Set the selected option."""
         raw_value = self._reverse_map.get(option)

@@ -33,9 +33,16 @@ class PackageTest(unittest.TestCase):
                     "custom_components/broetje_heating/manifest.json"
                 ))
                 self.assertEqual(manifest["domain"], "broetje_heating")
-                self.assertEqual(manifest["version"], "0.4.16b1")
+                self.assertEqual(manifest["version"], "0.4.17b1")
                 self.assertIn(
                     "custom_components/broetje_heating/devices/iwr_additional_reads.py",
+                    names,
+                )
+                self.assertIn(
+                    "custom_components/broetje_heating/iwr_write_policy.py", names
+                )
+                self.assertIn(
+                    "custom_components/broetje_heating/frontend/broetje-parameter-card.js",
                     names,
                 )
 

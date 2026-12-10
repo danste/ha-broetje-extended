@@ -14,6 +14,9 @@ from ..const import (
     SUBDEV_HYBRID,
     SUBDEV_SERVICE,
 )
+from ..iwr_write_policy import is_permitted_control
+from .iwr_additional_reads import build_additional_read_config
+from .iwr_time_reads import build_time_read_config
 from .iwr_verified_reads import (
     BACKUP_TYPES,
     HYBRID_MODES,
@@ -21,8 +24,6 @@ from .iwr_verified_reads import (
     IWR_VERIFIED_READ_REGISTERS,
     IWR_VERIFIED_READ_SENSORS,
 )
-from .iwr_time_reads import build_time_read_config
-from .iwr_additional_reads import build_additional_read_config
 
 ZONE_ADDR_OFFSET: Final = 512
 ZONE_TYPE_BASE_ADDR: Final = 640
@@ -255,8 +256,42 @@ IWR_ZONE_PARAMETER_DESCRIPTIONS_DE: Final = {
     "zone_dhw_reduced_setpoint": "Warmwasser-Zieltemperatur im reduzierten Betrieb.",
     "zone_dhw_holiday_setpoint": "Warmwasser-Zieltemperatur während einer Ferienphase.",
     "zone_dhw_antilegionella_setpoint": "Temperatur für die Legionellenschutzfunktion; nicht ohne Sicherheitsprüfung ändern.",
+    "zone_room_setpoint_manual": "Raumtemperatur-Sollwert für den manuellen Heizkreisbetrieb; im Zeitprogramm gelten dessen Aktivitäts-Sollwerte.",
+    "dhw_eco_comfort_mode": "ECO bereitet Warmwasser nur mit der Wärmepumpe, Komfort erlaubt auch den Zusatzerzeuger; dies ist nicht der Warmwasser-Temperatursollwert.",
     "zone_time_program_selected": "Nummer des aktuell ausgewählten Zeitprogramms; zeigt noch nicht die Schaltzeiten der einzelnen Wochentage.",
     "zone_control_mode": "Betriebsart dieser Zone, zum Beispiel Automatik oder Ferien. Eine Zone ist ein separat geregelter Heiz-, Kühl- oder Warmwasserkreis.",
+    "zone_max_flow_setpoint": "Maximal erlaubter Vorlauf-Sollwert dieses Kreises; begrenzt die Heizanforderung, ist aber keine gemessene Temperatur.",
+    "zone_heating_control_strategy": "Legt fest, ob Raumtemperatur, Außentemperatur oder beide die Vorlaufberechnung beeinflussen; Installateurparameter, nur lesend.",
+    "zone_fixed_flow_setpoint": "Fester Vorlauf-Sollwert, falls die Regelstrategie einen festen Wert verwendet.",
+    "zone_night_setback": "Raumtemperatur-Sollwert für die Nachtabsenkung dieses Heizkreises.",
+    "zone_max_preheat_time": "Höchste Vorheizdauer vor einer geplanten Komfortphase; Minuten, nur lesend.",
+    "zone_pump_post_run": "Zeit, die die Heizkreispumpe nach Ende der Wärmeanforderung nachläuft; nur lesend.",
+    "zone_flow_temp": "Aktuell gemessene Vorlauftemperatur dieses Heizkreises.",
+    "zone_flow_setpoint": "Aktuell von diesem Heizkreis angeforderte Vorlauftemperatur.",
+    "zone_room_setpoint": "Derzeit wirksamer Raumtemperatur-Sollwert, abhängig von Zeitprogramm und Betriebsart.",
+    "zone_room_temp": "Gemessene Raumtemperatur des Heizkreises, sofern ein Raumfühler vorhanden ist.",
+    "zone_outside_temp": "Außentemperatur, die dieser Heizkreis zur Regelung verwendet.",
+    "zone_pump": "Zeigt, ob die Heizkreispumpe aktuell läuft.",
+    "zone_heating_mode": "Aktueller Heiz- oder Kühlzustand des Kreises; kein Bedienelement.",
+    "flow_temperature": "Gemessene Vorlauftemperatur am Wärmeerzeuger.",
+    "return_temperature": "Gemessene Rücklauftemperatur am Wärmeerzeuger.",
+    "hp_flow_temperature": "Gemessene Vorlauftemperatur der Wärmepumpe.",
+    "hp_return_temperature": "Gemessene Rücklauftemperatur der Wärmepumpe.",
+    "outside_temperature": "Gemessene Außentemperatur, die für die witterungsgeführte Regelung genutzt werden kann.",
+    "water_pressure": "Aktuell gemessener Anlagendruck; kein einstellbarer Grenzwert.",
+    "flow_rate": "Aktuell gemessener Volumenstrom durch die Wärmepumpe.",
+    "main_status": "Hauptzustand des Wärmeerzeugers, beispielsweise Standby oder Heizbetrieb.",
+    "sub_status": "Detaillierter Unterzustand zum Hauptzustand des Wärmeerzeugers.",
+    "ch_enabled": "Zeigt, ob die Heizfunktion freigegeben ist; in HA bewusst nur lesend.",
+    "dhw_enabled": "Zeigt, ob die Warmwasserfunktion freigegeben ist; in HA bewusst nur lesend.",
+    "ch_setpoint": "Aktueller Sollwert der Heizungsregelung; von eingestellten Heizkreis-Sollwerten zu unterscheiden.",
+    "internal_dhw_setpoint": "Interner Warmwasser-Sollwert für den aktuellen Betriebszustand.",
+    "dhw_flow_setpoint": "Angeforderte Vorlauftemperatur während der Warmwasserbereitung.",
+    "cop": "Aktuell berechnete Leistungszahl der Wärmepumpe; kann außerhalb eines aktiven Verdichterbetriebs fehlen.",
+    "hybrid_cop": "Aktuelle Leistungszahl, die die Hybridregelung für ihre Entscheidung verwendet.",
+    "hours_since_service": "Betriebsstunden seit der letzten Wartung laut Gerätezähler.",
+    "total_operating_hours": "Gesamte Betriebsstunden des Wärmeerzeugers laut Gerätezähler.",
+    "total_starts": "Gesamtzahl der Starts des Wärmeerzeugers laut Gerätezähler.",
 }
 
 # Board discovery entities — all diagnostic, disabled by default.
@@ -2877,6 +2912,9 @@ def _build_zone_registers(zones: list[int]) -> dict[str, Any]:
             "count": 1,
             "data_type": "uint16",
             "scale": 1,
+            "writable": True,
+            "min": 0,
+            "max": 2,
         }
 
         # ===== Zone measurements (from German spec 7740782-01) =====
@@ -3778,6 +3816,15 @@ def _build_zone_selects(zones: list[int]) -> dict[str, Any]:
             "icon": "mdi:cog",
             "zone_number": zn,
         }
+        # CP57X/DP060: selects one of three existing weekly programs.
+        # Editing the switch times inside those programs is not supported.
+        selects[f"{prefix}_time_program_selected"] = {
+            "register": f"{prefix}_time_program_selected",
+            "translation_key": "zone_time_program_selected",
+            "enum_map": "iwr_time_program_selected",
+            "icon": "mdi:calendar-clock",
+            "zone_number": zn,
+        }
 
     return selects
 
@@ -3798,17 +3845,64 @@ def _build_zone_climates(zones: list[int]) -> dict[str, Any]:
     return climates
 
 
-# Registers that have been promoted to number/select entities and should
-# no longer appear as read-only sensors.
-_WRITABLE_ZONE_SENSOR_KEYS: Final[set[str]] = {
-    "control_mode",
-    "dhw_comfort_setpoint",
-    "dhw_reduced_setpoint",
-    "dhw_holiday_setpoint",
-    "dhw_antilegionella_setpoint",
-    "dhw_calorifier_hysteresis",
-    "room_setpoint_manual",
-    "room_temp_measured",
+# Existing number/select definitions outside the reviewed write set remain
+# visible as read-only sensors, not misleading controls.
+_READ_ONLY_CONTROL_HELP: Final = {
+    "zone_dhw_antilegionella_setpoint": (
+        "Legionellenschutz-Sollwert",
+        "Anti-legionella setpoint",
+        "Temperatur der Legionellenschutzfunktion; sicherheitskritisch und nur lesend.",
+    ),
+    "zone_dhw_calorifier_hysteresis": (
+        "Warmwasser-Ladehysterese",
+        "Hot-water loading hysteresis",
+        "Temperaturdifferenz zum Start der Speicherladung; Installateurparameter, nur lesend.",
+    ),
+    "zone_room_temp_measured": (
+        "Gemeldete Raumtemperatur",
+        "Reported room temperature",
+        "An die Regelung gemeldene Raumtemperatur; kein Raumtemperatur-Sollwert.",
+    ),
+    "buffer_hysteresis_start": (
+        "Puffer-Ladehysterese Start",
+        "Buffer start hysteresis",
+        "Schwellwert für den Start der Pufferladung; nur lesend.",
+    ),
+    "buffer_hysteresis_stop": (
+        "Puffer-Ladehysterese Stopp",
+        "Buffer stop hysteresis",
+        "Schwellwert für das Ende der Pufferladung; nur lesend.",
+    ),
+    "buffer_pump_post_run": (
+        "Pufferpumpen-Nachlauf",
+        "Buffer pump post-run",
+        "Nachlaufzeit der Pufferpumpe; nur lesend.",
+    ),
+    "buffer_fixed_setpoint_heating": (
+        "Puffer-Festsollwert Heizen",
+        "Buffer heating fixed setpoint",
+        "Fester Sollwert des Puffers im Heizbetrieb; nur lesend.",
+    ),
+    "buffer_fixed_setpoint_cooling": (
+        "Puffer-Festsollwert Kühlen",
+        "Buffer cooling fixed setpoint",
+        "Fester Sollwert des Puffers im Kühlbetrieb; nur lesend.",
+    ),
+    "buffer_slope": (
+        "Puffer-Heizkurvensteigung",
+        "Buffer heating curve slope",
+        "Steigung der Puffer-Heizkurve; nur lesend.",
+    ),
+    "buffer_setpoint_offset": (
+        "Puffer-Sollwertverschiebung",
+        "Buffer setpoint offset",
+        "Verschiebung des berechneten Puffer-Sollwerts; nur lesend.",
+    ),
+    "buffer_control_strategy": (
+        "Puffer-Regelstrategie",
+        "Buffer control strategy",
+        "Regelstrategie des Puffers; nur lesend.",
+    ),
 }
 
 
@@ -3879,10 +3973,47 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
 
     # Do not mutate module-level entity definitions when adding contextual help.
     sensors = {key: value.copy() for key, value in sensors.items()}
+    binary_sensors = {key: value.copy() for key, value in binary_sensors.items()}
     numbers = {key: value.copy() for key, value in numbers.items()}
     selects = {key: value.copy() for key, value in selects.items()}
-    # Existing controls remain unchanged; classify their impact visibly. This
-    # does not promote any additional register to a writable entity.
+    for platform in (numbers, selects):
+        for key, entity in list(platform.items()):
+            if is_permitted_control(key):
+                continue
+            del platform[key]
+            register_map[key] = {**register_map[key], "writable": False}
+            name_de, name_en, help_de = _READ_ONLY_CONTROL_HELP[
+                entity["translation_key"]
+            ]
+            sensor = sensors.get(key, {}).copy()
+            sensor.update(
+                {
+                    "register": key,
+                    "translation_key": entity["translation_key"],
+                    "name_de": f"Zone {entity['zone_number']}: {name_de}"
+                    if entity.get("zone_number")
+                    else name_de,
+                    "name_en": f"Zone {entity['zone_number']}: {name_en}"
+                    if entity.get("zone_number")
+                    else name_en,
+                    "description_de": help_de,
+                    "criticality": "safety"
+                    if key.endswith("antilegionella_setpoint")
+                    else "control",
+                    "device_class": sensor.get(
+                        "device_class", entity.get("device_class")
+                    ),
+                    "unit": sensor.get("unit", entity.get("unit")),
+                    "state_class": sensor.get("state_class", "measurement")
+                    if key in numbers
+                    else None,
+                    "enum_map": entity.get("enum_map"),
+                    "zone_number": entity.get("zone_number"),
+                    "sub_device": entity.get("sub_device"),
+                }
+            )
+            sensors[key] = sensor
+    # Classify the remaining, explicitly approved controls visibly.
     for entity in (*numbers.values(), *selects.values()):
         entity["criticality"] = (
             "safety"
@@ -3891,17 +4022,22 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
         )
         if entity["criticality"] == "safety":
             entity["icon"] = "mdi:alert"
-    for entity in (*sensors.values(), *numbers.values(), *selects.values()):
-        if description := IWR_ZONE_PARAMETER_DESCRIPTIONS_DE.get(
-            entity.get("translation_key", "")
+    for entity in (
+        *sensors.values(),
+        *binary_sensors.values(),
+        *numbers.values(),
+        *selects.values(),
+    ):
+        if not entity.get("description_de") and (
+            description := IWR_ZONE_PARAMETER_DESCRIPTIONS_DE.get(
+                entity.get("translation_key", "")
+            )
         ):
             entity["description_de"] = description
 
-    # Remove sensor entries for registers that now have number/select entities
-    for key in list(sensors):
-        suffix = key.split("_", 1)[1] if "_" in key else key
-        if suffix in _WRITABLE_ZONE_SENSOR_KEYS:
-            del sensors[key]
+    # One register must not appear both as a control and a read-only sensor.
+    for key in (*numbers, *selects):
+        sensors.pop(key, None)
 
     return {
         "register_map": register_map,

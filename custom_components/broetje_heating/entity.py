@@ -99,6 +99,7 @@ class BroetjeEntity(CoordinatorEntity[BroetjeModbusCoordinator]):
 
         entity_config = (
             self.coordinator.sensors.get(self._entity_key)
+            or self.coordinator.binary_sensors.get(self._entity_key)
             or self.coordinator.numbers.get(self._entity_key)
             or self.coordinator.selects.get(self._entity_key)
             or {}

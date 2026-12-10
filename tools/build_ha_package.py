@@ -14,7 +14,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPONENT = ROOT / "custom_components" / "broetje_heating"
-ALLOWED_SUFFIXES = {".py", ".json", ".yaml", ".csv", ".png"}
+ALLOWED_SUFFIXES = {".py", ".json", ".yaml", ".csv", ".png", ".js"}
 
 
 def build_package(output: Path | None = None) -> tuple[Path, str, int]:

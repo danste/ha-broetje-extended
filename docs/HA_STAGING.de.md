@@ -1,11 +1,11 @@
 # Home-Assistant-Teststand und Vergleich
 
-Dieser Entwicklungsbranch liefert eine **schreibgeschützte Vorschau**. Beide
-Modbus-Schreibmethoden weisen Aufrufe ab, bevor eine Verbindung zum Gateway
-aufgebaut wird; der rohe Debug-Schreibdienst wird nicht registriert. Bereits
-vorhandene `number`-, `select`- und `climate`-Entitäten können sichtbar bleiben,
-ihre Schreibaktionen schlagen in diesem Build aber absichtlich fehl. Neue
-Diagnose-Entitäten sind ausschließlich Sensoren.
+Dieser Entwicklungsbranch enthält jetzt eine **eng begrenzte IWR-Schreibfreigabe**
+für alltägliche Sollwerte und Betriebsarten. Der rohe Debug-Schreibdienst wird
+weiterhin nicht registriert; die entsprechende Methode bleibt gesperrt.
+Installateur- und Schutzparameter sind nur lesend. An der realen Heizung wurde
+kein Schreibtest durchgeführt. Vor produktivem Einsatz die Änderungen und die
+[HA-Parameteransicht](HA_PARAMETER_CARD.de.md) prüfen.
 
 ## Ist ein paralleler Betrieb möglich?
 
@@ -28,7 +28,7 @@ python -m unittest discover -s tests -v
 python tools/build_ha_package.py
 ```
 
-Der zweite Befehl erzeugt `dist/broetje-heating-0.4.16b1.zip`. Im Archiv liegt
+Der zweite Befehl erzeugt `dist/broetje-heating-0.4.17b1.zip`. Im Archiv liegt
 genau der Pfad `custom_components/broetje_heating/`. `dist/` und die privaten
 `diagnostics/`-Dateien sind von Git ausgeschlossen; Busmitschnitte und
 Verbindungsdaten werden nicht verpackt. Vor der Installation den ausgegebenen
@@ -49,7 +49,8 @@ SHA-256-Wert prüfen.
 3. Im Integrationsprotokoll nach Import-/Einrichtungsfehlern sehen, dann
    repräsentative Temperatur-, Warmwasser-, Hybrid- und Zonenwerte prüfen.
    Deaktivierte kritische Sensoren einzeln aktivieren, nicht alle Zeitprogramme
-   zugleich. Schreibaktionen nicht benutzen; der Build blockiert sie zusätzlich.
+   zugleich. Schreibaktionen erst nach gesonderter Prüfung der neuen
+   Bedienelemente im Test-/Wartungsfenster ausführen; kein automatischer Live-Test.
 4. Neue oder nicht verfügbare Entitäten mit dem gesicherten Stand vergleichen.
    `Nicht verfügbar` kann Sentinel, inaktives Teilsystem oder Lesefehler bedeuten.
    Zwei private Snapshots lassen sich so vergleichen:

@@ -64,14 +64,14 @@ All Brötje heatpumps and gasboilers with one of the listed Modbus interfaces.
 
 - **Two module types**: IWR/GTW-08 and ISR Plus, selectable during setup
 - **Parallel operation**: Both modules can run side by side for different appliances
-- **Read + write support (selected registers)**: Monitoring remains read-focused, with safe write support for selected IWR holding registers exposed as `number`/`select`/`climate` entities
+- **Read + narrowly scoped write support**: Monitoring remains the focus; selected IWR setpoints/modes are exposed as `number`/`select`/`climate` controls. Live writes have not yet been tested on the appliance.
 - **IWR**: Entity count depends on selected zones and optional day schedules — main appliance, zone parameters & measurements, device info, service, error diagnostics
 - **Read-only time diagnostics**: Holiday start/end and temporary-mode end per zone; daily heating/cooling program sensors are disabled by default to limit polling. See [Zones and parameters](docs/ZONES_AND_PARAMETERS.md).
 - **Additional read-only diagnostics**: documented appliance, zone and backup-generator values with plain-language descriptions. Safety-relevant (`⚠`) and control-relevant (`⚙`) extra sensors are disabled by default and are not controls.
 - **ISR**: 117 entities (100 sensors + 17 binary sensors) across 6 categories
 - **Zone detection** (IWR): Automatically detects active zones by reading zone type and function registers from the device; active zones are pre-selected, inactive ones shown but unchecked. Manual selection also available.
 - **Climate subsystem** (IWR): Zone thermostat entities are exposed via Home Assistant `climate` entities (Thermostat card compatible) with current temperature, target setpoint, and HVAC mode/action mapping.
-- **Writable zone controls** (IWR): Write-enabled entities for selected zone registers, including control mode, room setpoint (manual), room temperature measured (external sensor injection), DHW calorifier hysteresis, and DHW comfort/reduced/holiday setpoints.
+- **Narrowly reviewed zone controls** (IWR): operating mode, manual room setpoint, DHW comfort/reduced/holiday setpoints, and DHW ECO/comfort. Protection and installer settings remain read-only. See the [German HA parameter card guide](docs/HA_PARAMETER_CARD.de.md) for always-visible descriptions.
 - **Sub-devices**: Entities are grouped under functional sub-devices (for example boiler/service/solar/buffer/hybrid). Only detected sub-devices are kept; stale/orphaned sub-devices are removed automatically on reload.
 - **Configurable zones** (IWR): 1–12 zones selectable during setup or reconfigurable via integration options
 - **Configurable scan interval**: Adjustable polling interval via integration options (default: 120 seconds)
@@ -109,7 +109,7 @@ All Brötje heatpumps and gasboilers with one of the listed Modbus interfaces.
 ## Installation
 
 **Development branch:** See the [HA staging guide](docs/HA_STAGING.md) for a
-reversible, read-only preview. This fork uses the same integration domain as
+reversible staging. This fork uses the same integration domain as
 upstream and cannot be installed as a second live copy beside it for the same
 gateway.
 

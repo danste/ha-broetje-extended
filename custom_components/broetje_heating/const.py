@@ -4,8 +4,8 @@ from typing import Final
 
 DOMAIN: Final = "broetje_heating"
 
-# Development preview: all Modbus write paths are blocked in this branch.
-# This also applies to pre-existing number/select/climate controls.
+# Raw debug writes remain disabled. Ordinary IWR writes use a separate,
+# narrowly reviewed allowlist in iwr_write_policy.py.
 READ_ONLY_BUILD: Final = True
 
 # Default values

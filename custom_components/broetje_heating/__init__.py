@@ -76,8 +76,8 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
 
 async def async_setup_entry(hass: HomeAssistant, entry: BroetjeConfigEntry) -> bool:
     """Set up Brötje Heatpump from a config entry."""
-    # Copy images to www folder for dashboard use
-    await hass.async_add_executor_job(_copy_images_to_www, hass)
+    # Copy dashboard assets to www folder.
+    await hass.async_add_executor_job(_copy_assets_to_www, hass)
 
     coordinator = BroetjeModbusCoordinator(hass, entry)
 
@@ -151,8 +151,8 @@ async def _async_update_options(hass: HomeAssistant, entry: BroetjeConfigEntry) 
     coordinator.update_scan_interval(scan_interval)
 
 
-def _copy_images_to_www(hass: HomeAssistant) -> None:
-    """Copy integration images to www folder for dashboard use."""
+def _copy_assets_to_www(hass: HomeAssistant) -> None:
+    """Copy images and the optional description card to HA's local assets."""
     source_dir = Path(__file__).parent / "images"
     www_dir = Path(hass.config.path("www")) / "broetje_heatpump"
 
@@ -168,6 +168,9 @@ def _copy_images_to_www(hass: HomeAssistant) -> None:
             if not dest_file.exists():
                 shutil.copy2(image_file, dest_file)
                 _LOGGER.debug("Copied %s to %s", image_file.name, dest_file)
+
+        card = Path(__file__).parent / "frontend" / "broetje-parameter-card.js"
+        shutil.copy2(card, www_dir / card.name)
 
         _LOGGER.info("Images available at /local/broetje_heatpump/ for dashboard use")
     except OSError as err:

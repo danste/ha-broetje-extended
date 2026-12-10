@@ -1686,6 +1686,14 @@
           "manual": "Manual",
           "off": "Off"
         }
+      },
+      "zone_time_program_selected": {
+        "name": "Zone {zone} selected time program",
+        "state": {
+          "time_program_1": "Time program 1",
+          "time_program_2": "Time program 2",
+          "time_program_3": "Time program 3"
+        }
       }
     }
   },
