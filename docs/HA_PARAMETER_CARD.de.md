@@ -44,16 +44,15 @@ Nur folgende IWR-Register sind als Standard-Bedienelemente freigegeben:
 | TWW Reduziert / Ferien | 666–667 + 512 je Zone | Nur Warmwasserzone, 10–60 °C, 0,5 °C |
 | TWW ECO / Komfort | 479 | Nur bei erkanntem Hybrid-Zusatzerzeuger, Werte 0/1 |
 
-**Wichtige Einordnung:** Die Zahlenbereiche sind HA-Schutzgrenzen. Die
-Warmwasserbereiche 40–65 °C (Komfort) und 10–60 °C (Reduziert/Ferien) stammen
-aus der [Brötje-Anleitung BLW Mono 6–11, EHC-04](https://polo.broetje.de/pdf/not-7756124-06.pdf).
-EHC-04 und SCB-04 B sind in den Eigentümer-Videos sichtbar; das genaue
-Gerätemodell ist noch nicht bestätigt. Daher bleiben diese Bereiche und die
-Schrittweite 0,5 °C in HA als **nicht für die konkrete Anlage verifiziert**
-gekennzeichnet. Bei abweichender Modell-/Firmware-Dokumentation müssen sie
-erneut geprüft werden. Der manuelle Raum-Sollwert bleibt bei 5–30 °C als
-Schutzbereich. Die Enum-Werte der Betriebsarten und Zeitprogrammauswahl sind
-in der Registerliste beschrieben.
+**Wichtige Einordnung:** Die Typenschilder ordnen die Anlage der
+[Brötje BLW Split 6–16 C](https://polo.broetje.de/pdf/not-7685648-08.pdf)
+zu. Deren Anleitung beziffert die Grenzen von DP070/DP080/DP337 nicht; die
+HA-Schutzbereiche 40–65 °C (Komfort) und 10–60 °C (Reduziert/Ferien) stammen
+aus der [verwandten Brötje Split-K-Anleitung](https://polo.broetje.de/pdf/7682766.pdf).
+Sie sind deshalb **nicht als Display-Grenzen der konkreten Anlage verifiziert**.
+Gleiches gilt für die 0,5-°C-Schrittweite und den manuellen Raum-Sollwert
+5–30 °C. Die Parameterkarte kennzeichnet das dauerhaft. Die Enum-Werte der
+Betriebsarten und Zeitprogrammauswahl sind in der Registerliste beschrieben.
 
 Vor jedem Schreiben werden Zonentyp und aktueller Registerwert neu gelesen.
 Der Schreibwert wird auf Grenzen, Schrittweite, Datenbreite und exakte
