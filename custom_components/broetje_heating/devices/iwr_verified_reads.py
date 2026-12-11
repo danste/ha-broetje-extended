@@ -89,9 +89,9 @@ _DESCRIPTIONS: Final = {
     "backup_block_outdoor_temperature": "Bivalenztemperatur HP000: Oberhalb dieses Außenwerts bleibt der Zusatzerzeuger im normalen Heizbetrieb gesperrt. Herstellerbereich −10 bis +20 °C; HA-Schrittweite 0,1 °C (Display-Schrittweite nicht verifiziert). Das aktuelle Buswort steht im Attribut modbus_rohwert.",
     "backup_stage_start_delay": "Wartezeit vor dem Start der nächsten Zusatzerzeuger-Stufe im Heizbetrieb; Minuten.",
     "mode": "Strategie, nach der die Hybridregelung zwischen Wärmepumpe und Zusatzerzeuger entscheidet.",
-    "electricity_high_tariff": "Hinterlegter Strompreis für den Hochtarif. Die Herstellertabelle nennt keine Währungseinheit; angezeigter Rohwert.",
-    "electricity_low_tariff": "Hinterlegter Strompreis für den Niedertarif. Die Herstellertabelle nennt keine Währungseinheit; angezeigter Rohwert.",
-    "fossil_price": "Hinterlegter Preis für Gas oder Öl. Die Herstellertabelle nennt keine Währungseinheit; angezeigter Rohwert.",
+    "electricity_high_tariff": "Hinterlegter Strompreis im Hochtarif in Cent laut BLW-Split-C-Anleitung; angezeigter Registerwert. Der zulässige Einstellbereich dieser Anlage ist nicht dokumentiert.",
+    "electricity_low_tariff": "Hinterlegter Strompreis im Niedertarif in Cent laut BLW-Split-C-Anleitung; angezeigter Registerwert. Der zulässige Einstellbereich dieser Anlage ist nicht dokumentiert.",
+    "fossil_price": "Hinterlegter Gaspreis in Cent je m³ oder Ölpreis in Cent je Liter laut BLW-Split-C-Anleitung; angezeigter Registerwert. Der zulässige Einstellbereich dieser Anlage ist nicht dokumentiert.",
     "electricity_co2_heat": "Hinterlegter CO₂-Faktor für Strom im Heizbetrieb; die Herstellertabelle nennt keine eindeutige Einheit, daher Rohwert.",
     "electricity_co2_dhw": "Hinterlegter CO₂-Faktor für Strom bei der Warmwasserbereitung; ohne gesicherte Einheit, daher Rohwert.",
     "fossil_co2": "Hinterlegter CO₂-Faktor für Gas oder Öl; ohne gesicherte Einheit, daher Rohwert.",
@@ -106,9 +106,9 @@ _DESCRIPTIONS_EN: Final = {
     "backup_block_outdoor_temperature": "Bivalence temperature HP000: above this outdoor temperature, supplementary heat is blocked in normal heating. Manufacturer range −10 to +20 °C; HA step 0.1 °C (display step unverified). The current bus word is shown as modbus_rohwert.",
     "backup_stage_start_delay": "Delay before the next backup stage starts in central-heating mode, in minutes.",
     "mode": "Strategy used by the hybrid controller to choose between heat pump and backup heat source.",
-    "electricity_high_tariff": "Configured high-tariff electricity price. The vendor does not specify a currency unit; raw value.",
-    "electricity_low_tariff": "Configured low-tariff electricity price. The vendor does not specify a currency unit; raw value.",
-    "fossil_price": "Configured gas or oil price. The vendor does not specify a currency unit; raw value.",
+    "electricity_high_tariff": "Configured high-tariff electricity price in cents according to the BLW Split C manual; register value. The permitted range for this appliance is undocumented.",
+    "electricity_low_tariff": "Configured low-tariff electricity price in cents according to the BLW Split C manual; register value. The permitted range for this appliance is undocumented.",
+    "fossil_price": "Configured gas price in cents per cubic metre or oil price in cents per litre according to the BLW Split C manual; register value. The permitted range for this appliance is undocumented.",
     "electricity_co2_heat": "Configured CO₂ factor for electricity in heating mode; vendor unit unspecified, raw value.",
     "electricity_co2_dhw": "Configured CO₂ factor for electricity in domestic-hot-water mode; vendor unit unspecified, raw value.",
     "fossil_co2": "Configured CO₂ factor for gas or oil; vendor unit unspecified, raw value.",
@@ -140,8 +140,8 @@ for _key in IWR_VERIFIED_READ_REGISTERS:
         _config.update(device_class="duration", unit="min", state_class="measurement")
     elif _field in {"boiler_efficiency", "primary_energy_cop_threshold"}:
         _config["state_class"] = "measurement"
-    # Price registers intentionally have no unit or state class: the source
-    # specifies neither currency nor pricing basis.
+    # Keep prices as plain diagnostics: the manual supplies a tariff unit,
+    # but the Modbus bank/scale has not been validated on this installation.
     IWR_VERIFIED_READ_SENSORS[_key] = _config
 
 IWR_VERIFIED_READ_CLASSIFICATION: Final = {

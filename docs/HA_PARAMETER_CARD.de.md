@@ -26,6 +26,20 @@ fest eingebaut, weil dieselbe Integration andere IWR/GTW-08-Anlagen bedienen
 kann. Die Zuordnung und Grenzen der für dieses Modell belegten Parameter
 stehen in [IWR_EHC04_PARAMETER_RANGES.de.md](./IWR_EHC04_PARAMETER_RANGES.de.md).
 
+**Stand der Grenzwertprüfung:** Die modellgenaue BLW-Split-C-Anleitung
+bestätigt zusätzlich Bereiche für die TWW-Zusatzerzeuger-Verzögerungen
+(DP090/100: 0–120 min, DP110: 0–255 min), den TWW-Pumpennachlauf
+(DP213: 0–99 min), den Heizpumpennachlauf (PP015: 0–99 min) sowie
+Sommer-/Winter- und Frostschutzschwellen (AP073: 10–30,5 °C,
+AP075: 0–20 °C, AP080: −30–30,5 °C). Ihre HA-Registerzuordnung ist noch
+nicht verifiziert; eine HMI-Grenze allein ist keine geprüfte
+Modbus-Schreibfreigabe. Für HP031, HP054, Hybridpreise/-faktoren,
+Leisemodus-Uhrzeiten und den maximalen Vorlauf von CIRCB fehlen weiterhin
+modellgenaue Grenzen oder die verifizierte Buskodierung. Die Videos zeigen
+hier aktuelle Einstellungen, keine Endpunkte der Eingabefelder. Bereiche
+aus der verwandten Split-K-Anleitung sind im Grenzwertdokument getrennt
+gekennzeichnet.
+
 Die normale Home-Assistant-Entitätenkarte zeigt das Attribut `beschreibung`
 nicht dauerhaft. Diese Integration liefert deshalb die optionale Karte
 `broetje-parameter-card.js`. Sie zeigt Name, aktuellen Wert und Erklärung in
