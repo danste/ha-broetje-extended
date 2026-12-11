@@ -1,246 +1,45 @@
-# Brötje Heating System Integration for Home Assistant
+# Brötje Home Assistant integration — installation-focused fork
 
 🇩🇪 [Deutsche Version](README.de.md)
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![GitHub Release](https://img.shields.io/github/v/release/henrywiechert/ha-broetje)](https://github.com/henrywiechert/ha-broetje/releases)
+[![HACS custom integration](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://www.hacs.xyz/)
 
-<img src="custom_components/broetje_heating/images/logo.png" alt="Brötje Logo" width="200">
+> **Fork, not the original project.** This repository is based on [Henry Wiechert's `ha-broetje`](https://github.com/henrywiechert/ha-broetje). The original integration, its history, and its MIT license remain credited. This fork is being adapted primarily for a **Brötje BLW Split 6–16 C** system with **BLWSI1116OHC indoor unit, AWHP 11 TR-2 outdoor unit, and IWR/GTW-08 Modbus gateway**. It is not an official Brötje integration.
 
-Home Assistant integration for Brötje heating systems via Modbus TCP, supporting both the **IWR/GTW-08** gateway (heat pumps) and the **ISR Plus** module (gas boilers and older systems).
+## Compatibility and verification
 
-## Supported Modules
+| Hardware or interface | Status in this fork |
+| --- | --- |
+| BLWSI1116OHC + AWHP 11 TR-2 via IWR/GTW-08 | Primary development target. Display menus, manufacturer documentation and read-only register observations have been compared. Home Assistant operation and live writes still need validation on the installed version. |
+| Other Brötje systems using IWR/GTW-08 | Register definitions and setup paths remain, but this fork has **not** revalidated their availability, limits or behavior. Do not treat a listed register as proof of support on another appliance. |
+| ISR Plus systems | The inherited ISR code path remains. This fork has not retested the original author's ISR model list. |
 
-This integration supports two Brötje Modbus modules. During installation, you select which module your system uses. Both can be installed in parallel if you have multiple heating appliances.
+The original project lists additional tested models; those are **upstream reports, not tests of this fork**. See its [README](https://github.com/henrywiechert/ha-broetje#readme) for that history. The applicable manufacturer document for the primary target is the [BLW Split 6–16 C installation manual](https://polo.broetje.de/pdf/not-7685648-08.pdf). No private serial numbers, network details or room layout are part of this repository.
 
-| Module | Type | Typical Use | Status |
-|--------|------|-------------|--------|
-| **IWR / GTW-08** | Gateway module (modbus) | Heat pumps, newer systems | Supported |
-| **ISR Plus** | Modbus module | Gas boilers, older systems | Supported |
+## What this fork changes
 
-### IWR / GTW-08 (Gateway Module)
+- Detects active IWR zones using both zone type and function. Normal automatic setup presents only active circuits; manual selection of the 12 technically possible zones remains available for exceptional cases.
+- Lets you give each selected zone an installation-local name during setup or later in integration options. Home Assistant also shows its detected function, such as a direct heating circuit, mixing circuit or domestic-hot-water tank.
+- Creates only type-appropriate, readable entities in a fresh IWR setup. Unmapped enum values, missing first-poll values and unrelated zone register families are omitted. A temporary read error may require reloading the integration to rediscover a value.
+- Adds read-only diagnostics and plain-language descriptions for reviewed parameters. An [optional dashboard card](docs/HA_PARAMETER_CARD.de.md) keeps descriptions visible; Home Assistant's standard entity list does not display them permanently.
+- Exposes a **small, reviewed set** of IWR `number`/`select` controls for room and hot-water setpoints, operating mode, time-program selection and DHW ECO/comfort. Most installer, protection and scheduling parameters remain read-only. **No live write test on the owner's heating system has been performed.**
 
-The IWR/GTW-08 is the current-generation Modbus gateway used by Brötje heat pumps and newer heating systems. It provides comprehensive monitoring including:
+A successful Modbus read establishes readability, not that remote writing is safe. For model-specific documented ranges and unresolved limits, see [parameter ranges](docs/IWR_EHC04_PARAMETER_RANGES.de.md). The [zone and parameter overview](docs/ZONES_AND_PARAMETERS.md) explains the register coverage; [HA parameter card instructions](docs/HA_PARAMETER_CARD.de.md) explain the controls and descriptions.
 
-- Appliance temperatures, pressures, and power
-- Heat pump status (main status + sub status with 100+ codes)
-- Energy counters (consumed and delivered, per CH/DHW/cooling)
-- COP monitoring
-- Up to 12 configurable zones with per-zone temperatures, setpoints, and pump status
-- Bitfield-based status indicators (flame, heat pump, backup heaters, valves)
-- Service and error diagnostics per board
+## Installation and setup
 
-Register specifications:
-- GTW-08 Modbus (7854678 - v.01) — English
-- Modbus GTW-08 Parameter List (7740782-01) — German
+This fork uses the same Home Assistant integration domain, `broetje_heating`, as upstream. **Do not install upstream and this fork as separate live integrations for the same gateway.** The installation-focused version `0.4.18b1` is available on this repository's default `main` branch. HACS uses that branch unless a release is selected; later development-branch changes become available there only after they are merged.
 
-### ISR Plus (Legacy Module)
+1. In HACS, add `https://github.com/danste/ha-broetje-extended` as a custom **Integration** repository and install it. Alternatively, copy the version-controlled `custom_components/broetje_heating` directory into your Home Assistant configuration.
+2. Restart Home Assistant and add **Brötje Heating Systems** under **Settings → Devices & services**.
+3. Select **IWR/GTW-08**, enter the gateway connection details and choose **autodetect zones**. Review the active circuits; use manual selection only if detection cannot identify them reliably.
+4. Optionally enter local names for those circuits. They are stored in Home Assistant's configuration, not in this Git repository. The same names can be changed later under the integration's **Configure → Name zones** option.
+5. Review the created entities before using any control. If a valid value was omitted after a temporary read failure, reload the integration after connectivity is restored.
 
-The ISR Plus module is the older Modbus interface found on Brötje gas boilers and some heat pump installations. It provides:
+The [staging guide](docs/HA_STAGING.de.md) describes the development workflow. The integration currently depends on Home Assistant and `pymodbus>=3.11.0`; its manifest specifies the installed version.
 
-- Heating circuit 1 temperatures and setpoints
-- DHW (domestic hot water) settings and tank status
-- Buffer storage monitoring
-- Boiler/burner status and energy counters
-- General functions (outdoor temperature, alarm relay)
+## Origin, changes and license
 
-Register specification: [de-de_ma_modbm.pdf](https://polo.broetje.de/pdf/7715040=6=pdf_(bdr_a4_manual)=de-de_ma_modbm.pdf)
+The **original integration** was created by [Henry Wiechert](https://github.com/henrywiechert/ha-broetje). This fork retains its code and Git history while adding installation-focused IWR discovery, filtering, diagnostics, descriptions and narrowly guarded controls. The original author's model-test claims are deliberately not repeated as claims about this fork. Thanks also to the original project's contributors, including [@der-seemann](https://github.com/der-seemann).
 
-## Supported Models
-All Brötje heatpumps and gasboilers with one of the listed Modbus interfaces.
-
-<img src="custom_components/broetje_heating/images/Broetje-BLW-Eco-10.1.png" alt="Brötje BLW Eco" width="300">
-
-### Tested Models
-- **Brötje BLW Eco 10.1** (tested with ISR and IWR/GTW-08)
-- **Brötje BLW Eco 12.1**
-- **Brötje BLW Mono 8** (Hybrid Setup, Remeha GTW-08)
-- **Brötje BLW Eco 6.1** (GTW-08, Waveshare RS485/RJ45 Ethernet Converter)
-- **Brötje BLW Mono 6.1**
- 
-*Other Brötje heating systems with Modbus interface should also work. I appreciate any feedback for other models*
-
-## Features
-
-- **Two module types**: IWR/GTW-08 and ISR Plus, selectable during setup
-- **Parallel operation**: Both modules can run side by side for different appliances
-- **Read + narrowly scoped write support**: Monitoring remains the focus; selected IWR setpoints/modes are exposed as `number`/`select`/`climate` controls. Live writes have not yet been tested on the appliance.
-- **IWR**: Entity count depends on selected zones and optional day schedules — main appliance, zone parameters & measurements, device info, service, error diagnostics
-- **Read-only time diagnostics**: Holiday start/end and temporary-mode end per zone; daily heating/cooling program sensors are disabled by default to limit polling. See [Zones and parameters](docs/ZONES_AND_PARAMETERS.md).
-- **Additional read-only diagnostics**: documented appliance, zone and backup-generator values with plain-language descriptions. Safety-relevant (`⚠`) and control-relevant (`⚙`) extra sensors are disabled by default and are not controls.
-- **ISR**: 117 entities (100 sensors + 17 binary sensors) across 6 categories
-- **Zone detection** (IWR): Automatically detects active zones by reading zone type and function registers from the device; active zones are pre-selected, inactive ones shown but unchecked. Manual selection also available.
-- **Climate subsystem** (IWR): Zone thermostat entities are exposed via Home Assistant `climate` entities (Thermostat card compatible) with current temperature, target setpoint, and HVAC mode/action mapping.
-- **Narrowly reviewed zone controls** (IWR): operating mode, manual room setpoint, DHW comfort/reduced/holiday setpoints, and DHW ECO/comfort. Protection and installer settings remain read-only. See the [German HA parameter card guide](docs/HA_PARAMETER_CARD.de.md) for always-visible descriptions.
-- **Sub-devices**: Entities are grouped under functional sub-devices (for example boiler/service/solar/buffer/hybrid). Only detected sub-devices are kept; stale/orphaned sub-devices are removed automatically on reload.
-- **Configurable zones** (IWR): 1–12 zones selectable during setup or reconfigurable via integration options
-- **Configurable scan interval**: Adjustable polling interval via integration options (default: 120 seconds)
-- **German and English translations**
-- **Sentinel value filtering**: Invalid Modbus readings (including signed 0x8000/0x80000000) are shown as "Unavailable" instead of bogus numbers, dependent on their datatype
-
-### ISR Coverage
-
-- 🌡️ **Heating Circuit 1** — temperatures, setpoints, pump, mixer
-- 🚿 **DHW** — operating mode, legionella protection, circulation
-- 🪣 **DHW Storage Tank** — tank temperatures, pumps
-- 🔋 **Buffer Storage** — buffer temperatures, valves
-- 🔥 **Boiler** — burner, fan, energy counters
-- ⚙️ **General Functions** — outdoor temperature, alarm relay, manual mode
-
-> **Note:** Currently only **Heating Circuit 1 (HK1)** is supported. Support for HC2/HC3 may be added in a future version.
-
-### IWR Coverage
-
-- 🌡️ **Appliance** — temperatures, pressures, flow/return, COP, power, CH/DHW/cooling enable
-- 🎛️ **Main Controller** — status bits, heat demand, output states, energy counters
-- 🏠 **Zones** (per zone, up to 12) — setpoints, heating curves, control strategy, time programs, room/flow temperatures, valve and pump states
-- 🔧 **System Discovery** — connected boards, device types, software/firmware versions, article numbers
-- ⚠️ **Service & Diagnostics** — error codes and severity per board, service notifications
-- 🔗 **Cascade** — cascade status
-
-> Entity counts scale with the number of configured zones: ~213 entities for 1 zone, up to ~884 for 12 zones.
-
-## Requirements
-
-- Brötje heating system with Modbus interface
-- Modbus TCP gateway connected to the heating system (e.g. Waveshare RS485/RJ45 Ethernet Converter, also esphome_modbus_bridge was reported to work with ESPHome)
-- Home Assistant 2024.1.0 or newer
-
-## Installation
-
-**Development branch:** See the [HA staging guide](docs/HA_STAGING.md) for a
-reversible staging. This fork uses the same integration domain as
-upstream and cannot be installed as a second live copy beside it for the same
-gateway.
-
-### HACS (Recommended)
-
-1. Open HACS in Home Assistant
-2. Click on "Integrations"
-3. Click the three dots in the top right corner
-4. Select "Custom repositories"
-5. Add `https://github.com/danste/ha-broetje-extended` and select "Integration" as the category. This fork uses the same HA domain as upstream and replaces its installed files; do not install both versions in parallel.
-6. Click "Add"
-7. Search for "Brötje" and install it
-8. Restart Home Assistant
-
-### Manual Installation
-
-1. Download the `custom_components/broetje_heating` folder
-2. Copy it to your Home Assistant `config/custom_components/` directory
-3. Restart Home Assistant
-
-## Configuration
-
-1. Go to **Settings** → **Devices & Services**
-2. Click **Add Integration**
-3. Search for "Brötje"
-4. **Select your module type**: ISR or IWR
-5. Enter the connection details:
-   - **Host**: IP address of your Modbus TCP gateway
-   - **Port**: Modbus TCP port (default: 502)
-   - **Unit ID**: Modbus slave ID (default: 1)
-6. **IWR only**: Choose how to configure zones:
-   - **Autodetect**: Reads zone type and function registers from the device; active zones are pre-selected, inactive ones shown but unchecked. Review and confirm the selection.
-   - **Manual**: Select any combination of zones 1–12.
-
-To add a second module (e.g., both ISR and IWR), simply add the integration again and select the other module type.
-
-### Options
-
-After setup, click the **Configure** (gear icon) button on the integration entry to adjust:
-
-- **Scan interval**: How often the integration polls the Modbus device (default: 120 seconds, range: 10–3600). Changes take effect immediately without restart.
-- **Zone configuration** (IWR only): Re-run autodetection or manually change which zones are active. Changes trigger an integration reload.
-
-## Entities
-
-See [ENTITIES.md](ENTITIES.md) for a complete list of ISR entities with their Modbus register addresses and descriptions.
-
-For IWR entities, see [`custom_components/broetje_heating/register_map.csv`](custom_components/broetje_heating/register_map.csv) for a comprehensive register map including addresses, data types, descriptions (EN/DE), units, scaling factors, and read/write status (`rw_spec` and `rw_implemented`).
-
-### Highlights
-
-- **Temperatures**: Flow, return, room, outdoor, exhaust gas, heat pump
-- **Energy counters**: Consumed and delivered energy for CH, DHW, and cooling (kWh)
-- **Operating hours**: Total hours, backup heater hours, pump hours per zone
-- **Status information**: Main/sub status, pump states, valve positions, flame/heat pump on
-- **COP**: Coefficient of performance monitoring (IWR)
-- **Diagnostics**: Per-board error codes and severity, service notifications
-
-Not every sensor is available on every heating system! E.g., gas consumption on heat pumps, or COP on gas boilers.
-
-## Dashboard Example
-
-```yaml
-type: picture-glance
-image: /local/broetje_heatpump/Broetje-BLW-Eco-10.1.png
-title: Brötje Wärmepumpe
-entities:
-  - entity: sensor.brotje_heatpump_hc1_flow_temperature
-    name: Vorlauf
-  - entity: sensor.brotje_heatpump_kesseltemperatur
-    name: Kessel
-  - entity: sensor.brotje_heatpump_aussentemperatur
-    name: Außen
-  - entity: binary_sensor.brotje_heatpump_hc1_pump
-    name: Pumpe
-```
-
-## Troubleshooting
-
-### Cannot connect to device
-
-- Verify the Modbus TCP gateway is accessible from Home Assistant
-- Check the IP address and port are correct
-- Ensure the Modbus unit ID matches your device configuration
-- Test connectivity using a Modbus tool like `mbpoll`
-
-### No sensor values
-
-- The register addresses may need adjustment for your specific model
-- Check Home Assistant logs for Modbus communication errors
-- Some sensors show "Unavailable" when the appliance reports sentinel values (0xFFFF) — this is normal for unused features
-
-## Development
-
-This integration uses:
-
-- [pymodbus](https://pymodbus.readthedocs.io/) ≥3.11.0 for Modbus TCP communication
-- Home Assistant's `DataUpdateCoordinator` for efficient polling
-
-### Pre-commit hook
-
-A pre-commit hook runs `ruff check` and `ruff format` on `custom_components/broetje_heating` before each commit. To set it up:
-
-```bash
-pip install pre-commit
-pre-commit install
-```
-
-### Contributing
-
-Contributions are welcome! Please:
-
-1. Fork the repository
-2. Create a feature branch
-3. Run `ruff check` and `ruff format --check custom_components/broetje_heating` (or use the pre-commit hook)
-4. Submit a pull request
-
-## Roadmap
-
-- [~] Write support for selected R/W registers (ongoing expansion)
-- [ ] Additional heating circuits for ISR (HC2, HC3)
-- [X] Brötje logo in official HA brand repo
-
-## Acknowledgements
-
-- [@der-seemann](https://github.com/der-seemann) — lot of ideas and feature suggestions
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Disclaimer
-
-This integration is not affiliated with or endorsed by Brötje. Use at your own risk.
+The code remains under the [MIT license](LICENSE). Its copyright and permission notice are retained. This project is not affiliated with or endorsed by Brötje.
