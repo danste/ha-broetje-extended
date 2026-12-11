@@ -121,6 +121,10 @@ class BroetjeEntity(CoordinatorEntity[BroetjeModbusCoordinator]):
         )
         if description := entity_config.get("description_de"):
             attrs["beschreibung"] = description
+        if self._register_key == "backup_block_outdoor_temperature" and (
+            raw := self.coordinator.raw_register_words.get(self._register_key)
+        ) is not None:
+            attrs["modbus_rohwert"] = raw
         if self._entity_key in self.coordinator.numbers:
             attrs["hmi_wertebereich"] = "nicht verifiziert"
             attrs["ha_schutzbereich"] = (

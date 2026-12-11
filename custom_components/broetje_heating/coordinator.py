@@ -97,6 +97,8 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # Sub-devices active for this installation; populated during _async_setup
         self.active_sub_devices: set[str] = set()
         self.startup_hidden_entities: set[str] = set()
+        # Preserve the unscaled HP000 register word for display comparison.
+        self.raw_register_words: dict[str, int] = {}
 
     def simplify_iwr_entities(self) -> None:
         """Keep only relevant, readable entities in a fresh IWR setup.
@@ -490,6 +492,7 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def _async_update_data(self) -> dict[str, Any]:
         """Fetch data from the Modbus device."""
         data: dict[str, Any] = {}
+        self.raw_register_words = {}
 
         # Get only the registers needed by enabled entities
         needed_registers = self._get_needed_registers()
@@ -533,6 +536,8 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                             reg_values = result[offset : offset + reg_count]
 
                             if len(reg_values) == reg_count:
+                                if reg["key"] == "backup_block_outdoor_temperature":
+                                    self.raw_register_words[reg["key"]] = reg_values[0]
                                 data[reg["key"]] = self._process_register_value(
                                     reg_values, reg["config"]
                                 )

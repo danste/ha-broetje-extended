@@ -13,7 +13,7 @@
 | DP047, maximale TWW-Dauer | 1–10 h | Lesend |
 | DP048, Mindest-Heizdauer vor TWW | 0–10 h | Lesend |
 | DP120, TWW-Hysterese | 0–40 °C | Lesend |
-| HP000, Bivalenztemperatur | −10–20 °C | Lesend |
+| HP000, Bivalenztemperatur | −10–20 °C | Lesend; GTW-08-Herstellerliste nennt Register 487 (INT16, 0,01 °C). Anzeigeabgleich vor Schreibfreigabe offen. |
 | HP030, Generator-Startverzögerung | 0 = Automatik oder 1–600 min | Lesend |
 | HP047/048, Verzögerung bei Außen-Temperaturgrenzen | 0–60 min | Lesend |
 | HP049/050, Außen-Temperaturgrenzen | −30–0 °C / −30–20 °C | Lesend |

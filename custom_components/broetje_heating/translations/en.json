@@ -189,7 +189,7 @@
         "state": {"none":"None","electric_one_stage":"Electric, one stage","electric_two_stage":"Electric, two stages","boiler":"Boiler"}
       },
       "backup_block_outdoor_temperature": {
-        "name": "Backup lockout outdoor temperature"
+        "name": "Bivalence temperature (HP000, read-only)"
       },
       "backup_stage_start_delay": {
         "name": "Backup stage start delay"

@@ -107,6 +107,15 @@ class VerifiedIwrReadsTest(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertTrue(config[platform][key]["description_de"])
 
+    def test_hp000_is_identified_without_exposing_an_unverified_write(self):
+        config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
+        key = "backup_block_outdoor_temperature"
+        self.assertEqual(config["register_map"][key]["address"], 487)
+        self.assertFalse(config["register_map"][key]["writable"])
+        self.assertIn("HP000", config["sensors"][key]["description_de"])
+        self.assertNotIn(key, config["numbers"])
+        self.assertIn("keinen Ferienzeitraum", config["selects"]["zone1_control_mode"]["description_de"])
+
     def test_display_reviewed_parameters_have_visible_help(self):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
         for platform in ("sensors", "numbers", "selects"):

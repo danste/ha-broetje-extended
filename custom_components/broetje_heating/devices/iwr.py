@@ -259,7 +259,7 @@ IWR_ZONE_PARAMETER_DESCRIPTIONS_DE: Final = {
     "zone_room_setpoint_manual": "Raumtemperatur-Sollwert für den manuellen Heizkreisbetrieb; im Zeitprogramm gelten dessen Aktivitäts-Sollwerte.",
     "dhw_eco_comfort_mode": "ECO bereitet Warmwasser nur mit der Wärmepumpe, Komfort erlaubt auch den Zusatzerzeuger; dies ist nicht der Warmwasser-Temperatursollwert.",
     "zone_time_program_selected": "Nummer des aktuell ausgewählten Zeitprogramms; zeigt noch nicht die Schaltzeiten der einzelnen Wochentage.",
-    "zone_control_mode": "Betriebsart dieser Zone, zum Beispiel Automatik oder Ferien. Eine Zone ist ein separat geregelter Heiz-, Kühl- oder Warmwasserkreis.",
+    "zone_control_mode": "Steuerungsmodus dieser Zone: Zeitprogramm, Manuell oder Aus. Dies aktiviert keinen Ferienzeitraum; Ferienbeginn und -ende sind eigene, derzeit nur lesbare Parameter.",
     "zone_max_flow_setpoint": "Maximal erlaubter Vorlauf-Sollwert dieses Kreises; begrenzt die Heizanforderung, ist aber keine gemessene Temperatur.",
     "zone_heating_control_strategy": "Legt fest, ob Raumtemperatur, Außentemperatur oder beide die Vorlaufberechnung beeinflussen; Installateurparameter, nur lesend.",
     "zone_fixed_flow_setpoint": "Fester Vorlauf-Sollwert, falls die Regelstrategie einen festen Wert verwendet.",

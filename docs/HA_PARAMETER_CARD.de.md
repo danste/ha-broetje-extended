@@ -93,6 +93,14 @@ Pumpengrenzen, Sperreingänge, Legionellenschutz und Zeitprogramme. Diese sind
 derzeit nicht als HA-Schreibbefehle freigegeben: Für sie fehlen teils genaue
 HMI-Grenzen, Auswirkungen/Abhängigkeiten, eine geprüfte Bank-Zuordnung oder
 ein sicheres mehrteiliges Schreibverfahren. Lesbare Werte bleiben Sensoren.
+Die GTW-08-Herstellerliste identifiziert die bisher als „Sperrtemperatur des
+Zusatzerzeugers“ bezeichnete Adresse 487 genauer als **HP000,
+Bivalenztemperatur**. Sie ist jetzt entsprechend benannt, aber noch **kein
+HA-Bedienelement**: Der Buswert muss mit dem aktuellen Displaywert abgeglichen
+werden. Der Sensor zeigt dazu zusätzlich das Attribut `modbus_rohwert` (das
+unskalierte 16-Bit-Registerwort); sein Zustand ist gemäß Herstellerliste mit
+0,01 °C pro Rohschritt skaliert. Der vorhandene „Steuerungsmodus“ einer Zone bietet nur Zeitprogramm,
+Manuell und Aus; er ist kein Ferienmodus.
 Zeitprogramme und Ferien-Zeitstempel sind nur lesend; leere Blöcke bleiben
 nicht verfügbar. Änderungen dieser Funktionen gehören in eine separat
 geprüfte Ausbaustufe, nicht in eine pauschale Registerfreigabe.
