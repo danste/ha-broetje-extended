@@ -33,29 +33,21 @@ einer Zeile; „Einstellung öffnen“ öffnet für Zahlen und Auswahlen die nor
 HA-Bedienoberfläche. Ohne diese Dashboard-Karte bleiben die Erklärungen in den
 Entitätsdetails abrufbar, aber nicht ständig sichtbar.
 
-Nach Installation von Version 0.4.21b1 und HA-Neustart unter **Einstellungen →
+Nach Installation von Version 0.4.22b1 und HA-Neustart unter **Einstellungen →
 Dashboards → Ressourcen** die JavaScript-Ressource
-`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.21b1` als
+`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.22b1` als
 **JavaScript-Modul** ergänzen. Dann eine manuelle Dashboard-Karte anlegen:
 
 ```yaml
 type: custom:broetje-parameter-card
-title: Brötje – wichtigste Einstellungen
-entities:
-  - number.brotje_zone_1_zone_1_room_setpoint
-  - select.brotje_zone_1_zone_1_control_mode
-  - number.brotje_zone_2_zone_2_dhw_comfort_setpoint
-  - number.brotje_zone_2_zone_2_dhw_reduced_setpoint
-  - number.brotje_zone_2_zone_2_dhw_holiday_setpoint
-  - select.brotje_iwr_gtw_08_hybrid_dhw_mode
-  - number.brotje_zone_3_zone_3_room_setpoint
-  - select.brotje_zone_3_zone_3_control_mode
+title: Brötje – Parameter und Signale
 ```
 
-Die Kennungen stammen aus einem früheren HA-Snapshot und können bei manuellen
-Umbenennungen abweichen. Ohne `entities` zeigt die Karte alle geladenen
-Zahlen, Auswahlen und Sensoren mit einem `beschreibung`-Attribut. Für Werte ohne
-Beschreibung zeigt sie ausdrücklich „Keine Beschreibung hinterlegt“.
+Ohne `entities` zeigt die Karte automatisch alle geladenen Brötje-Zahlen,
+Auswahlen und Sensoren mit einem `beschreibung`-Attribut – also auch die neu
+hinzugefügten Bedienelemente. Wer nur eine Auswahl sehen möchte, kann später
+eine explizite `entities`-Liste ergänzen. Für Werte ohne Beschreibung zeigt
+die Karte ausdrücklich „Keine Beschreibung hinterlegt“.
 
 ## Schreibfreigabe dieses Entwicklungsstands
 

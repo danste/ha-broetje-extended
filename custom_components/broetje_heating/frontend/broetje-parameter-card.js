@@ -16,7 +16,7 @@ class BroetjeParameterCard extends HTMLElement {
   }
 
   getCardSize() {
-    return Math.max(2, (this._config?.entities?.length || 5) * 2);
+    return Math.max(2, (this._visibleCount || this._config?.entities?.length || 5) * 2);
   }
 
   _render() {
@@ -24,9 +24,11 @@ class BroetjeParameterCard extends HTMLElement {
     const states = this._hass.states;
     const ids = config.entities || Object.keys(states).filter((id) =>
       states[id].attributes?.beschreibung &&
+      Number.isInteger(states[id].attributes?.register_address) &&
       (id.startsWith("sensor.") || id.startsWith("binary_sensor.") ||
        id.startsWith("number.") || id.startsWith("select."))
     ).sort();
+    this._visibleCount = ids.length;
 
     const card = document.createElement("ha-card");
     card.header = config.title || "Brötje-Parameter";
