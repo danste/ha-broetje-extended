@@ -80,7 +80,8 @@ Gleiches gilt für die 0,5-°C-Schrittweite und den manuellen Raum-Sollwert
 5–30 °C. Die Parameterkarte kennzeichnet das dauerhaft. Die Enum-Werte der
 Betriebsarten und Zeitprogrammauswahl sind in der Registerliste beschrieben.
 
-Vor jedem Schreiben werden Zonentyp und aktueller Registerwert neu gelesen.
+Vor jedem Schreiben wird der aktuelle Registerwert neu gelesen; bei
+Zonenparametern zusätzlich der Zonentyp.
 Der Schreibwert wird auf Grenzen, Schrittweite, Datenbreite und exakte
 Skalierung geprüft. Nach dem Schreiben muss derselbe Rohwert zurückgelesen
 werden; sonst meldet HA einen Fehler. Zwischen Änderungen liegen mindestens
@@ -88,18 +89,19 @@ fünf Sekunden. Der Debug-Schreibdienst bleibt gesperrt. **Es wurde kein
 Schreibvorgang an der realen Heizung getestet.**
 
 Die Videos zeigen weitere am Display bedienbare Installateurparameter, unter
-anderem Heizkurve, maximale Vorlauftemperatur, Bivalenz, Hybridpreise,
+anderem Heizkurve, maximale Vorlauftemperatur, Hybridpreise,
 Pumpengrenzen, Sperreingänge, Legionellenschutz und Zeitprogramme. Diese sind
 derzeit nicht als HA-Schreibbefehle freigegeben: Für sie fehlen teils genaue
 HMI-Grenzen, Auswirkungen/Abhängigkeiten, eine geprüfte Bank-Zuordnung oder
 ein sicheres mehrteiliges Schreibverfahren. Lesbare Werte bleiben Sensoren.
 Die GTW-08-Herstellerliste identifiziert die bisher als „Sperrtemperatur des
-Zusatzerzeugers“ bezeichnete Adresse 487 genauer als **HP000,
-Bivalenztemperatur**. Sie ist jetzt entsprechend benannt, aber noch **kein
-HA-Bedienelement**: Der Buswert muss mit dem aktuellen Displaywert abgeglichen
-werden. Der Sensor zeigt dazu zusätzlich das Attribut `modbus_rohwert` (das
-unskalierte 16-Bit-Registerwort); sein Zustand ist gemäß Herstellerliste mit
-0,01 °C pro Rohschritt skaliert. Der vorhandene „Steuerungsmodus“ einer Zone bietet nur Zeitprogramm,
+Zusatzerzeugers“ bezeichnete Adresse 487 als **HP000, Bivalenztemperatur**.
+Der HA-Zahlenregler erlaubt −10 bis +20 °C in 0,1-°C-Schritten; die
+Display-Schrittweite ist noch nicht verifiziert. Das unskalierte 16-Bit-Wort
+steht im Attribut `modbus_rohwert`, der Reglerwert ist mit 0,01 °C pro
+Rohschritt skaliert. Der aktuelle Buswert muss noch mit dem Display abgeglichen
+werden. Ein Live-Schreibtest wurde nicht durchgeführt.
+Der vorhandene „Steuerungsmodus“ einer Zone bietet nur Zeitprogramm,
 Manuell und Aus; er ist kein Ferienmodus.
 Zeitprogramme und Ferien-Zeitstempel sind nur lesend; leere Blöcke bleiben
 nicht verfügbar. Änderungen dieser Funktionen gehören in eine separat

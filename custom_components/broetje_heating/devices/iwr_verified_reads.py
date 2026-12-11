@@ -1,7 +1,7 @@
-"""Documented IWR registers added as read-only diagnostic entities.
+"""Documented IWR registers and HP000 appliance control.
 
 These definitions are generic. A sentinel response still means unavailable on a
-particular device. No writable flag or control entity is created here.
+particular device. Only HP000 is separately allowlisted for writing.
 """
 
 from __future__ import annotations
@@ -40,7 +40,13 @@ IWR_VERIFIED_READ_REGISTERS: Final = {
     "dhw_minimum_heating_time": _register(477, "uint8"),
     "dhw_maximum_production_time": _register(478, "uint8"),
     "backup_type_appliance": _register(482, "uint8"),
-    "backup_block_outdoor_temperature": _register(487, "int16", 0.01),
+    "backup_block_outdoor_temperature": {
+        **_register(487, "int16", 0.01),
+        "writable": True,
+        "min": -10.0,
+        "max": 20.0,
+        "step": 0.1,
+    },
     "backup_stage_start_delay": _register(488, "uint16"),
 }
 
@@ -71,7 +77,7 @@ _DESCRIPTIONS: Final = {
     "dhw_minimum_heating_time": "Mindestdauer des Heizbetriebs vor einer Warmwasserbereitung; Stunden.",
     "dhw_maximum_production_time": "Längste erlaubte Dauer einer Warmwasserbereitung; Stunden.",
     "backup_type_appliance": "Art des zusätzlichen Wärmeerzeugers, z. B. Elektroheizung oder Heizkessel.",
-    "backup_block_outdoor_temperature": "Bivalenztemperatur HP000: Oberhalb dieses Außenwerts bleibt der Zusatzerzeuger im normalen Heizbetrieb gesperrt; nur lesend, bis Registerwert und Displayanzeige übereinstimmend verifiziert sind.",
+    "backup_block_outdoor_temperature": "Bivalenztemperatur HP000: Oberhalb dieses Außenwerts bleibt der Zusatzerzeuger im normalen Heizbetrieb gesperrt. Herstellerbereich −10 bis +20 °C; HA-Schrittweite 0,1 °C (Display-Schrittweite nicht verifiziert). Das aktuelle Buswort steht im Attribut modbus_rohwert.",
     "backup_stage_start_delay": "Wartezeit vor dem Start der nächsten Zusatzerzeuger-Stufe im Heizbetrieb; Minuten.",
     "mode": "Strategie, nach der die Hybridregelung zwischen Wärmepumpe und Zusatzerzeuger entscheidet.",
     "electricity_high_tariff": "Hinterlegter Strompreis für den Hochtarif. Die Herstellertabelle nennt keine Währungseinheit; angezeigter Rohwert.",
@@ -88,7 +94,7 @@ _DESCRIPTIONS_EN: Final = {
     "dhw_minimum_heating_time": "Minimum central-heating time before domestic hot-water production, in hours.",
     "dhw_maximum_production_time": "Maximum allowed domestic hot-water production time, in hours.",
     "backup_type_appliance": "Type of supplementary heat source, such as electric backup or boiler.",
-    "backup_block_outdoor_temperature": "Bivalence temperature HP000: above this outdoor temperature, supplementary heat is blocked in normal heating. Read-only until the register value is verified against the appliance display.",
+    "backup_block_outdoor_temperature": "Bivalence temperature HP000: above this outdoor temperature, supplementary heat is blocked in normal heating. Manufacturer range −10 to +20 °C; HA step 0.1 °C (display step unverified). The current bus word is shown as modbus_rohwert.",
     "backup_stage_start_delay": "Delay before the next backup stage starts in central-heating mode, in minutes.",
     "mode": "Strategy used by the hybrid controller to choose between heat pump and backup heat source.",
     "electricity_high_tariff": "Configured high-tariff electricity price. The vendor does not specify a currency unit; raw value.",
@@ -130,5 +136,6 @@ for _key in IWR_VERIFIED_READ_REGISTERS:
     IWR_VERIFIED_READ_SENSORS[_key] = _config
 
 IWR_VERIFIED_READ_CLASSIFICATION: Final = {
-    key: ("diagnostic", True) for key in IWR_VERIFIED_READ_SENSORS
+    key: (None, True) if key == "backup_block_outdoor_temperature" else ("diagnostic", True)
+    for key in IWR_VERIFIED_READ_SENSORS
 }

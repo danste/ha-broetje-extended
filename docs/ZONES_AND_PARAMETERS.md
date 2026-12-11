@@ -23,7 +23,7 @@ Bedienelemente**.
 | Warmwasser | Mindest-Heizzeit vor Warmwasser | Mindestdauer des Heizbetriebs vor einer Warmwasserbereitung, in Stunden. |
 | Warmwasser | Maximale Warmwasserbereitungszeit | Obergrenze für einen Warmwasser-Bereitungszyklus, in Stunden. |
 | Zusatzerzeuger | Art des Zusatzerzeugers | Keiner, einstufige/zweistufige Elektroheizung oder Heizkessel. |
-| Zusatzerzeuger | Bivalenztemperatur HP000 | Die GTW-08-Herstellerliste ordnet Register 487 ausdrücklich HP000 zu. Oberhalb dieser Außentemperatur bleibt der Zusatzerzeuger im normalen Heizbetrieb gesperrt. In HA derzeit nur lesbar; Display und Buswert müssen vor einer Schreibfreigabe abgeglichen werden. |
+| Zusatzerzeuger | Bivalenztemperatur HP000 | Die GTW-08-Herstellerliste ordnet Register 487 ausdrücklich HP000 zu. Oberhalb dieser Außentemperatur bleibt der Zusatzerzeuger im normalen Heizbetrieb gesperrt. In HA als Zahlenregler von −10 bis +20 °C verfügbar; aktuelle Display-Anzeige und Buswert sind noch abzugleichen. Kein Live-Schreibtest. |
 | Zusatzerzeuger | Startverzögerung | Wartezeit bis zur nächsten Zusatzstufe, in Minuten. |
 | Hybridregelung | Hybridmodus | Auswahlstrategie: aus, Kosten, Primärenergie oder CO₂. |
 | Hybridregelung | Strompreis Hoch-/Niedertarif | Hinterlegte Tarifwerte. Die Herstellerliste nennt keine eindeutige Währungseinheit; deshalb werden sie als Rohwerte ohne Währung angezeigt. |

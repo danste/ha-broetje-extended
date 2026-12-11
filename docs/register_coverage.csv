@@ -175,7 +175,7 @@ dhw_eco_comfort_mode,479,1,holding,code-only,,not in CSV,not in CSV,selects,yes,
 xlsx_s5_480,480,1,holding,code-only,Current silent mode; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 hp_defrost,481,1,holding,Appliance,Heat pump defrost (0=No; 1=Yes),R,R,binary_sensors,no,unverified
 backup_type_appliance,482,1,holding,code-only,"Type of supplementary heat source, such as electric backup or boiler.",not in CSV,not in CSV,sensors,no,unverified
-backup_block_outdoor_temperature,487,1,holding,code-only,"Bivalence temperature HP000: above this outdoor temperature, supplementary heat is blocked in normal heating. Read-only until the register value is verified against the appliance display.",not in CSV,not in CSV,sensors,no,unverified
+backup_block_outdoor_temperature,487,1,holding,code-only,"Bivalence temperature HP000: above this outdoor temperature, supplementary heat is blocked in normal heating. Manufacturer range −10 to +20 °C; HA step 0.1 °C (display step unverified). The current bus word is shown as modbus_rohwert.",not in CSV,not in CSV,numbers,yes,unverified
 backup_stage_start_delay,488,1,holding,code-only,"Delay before the next backup stage starts in central-heating mode, in minutes.",not in CSV,not in CSV,sensors,no,unverified
 xlsx_s5_489,489,1,holding,code-only,Heat-pump low-temperature stop; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 xlsx_s5_490,490,1,holding,code-only,Silent mode setting; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified

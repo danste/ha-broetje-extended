@@ -401,7 +401,7 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return zone_type is not None and int(zone_type) in permitted_zone_types(
                 register_key
             )
-        return (
+        return register_key == "backup_block_outdoor_temperature" or (
             register_key == "dhw_eco_comfort_mode"
             and SUBDEV_HYBRID in self.active_sub_devices
         )
@@ -708,7 +708,10 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         raise HomeAssistantError(
                             "Sollwert überschreitet die aktuelle Warmwasser-Obergrenze"
                         )
-            elif SUBDEV_HYBRID not in self.active_sub_devices:
+            elif (
+                register_key != "backup_block_outdoor_temperature"
+                and SUBDEV_HYBRID not in self.active_sub_devices
+            ):
                 raise HomeAssistantError("Hybrid-Baugruppe ist nicht aktiv")
 
             current = await self._read_registers(address, 1, REG_HOLDING)

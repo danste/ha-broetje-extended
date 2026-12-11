@@ -188,9 +188,6 @@
         "name": "Backup heater type",
         "state": {"none":"None","electric_one_stage":"Electric, one stage","electric_two_stage":"Electric, two stages","boiler":"Boiler"}
       },
-      "backup_block_outdoor_temperature": {
-        "name": "Bivalence temperature (HP000, read-only)"
-      },
       "backup_stage_start_delay": {
         "name": "Backup stage start delay"
       },
@@ -1931,6 +1928,9 @@
       }
     },
     "number": {
+      "backup_block_outdoor_temperature": {
+        "name": "Bivalence temperature (HP000)"
+      },
       "buffer_hysteresis_start": {
         "name": "Buffer tank hysteresis start"
       },

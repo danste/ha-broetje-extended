@@ -3656,6 +3656,19 @@ def _build_board_sensors() -> dict[str, Any]:
 
 # Static (non-zone) number entities for the IWR device.
 _IWR_STATIC_NUMBERS: Final[dict[str, Any]] = {
+    "backup_block_outdoor_temperature": {
+        "register": "backup_block_outdoor_temperature",
+        "translation_key": "backup_block_outdoor_temperature",
+        "device_class": "temperature",
+        "unit": "°C",
+        "mode": "box",
+        "description_de": IWR_VERIFIED_READ_SENSORS[
+            "backup_block_outdoor_temperature"
+        ]["description_de"],
+        "description_en": IWR_VERIFIED_READ_SENSORS[
+            "backup_block_outdoor_temperature"
+        ]["description_en"],
+    },
     # BP014 - Hysteresis to start buffer loading (register 7500, R/W)
     "buffer_hysteresis_start": {
         "register": "buffer_hysteresis_start",

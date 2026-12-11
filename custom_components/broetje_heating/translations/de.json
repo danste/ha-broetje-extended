@@ -188,9 +188,6 @@
         "name": "Art des Zusatzerzeugers",
         "state": {"none":"Keiner","electric_one_stage":"Elektroheizung, einstufig","electric_two_stage":"Elektroheizung, zweistufig","boiler":"Heizkessel"}
       },
-      "backup_block_outdoor_temperature": {
-        "name": "Bivalenztemperatur (HP000, nur lesen)"
-      },
       "backup_stage_start_delay": {
         "name": "Startverzögerung der nächsten Zusatzstufe"
       },
@@ -1931,6 +1928,9 @@
       }
     },
     "number": {
+      "backup_block_outdoor_temperature": {
+        "name": "Bivalenztemperatur (HP000)"
+      },
       "buffer_hysteresis_start": {
         "name": "Pufferspeicher Hysterese Ladebeginn"
       },

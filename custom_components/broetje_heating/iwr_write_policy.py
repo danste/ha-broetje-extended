@@ -18,7 +18,7 @@ _ZONE_CONTROL_TYPES = {
     "dhw_reduced_setpoint": {3},
     "dhw_holiday_setpoint": {3},
 }
-_STATIC_CONTROLS = {"dhw_eco_comfort_mode"}
+_STATIC_CONTROLS = {"dhw_eco_comfort_mode", "backup_block_outdoor_temperature"}
 _ZONE_KEY = re.compile(r"zone([1-9][0-9]*)_(.+)")
 
 
@@ -65,8 +65,12 @@ def validate_value(register_key: str, value: float, config: dict[str, Any]) -> i
     if not math.isclose(raw * scale, value, abs_tol=1e-7):
         raise ValueError("Sollwert ist im Register nicht exakt darstellbar")
     dtype = config.get("data_type")
-    maximum = 254 if dtype == "uint8" else 65534 if dtype == "uint16" else None
-    if maximum is None or not 0 <= raw <= maximum:
+    limits = {
+        "uint8": (0, 254),
+        "uint16": (0, 65534),
+        "int16": (-32767, 32767),
+    }
+    if dtype not in limits or not limits[dtype][0] <= raw <= limits[dtype][1]:
         raise ValueError("Sollwert überschreitet die Registerbreite")
     if register_key.endswith("control_mode") and raw not in {0, 1, 2}:
         raise ValueError("Unbekannte Betriebsart")
@@ -74,4 +78,4 @@ def validate_value(register_key: str, value: float, config: dict[str, Any]) -> i
         raise ValueError("Unbekanntes Zeitprogramm")
     if register_key == "dhw_eco_comfort_mode" and raw not in {0, 1}:
         raise ValueError("Unbekannte Warmwasser-Betriebsart")
-    return raw
+    return raw & 0xFFFF if dtype == "int16" else raw

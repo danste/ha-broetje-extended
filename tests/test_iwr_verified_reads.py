@@ -61,15 +61,20 @@ class VerifiedIwrReadsTest(unittest.TestCase):
             with self.subTest(key=key):
                 register = config["register_map"][key]
                 self.assertEqual((register["address"], register["data_type"], register["scale"]), (address, dtype, scale))
-                self.assertFalse(register["writable"])
-                self.assertIn(key, config["sensors"])
-                self.assertNotIn(key, config["numbers"])
+                if key == "backup_block_outdoor_temperature":
+                    self.assertTrue(register["writable"])
+                    self.assertIn(key, config["numbers"])
+                    self.assertNotIn(key, config["sensors"])
+                else:
+                    self.assertFalse(register["writable"])
+                    self.assertIn(key, config["sensors"])
+                    self.assertNotIn(key, config["numbers"])
                 self.assertNotIn(key, config["selects"])
 
     def test_all_new_entities_have_description_and_translation(self):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
         translations = [
-            json.loads(path.read_text(encoding="utf-8"))["entity"]["sensor"]
+            json.loads(path.read_text(encoding="utf-8"))["entity"]
             for path in (
                 COMPONENT / "strings.json",
                 COMPONENT / "translations" / "de.json",
@@ -81,11 +86,17 @@ class VerifiedIwrReadsTest(unittest.TestCase):
                 self.assertTrue(sensor["description_de"])
                 self.assertTrue(sensor["description_en"])
                 self.assertIn(key, self.extra.IWR_VERIFIED_READ_REGISTERS)
-                self.assertFalse(config["register_map"][key]["writable"])
-                self.assertNotIn(key, config["numbers"])
+                if key == "backup_block_outdoor_temperature":
+                    self.assertTrue(config["register_map"][key]["writable"])
+                    self.assertIn(key, config["numbers"])
+                    self.assertNotIn(key, config["sensors"])
+                else:
+                    self.assertFalse(config["register_map"][key]["writable"])
+                    self.assertNotIn(key, config["numbers"])
                 self.assertNotIn(key, config["selects"])
                 for names in translations:
-                    self.assertTrue(names[key]["name"])
+                    platform = "number" if key == "backup_block_outdoor_temperature" else "sensor"
+                    self.assertTrue(names[platform][key]["name"])
 
     def test_absent_precise_price_registers_not_added(self):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
@@ -107,13 +118,15 @@ class VerifiedIwrReadsTest(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertTrue(config[platform][key]["description_de"])
 
-    def test_hp000_is_identified_without_exposing_an_unverified_write(self):
+    def test_hp000_is_identified_as_a_bounded_control(self):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
         key = "backup_block_outdoor_temperature"
         self.assertEqual(config["register_map"][key]["address"], 487)
-        self.assertFalse(config["register_map"][key]["writable"])
-        self.assertIn("HP000", config["sensors"][key]["description_de"])
-        self.assertNotIn(key, config["numbers"])
+        self.assertTrue(config["register_map"][key]["writable"])
+        self.assertEqual(config["register_map"][key]["min"], -10.0)
+        self.assertEqual(config["register_map"][key]["max"], 20.0)
+        self.assertIn("HP000", config["numbers"][key]["description_de"])
+        self.assertNotIn(key, config["sensors"])
         self.assertIn("keinen Ferienzeitraum", config["selects"]["zone1_control_mode"]["description_de"])
 
     def test_display_reviewed_parameters_have_visible_help(self):

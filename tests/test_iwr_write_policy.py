@@ -15,6 +15,8 @@ spec.loader.exec_module(policy)
 
 class IwrWritePolicyTest(unittest.TestCase):
     def test_exact_allowlist_and_zone_types(self):
+        self.assertTrue(policy.is_permitted_control("backup_block_outdoor_temperature"))
+        self.assertIsNone(policy.permitted_zone_types("backup_block_outdoor_temperature"))
         self.assertTrue(policy.is_permitted_control("zone2_dhw_comfort_setpoint"))
         self.assertEqual(policy.permitted_zone_types("zone2_dhw_comfort_setpoint"), {3})
         self.assertEqual(
@@ -56,6 +58,21 @@ class IwrWritePolicyTest(unittest.TestCase):
             policy.validate_value(key, 55.0, {**config, "scale": 0.03})
         with self.assertRaises(ValueError):
             policy.validate_value(key, 55.0, {**config, "data_type": "uint8"})
+
+    def test_hp000_signed_encoding_and_range(self):
+        config = {
+            "type": "holding", "count": 1, "writable": True,
+            "data_type": "int16", "scale": 0.01,
+            "min": -10.0, "max": 20.0, "step": 0.1,
+        }
+        key = "backup_block_outdoor_temperature"
+        self.assertEqual(policy.validate_value(key, -10.0, config), 64536)
+        self.assertEqual(policy.validate_value(key, -0.5, config), 65486)
+        self.assertEqual(policy.validate_value(key, 12.0, config), 1200)
+        self.assertEqual(policy.validate_value(key, 20.0, config), 2000)
+        for value in (-10.1, 20.1, 12.05):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                policy.validate_value(key, value, config)
 
 
 if __name__ == "__main__":
