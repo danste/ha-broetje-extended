@@ -266,6 +266,16 @@ IWR_ZONE_PARAMETER_DESCRIPTIONS_DE: Final = {
     "zone_night_setback": "Raumtemperatur-Sollwert für die Nachtabsenkung dieses Heizkreises.",
     "zone_max_preheat_time": "Höchste Vorheizdauer vor einer geplanten Komfortphase; Minuten, nur lesend.",
     "zone_pump_post_run": "Zeit, die die Heizkreispumpe nach Ende der Wärmeanforderung nachläuft; nur lesend.",
+    "zone_temporary_setpoint": "Vorübergehender Raumtemperatur-Sollwert bis zum Ende der temporären Betriebsart; nur für Heizkreise.",
+    "zone_cooling_night_setback": "Abgesenkter Raumtemperatur-Sollwert während einer Kühl-Nachtphase; nur für Kühlkreise.",
+    "zone_cooling_mixing_setpoint": "Sollwert der Mischerkreisregelung im Kühlbetrieb; nur für Kühl-Mischerkreise.",
+    "zone_dhw_hysteresis": "Temperaturabstand zwischen Warmwasser-Einschalt- und Ausschaltpunkt; nur lesend.",
+    "zone_dhw_calorifier_hysteresis": "Hysterese des Warmwasserspeichers: Temperaturabstand für eine erneute Speicherladung.",
+    "zone_dhw_calorifier_offset": "Temperaturaufschlag bei der Warmwasserbereitung gegenüber dem Speicher-Sollwert; nur lesend.",
+    "zone_dhw_calorifier_raise": "Zusätzliche Anhebung des Erzeuger-Sollwerts bei der Speicherladung; nur lesend.",
+    "summer_winter_threshold": "Außentemperatur-Grenze für die automatische Umschaltung zwischen Sommer- und Winterbetrieb; nur lesend.",
+    "frost_protection_threshold": "Temperaturgrenze, unterhalb der Frostschutzfunktionen eingreifen können; Schutzparameter, nur lesend.",
+    "force_summer_mode": "Zeigt, ob Sommerbetrieb unabhängig von der normalen Umschaltgrenze erzwungen wird; nur lesend.",
     "zone_flow_temp": "Aktuell gemessene Vorlauftemperatur dieses Heizkreises.",
     "zone_flow_setpoint": "Aktuell von diesem Heizkreis angeforderte Vorlauftemperatur.",
     "zone_room_setpoint": "Derzeit wirksamer Raumtemperatur-Sollwert, abhängig von Zeitprogramm und Betriebsart.",
@@ -292,6 +302,16 @@ IWR_ZONE_PARAMETER_DESCRIPTIONS_DE: Final = {
     "hours_since_service": "Betriebsstunden seit der letzten Wartung laut Gerätezähler.",
     "total_operating_hours": "Gesamte Betriebsstunden des Wärmeerzeugers laut Gerätezähler.",
     "total_starts": "Gesamtzahl der Starts des Wärmeerzeugers laut Gerätezähler.",
+    **{
+        f"zone_comfort_setpoint_{n}":
+            f"Raumtemperatur-Sollwert der Heiz-Aktivität {n} im Zeitprogramm; nur lesend."
+        for n in range(1, 6)
+    },
+    **{
+        f"zone_cooling_room_setpoint_{n}":
+            f"Raumtemperatur-Sollwert der Kühl-Aktivität {n}; nur für Kühlkreise, nur lesend."
+        for n in range(1, 6)
+    },
 }
 
 # Board discovery entities — all diagnostic, disabled by default.

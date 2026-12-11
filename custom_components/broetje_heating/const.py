@@ -33,11 +33,11 @@ SUBDEV_BUFFER_TANK: Final = "buffer_tank"
 SUBDEV_HYBRID: Final = "hybrid"
 
 SUB_DEVICE_LABELS: Final[dict[str, str]] = {
-    SUBDEV_BOILER: "Boiler",
-    SUBDEV_SERVICE: "Service",
+    SUBDEV_BOILER: "Anlage & Wärmepumpe",
+    SUBDEV_SERVICE: "Wartung & Diagnose",
     SUBDEV_SOLAR: "Solar",
     SUBDEV_BUFFER_TANK: "Buffer Tank",
-    SUBDEV_HYBRID: "Hybrid",
+    SUBDEV_HYBRID: "Hybridregelung",
 }
 
 # Always-present sub-devices for IWR (created unconditionally)

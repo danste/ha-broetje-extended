@@ -58,10 +58,24 @@
         "data": {
           "zones": "Zonen"
         }
+      },
+      "iwr_zone_names": {
+        "title": "Zonen benennen",
+        "description": "Optional: Geben Sie Ihren Kreisen eigene Namen, z. B. Erdgeschoss. Der erkannte Kreistyp bleibt im Gerätenamen sichtbar.",
+        "data": {
+          "zone_1_name": "Zone 1 – eigener Name", "zone_2_name": "Zone 2 – eigener Name",
+          "zone_3_name": "Zone 3 – eigener Name", "zone_4_name": "Zone 4 – eigener Name",
+          "zone_5_name": "Zone 5 – eigener Name", "zone_6_name": "Zone 6 – eigener Name",
+          "zone_7_name": "Zone 7 – eigener Name", "zone_8_name": "Zone 8 – eigener Name",
+          "zone_9_name": "Zone 9 – eigener Name", "zone_10_name": "Zone 10 – eigener Name",
+          "zone_11_name": "Zone 11 – eigener Name", "zone_12_name": "Zone 12 – eigener Name"
+        }
       }
     },
     "error": {
       "cannot_connect": "Verbindung zum Modbus-Gerät fehlgeschlagen. Bitte überprüfen Sie Host, Port und Geräte-ID.",
+      "no_zones_detected": "Keine aktive Zone sicher erkannt. Bitte Verbindung prüfen oder die manuelle Auswahl verwenden.",
+      "no_zones_selected": "Bitte mindestens eine erkannte Zone auswählen.",
       "unknown": "Ein unerwarteter Fehler ist aufgetreten."
     },
     "abort": {
@@ -75,7 +89,8 @@
         "description": "Wählen Sie, welche Einstellungen Sie konfigurieren möchten.",
         "menu_options": {
           "general": "Allgemeine Einstellungen",
-          "zone_config": "Heizkreiskonfiguration"
+          "zone_config": "Zonenauswahl",
+          "zone_names": "Zonen benennen"
         }
       },
       "general": {
@@ -111,40 +126,57 @@
         "data": {
           "zones": "Heizkreise"
         }
+      },
+      "zone_names": {
+        "title": "Zonen benennen",
+        "description": "Ändern Sie die Namen der aktuell konfigurierten Kreise. Leere Felder verwenden den erkannten Kreistyp.",
+        "data": {
+          "zone_1_name": "Zone 1 – eigener Name", "zone_2_name": "Zone 2 – eigener Name",
+          "zone_3_name": "Zone 3 – eigener Name", "zone_4_name": "Zone 4 – eigener Name",
+          "zone_5_name": "Zone 5 – eigener Name", "zone_6_name": "Zone 6 – eigener Name",
+          "zone_7_name": "Zone 7 – eigener Name", "zone_8_name": "Zone 8 – eigener Name",
+          "zone_9_name": "Zone 9 – eigener Name", "zone_10_name": "Zone 10 – eigener Name",
+          "zone_11_name": "Zone 11 – eigener Name", "zone_12_name": "Zone 12 – eigener Name"
+        }
       }
+    },
+    "error": {
+      "cannot_connect": "Die Verbindung zur Regelung ist unterbrochen.",
+      "no_zones_detected": "Keine aktive Zone sicher erkannt. Bitte Verbindung prüfen oder die manuelle Auswahl verwenden.",
+      "no_zones_selected": "Bitte mindestens eine erkannte Zone auswählen."
     }
   },
   "entity": {
     "sensor": {
       "zone_holiday_start": {
-        "name": "Zone {zone}: Ferienbeginn"
+        "name": "Ferienbeginn"
       },
       "zone_holiday_end": {
-        "name": "Zone {zone}: Ferienende"
+        "name": "Ferienende"
       },
       "zone_temporary_mode_end": {
-        "name": "Zone {zone}: Ende der temporären Betriebsart"
+        "name": "Ende der temporären Betriebsart"
       },
       "zone_schedule_monday": {
-        "name": "Zone {zone}: Programm {program}, Montag"
+        "name": "Programm {program}, Montag"
       },
       "zone_schedule_tuesday": {
-        "name": "Zone {zone}: Programm {program}, Dienstag"
+        "name": "Programm {program}, Dienstag"
       },
       "zone_schedule_wednesday": {
-        "name": "Zone {zone}: Programm {program}, Mittwoch"
+        "name": "Programm {program}, Mittwoch"
       },
       "zone_schedule_thursday": {
-        "name": "Zone {zone}: Programm {program}, Donnerstag"
+        "name": "Programm {program}, Donnerstag"
       },
       "zone_schedule_friday": {
-        "name": "Zone {zone}: Programm {program}, Freitag"
+        "name": "Programm {program}, Freitag"
       },
       "zone_schedule_saturday": {
-        "name": "Zone {zone}: Programm {program}, Samstag"
+        "name": "Programm {program}, Samstag"
       },
       "zone_schedule_sunday": {
-        "name": "Zone {zone}: Programm {program}, Sonntag"
+        "name": "Programm {program}, Sonntag"
       },
       "dhw_minimum_heating_time": {
         "name": "Mindest-Heizzeit vor Warmwasser"
@@ -1495,16 +1527,16 @@
         }
       },
       "zone_flow_temp": {
-        "name": "Heizkreis {zone} Vorlauftemperatur"
+        "name": "Vorlauftemperatur"
       },
       "zone_flow_setpoint": {
-        "name": "Heizkreis {zone} Vorlauftemperatursollwert"
+        "name": "Vorlauftemperatursollwert"
       },
       "zone_room_setpoint": {
-        "name": "Heizkreis {zone} Raumtemperatursollwert"
+        "name": "Raumtemperatursollwert"
       },
       "zone_activity": {
-        "name": "Heizkreis {zone} Einstellung",
+        "name": "Einstellung",
         "state": {
           "off": "Aus",
           "eco": "Eco",
@@ -1513,7 +1545,7 @@
         }
       },
       "zone_operating_mode": {
-        "name": "Heizkreis {zone} Betriebsart",
+        "name": "Betriebsart",
         "state": {
           "scheduling": "Zeitprogramm",
           "manual": "Manuell",
@@ -1522,13 +1554,13 @@
         }
       },
       "zone_pump_hours": {
-        "name": "Heizkreis {zone} Pumpenbetriebsstunden"
+        "name": "Pumpenbetriebsstunden"
       },
       "zone_pump_starts": {
-        "name": "Heizkreis {zone} Pumpenstarts"
+        "name": "Pumpenstarts"
       },
       "zone_function": {
-        "name": "Heizkreis {zone} Funktion",
+        "name": "Funktion",
         "state": {
           "disable": "Deaktiviert",
           "direct": "Direkt",
@@ -1548,10 +1580,10 @@
         }
       },
       "zone_device_type": {
-        "name": "Heizkreis {zone} Gerätetyp"
+        "name": "Gerätetyp"
       },
       "zone_control_mode": {
-        "name": "Heizkreis {zone} Steuerungsmodus",
+        "name": "Steuerungsmodus",
         "state": {
           "scheduling": "Zeitprogramm",
           "manual": "Manuell",
@@ -1559,19 +1591,19 @@
         }
       },
       "zone_fixed_flow_setpoint": {
-        "name": "Heizkreis {zone} Vorlaufsollwert (fest)"
+        "name": "Vorlaufsollwert (fest)"
       },
       "zone_room_setpoint_manual": {
-        "name": "Heizkreis {zone} Raumsollwert (manuell)"
+        "name": "Raumsollwert (manuell)"
       },
       "zone_heating_curve_gradient": {
-        "name": "Heizkreis {zone} Heizkurve Steilheit"
+        "name": "Heizkurve Steilheit"
       },
       "zone_heating_curve_footpoint": {
-        "name": "Heizkreis {zone} Heizkurve Fußpunkt"
+        "name": "Heizkurve Fußpunkt"
       },
       "zone_type": {
-        "name": "Heizkreis {zone} Typ",
+        "name": "Typ",
         "state": {
           "not_present": "Nicht vorhanden",
           "ch_only": "Nur Heizung",
@@ -1583,67 +1615,67 @@
         }
       },
       "zone_comfort_setpoint_1": {
-        "name": "Heizkreis {zone} Komfortsollwert 1"
+        "name": "Komfortsollwert 1"
       },
       "zone_comfort_setpoint_2": {
-        "name": "Heizkreis {zone} Komfortsollwert 2"
+        "name": "Komfortsollwert 2"
       },
       "zone_comfort_setpoint_3": {
-        "name": "Heizkreis {zone} Komfortsollwert 3"
+        "name": "Komfortsollwert 3"
       },
       "zone_comfort_setpoint_4": {
-        "name": "Heizkreis {zone} Komfortsollwert 4"
+        "name": "Komfortsollwert 4"
       },
       "zone_comfort_setpoint_5": {
-        "name": "Heizkreis {zone} Komfortsollwert 5"
+        "name": "Komfortsollwert 5"
       },
       "zone_night_setback": {
-        "name": "Heizkreis {zone} Nachtabsenkung"
+        "name": "Nachtabsenkung"
       },
       "zone_cooling_room_setpoint_1": {
-        "name": "Heizkreis {zone} Kühlsollwert 1"
+        "name": "Kühlsollwert 1"
       },
       "zone_cooling_room_setpoint_2": {
-        "name": "Heizkreis {zone} Kühlsollwert 2"
+        "name": "Kühlsollwert 2"
       },
       "zone_cooling_room_setpoint_3": {
-        "name": "Heizkreis {zone} Kühlsollwert 3"
+        "name": "Kühlsollwert 3"
       },
       "zone_cooling_room_setpoint_4": {
-        "name": "Heizkreis {zone} Kühlsollwert 4"
+        "name": "Kühlsollwert 4"
       },
       "zone_cooling_room_setpoint_5": {
-        "name": "Heizkreis {zone} Kühlsollwert 5"
+        "name": "Kühlsollwert 5"
       },
       "zone_cooling_night_setback": {
-        "name": "Heizkreis {zone} Kühlung Nachtabsenkung"
+        "name": "Kühlung Nachtabsenkung"
       },
       "zone_holiday_setpoint": {
-        "name": "Heizkreis {zone} Feriensollwert"
+        "name": "Feriensollwert"
       },
       "zone_temporary_setpoint": {
-        "name": "Heizkreis {zone} Temporärer Sollwert"
+        "name": "Temporärer Sollwert"
       },
       "zone_dhw_comfort_setpoint": {
-        "name": "Heizkreis {zone} TWW Komfortsollwert"
+        "name": "TWW Komfortsollwert"
       },
       "zone_dhw_reduced_setpoint": {
-        "name": "Heizkreis {zone} TWW Reduzierter Sollwert"
+        "name": "TWW Reduzierter Sollwert"
       },
       "zone_dhw_holiday_setpoint": {
-        "name": "Heizkreis {zone} TWW Feriensollwert"
+        "name": "TWW Feriensollwert"
       },
       "zone_dhw_antilegionella_setpoint": {
-        "name": "Heizkreis {zone} TWW Anti-Legionellen-Sollwert"
+        "name": "TWW Anti-Legionellen-Sollwert"
       },
       "zone_swimming_pool_setpoint": {
-        "name": "Heizkreis {zone} Schwimmbad-Sollwert"
+        "name": "Schwimmbad-Sollwert"
       },
       "zone_process_heat_setpoint": {
-        "name": "Heizkreis {zone} Prozesswärme-Sollwert"
+        "name": "Prozesswärme-Sollwert"
       },
       "zone_heating_control_strategy": {
-        "name": "Heizkreis {zone} Regelstrategie",
+        "name": "Regelstrategie",
         "state": {
           "auto": "Automatisch",
           "room": "Raumregelung",
@@ -1652,49 +1684,49 @@
         }
       },
       "zone_max_flow_setpoint": {
-        "name": "Heizkreis {zone} Max. Vorlaufsollwert"
+        "name": "Max. Vorlaufsollwert"
       },
       "zone_cooling_mixing_setpoint": {
-        "name": "Heizkreis {zone} Kühlsollwert Mischkreis"
+        "name": "Kühlsollwert Mischkreis"
       },
       "zone_heating_curve_footpoint_night": {
-        "name": "Heizkreis {zone} Heizkurve Fußpunkt Nacht"
+        "name": "Heizkurve Fußpunkt Nacht"
       },
       "zone_max_preheat_time": {
-        "name": "Heizkreis {zone} Max. Vorheizzeit"
+        "name": "Max. Vorheizzeit"
       },
       "zone_mixing_valve_shift": {
-        "name": "Heizkreis {zone} Mischventil Verschiebung"
+        "name": "Mischventil Verschiebung"
       },
       "zone_mixing_valve_bandwidth": {
-        "name": "Heizkreis {zone} Mischventil Bandbreite"
+        "name": "Mischventil Bandbreite"
       },
       "zone_dhw_hysteresis": {
-        "name": "Heizkreis {zone} TWW Hysterese"
+        "name": "TWW Hysterese"
       },
       "zone_dhw_calorifier_offset": {
-        "name": "Heizkreis {zone} TWW Speicher Verschiebung"
+        "name": "TWW Speicher Verschiebung"
       },
       "zone_dhw_calorifier_raise": {
-        "name": "Heizkreis {zone} TWW Speicher Sollwertanhebung"
+        "name": "TWW Speicher Sollwertanhebung"
       },
       "zone_process_heat_hysteresis": {
-        "name": "Heizkreis {zone} Prozesswärme Hysterese"
+        "name": "Prozesswärme Hysterese"
       },
       "zone_process_heat_offset": {
-        "name": "Heizkreis {zone} Prozesswärme Verschiebung"
+        "name": "Prozesswärme Verschiebung"
       },
       "zone_process_heat_calorifier_raise": {
-        "name": "Heizkreis {zone} Prozesswärme Sollwertanhebung"
+        "name": "Prozesswärme Sollwertanhebung"
       },
       "zone_dhw_calorifier_hysteresis": {
-        "name": "Heizkreis {zone} TWW Speicher Hysterese"
+        "name": "TWW Speicher Hysterese"
       },
       "zone_pump_post_run": {
-        "name": "Heizkreis {zone} Pumpennachlauf"
+        "name": "Pumpennachlauf"
       },
       "zone_time_program_selected": {
-        "name": "Heizkreis {zone} Zeitprogramm",
+        "name": "Zeitprogramm",
         "state": {
           "time_program_1": "Zeitprogramm 1",
           "time_program_2": "Zeitprogramm 2",
@@ -1702,16 +1734,16 @@
         }
       },
       "zone_outside_temp": {
-        "name": "Heizkreis {zone} Außentemperatur"
+        "name": "Außentemperatur"
       },
       "zone_room_temp": {
-        "name": "Heizkreis {zone} Raumtemperatur"
+        "name": "Raumtemperatur"
       },
       "zone_room_temp_measured": {
-        "name": "Heizkreis {zone} Raumtemperatur gemessen"
+        "name": "Raumtemperatur gemessen"
       },
       "zone_heating_mode": {
-        "name": "Heizkreis {zone} Heizmodus",
+        "name": "Heizmodus",
         "state": {
           "standby": "Standby",
           "heating": "Heizen",
@@ -1719,10 +1751,10 @@
         }
       },
       "zone_dhw_tank_temp_bottom": {
-        "name": "Heizkreis {zone} Speichertemperatur (unten)"
+        "name": "Speichertemperatur (unten)"
       },
       "zone_dhw_tank_temp_top": {
-        "name": "Heizkreis {zone} Speichertemperatur (oben)"
+        "name": "Speichertemperatur (oben)"
       },
       "board_device_type": {
         "name": "Platine {board} Gerätetyp"
@@ -1871,27 +1903,27 @@
         "name": "Pufferspeicherpumpe"
       },
       "zone_pump": {
-        "name": "Heizkreis {zone} Pumpe"
+        "name": "Pumpe"
       },
       "zone_flow_measurement": {
-        "name": "Heizkreis {zone} Vorlaufmessung"
+        "name": "Vorlaufmessung"
       },
       "zone_heat_demand": {
-        "name": "Heizkreis {zone} Wärmeanforderung"
+        "name": "Wärmeanforderung"
       },
       "zone_mixing_valve_opening": {
-        "name": "Heizkreis {zone} Mischventil öffnend"
+        "name": "Mischventil öffnend"
       },
       "zone_swimming_pool_pump": {
-        "name": "Heizkreis {zone} Schwimmbadpumpe"
+        "name": "Schwimmbadpumpe"
       },
       "zone_electrical_backup_output": {
-        "name": "Heizkreis {zone} Elektro-Backup Ausgang"
+        "name": "Elektro-Backup Ausgang"
       }
     },
     "climate": {
       "zone_climate": {
-        "name": "Heizkreis {zone} Thermostat",
+        "name": "Thermostat",
         "state": {
           "off": "Aus",
           "heat": "Heizen"
@@ -1921,25 +1953,25 @@
         "name": "Pufferspeicher Sollwert-Offset"
       },
       "zone_dhw_comfort_setpoint": {
-        "name": "Heizkreis {zone} TWW Komfortsollwert"
+        "name": "TWW Komfortsollwert"
       },
       "zone_dhw_reduced_setpoint": {
-        "name": "Heizkreis {zone} TWW Reduzierter Sollwert"
+        "name": "TWW Reduzierter Sollwert"
       },
       "zone_dhw_holiday_setpoint": {
-        "name": "Heizkreis {zone} TWW Feriensollwert"
+        "name": "TWW Feriensollwert"
       },
       "zone_dhw_antilegionella_setpoint": {
-        "name": "Heizkreis {zone} TWW Anti-Legionellen-Sollwert"
+        "name": "TWW Anti-Legionellen-Sollwert"
       },
       "zone_dhw_calorifier_hysteresis": {
-        "name": "Heizkreis {zone} Warmwasserspeicher-Hysterese"
+        "name": "Warmwasserspeicher-Hysterese"
       },
       "zone_room_temp_measured": {
-        "name": "Heizkreis {zone} Raumtemperatur (gemessen)"
+        "name": "Raumtemperatur (gemessen)"
       },
       "zone_room_setpoint_manual": {
-        "name": "Heizkreis {zone} Raumsollwert"
+        "name": "Raumsollwert"
       }
     },
     "select": {
@@ -1959,7 +1991,7 @@
         }
       },
       "zone_control_mode": {
-        "name": "Heizkreis {zone} Steuerungsmodus",
+        "name": "Steuerungsmodus",
         "state": {
           "scheduling": "Zeitprogramm",
           "manual": "Manuell",
@@ -1967,7 +1999,7 @@
         }
       },
       "zone_time_program_selected": {
-        "name": "Heizkreis {zone} ausgewähltes Zeitprogramm",
+        "name": "ausgewähltes Zeitprogramm",
         "state": {
           "time_program_1": "Zeitprogramm 1",
           "time_program_2": "Zeitprogramm 2",

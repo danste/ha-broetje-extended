@@ -1,5 +1,31 @@
 # HA-Parameteransicht mit dauerhaft sichtbaren Erklärungen
 
+## Übersichtliche Einrichtung und Zonennamen
+
+Die automatische Zonenerkennung zeigt nur Zonen mit gültigem Typ und
+eingeschalteter Funktion (Heizkreis, Heiz-/Kühlkreis, Warmwasser,
+Prozesswärme oder Schwimmbad). Eine
+fehlgeschlagene Registerabfrage ist **keine** zusätzliche „unknown“-Zone.
+Bei einer frischen Einrichtung werden pro aktivem Kreis nur zum Typ passende
+und beim ersten Abruf lesbare Entitäten angelegt; nicht passende oder
+unbekannte Werte werden nicht als 98 identische Entitäten je Kreis gezeigt.
+Ein vorübergehender Lesefehler kann einen Wert beim ersten Start auslassen;
+nach Wiederherstellung der Verbindung lässt er sich durch Neuladen der
+Integration erneut erkennen.
+
+Nach der Zonenauswahl kann jeder Kreis einen **lokalen Namen** erhalten,
+zum Beispiel „Erdgeschoss“. Die funktionale Bezeichnung bleibt daneben
+sichtbar, etwa „Zone 1 – Erdgeschoss (direkter Heizkreis)“. Individuelle Namen
+werden nur in der lokalen HA-Konfiguration gespeichert, nicht im Quellcode.
+Sie lassen sich später unter den Integrationsoptionen → **Zonen benennen**
+ändern. Die *manuelle* Zonenauswahl bleibt für Sonderfälle verfügbar und
+zeigt weiterhin alle 12 technisch möglichen Zonen.
+
+Das Modell BLWSI1116OHC/AWHP 11 TR-2 ist nicht als allgemeiner Gerätename
+fest eingebaut, weil dieselbe Integration andere IWR/GTW-08-Anlagen bedienen
+kann. Die Zuordnung und Grenzen der für dieses Modell belegten Parameter
+stehen in [IWR_EHC04_PARAMETER_RANGES.de.md](./IWR_EHC04_PARAMETER_RANGES.de.md).
+
 Die normale Home-Assistant-Entitätenkarte zeigt das Attribut `beschreibung`
 nicht dauerhaft. Diese Integration liefert deshalb die optionale Karte
 `broetje-parameter-card.js`. Sie zeigt Name, aktuellen Wert und Erklärung in
@@ -7,9 +33,9 @@ einer Zeile; „Einstellung öffnen“ öffnet für Zahlen und Auswahlen die nor
 HA-Bedienoberfläche. Ohne diese Dashboard-Karte bleiben die Erklärungen in den
 Entitätsdetails abrufbar, aber nicht ständig sichtbar.
 
-Nach Installation von Version 0.4.17b1 und HA-Neustart unter **Einstellungen →
+Nach Installation von Version 0.4.18b1 und HA-Neustart unter **Einstellungen →
 Dashboards → Ressourcen** die JavaScript-Ressource
-`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.17b1` als
+`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.18b1` als
 **JavaScript-Modul** ergänzen. Dann eine manuelle Dashboard-Karte anlegen:
 
 ```yaml

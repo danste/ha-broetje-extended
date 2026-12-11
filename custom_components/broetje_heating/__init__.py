@@ -83,6 +83,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: BroetjeConfigEntry) -> b
 
     await coordinator.async_config_entry_first_refresh()
 
+    coordinator.simplify_iwr_entities()
+
     entry.runtime_data = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

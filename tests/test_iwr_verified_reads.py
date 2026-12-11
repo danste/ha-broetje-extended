@@ -40,6 +40,10 @@ class VerifiedIwrReadsTest(unittest.TestCase):
             "custom_components.broetje_heating.devices.iwr",
             COMPONENT / "devices" / "iwr.py",
         )
+        cls.zone_display = load_module(
+            "custom_components.broetje_heating.zone_display",
+            COMPONENT / "zone_display.py",
+        )
 
     def test_exact_addresses_scaling_and_no_write_entities(self):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
@@ -102,6 +106,14 @@ class VerifiedIwrReadsTest(unittest.TestCase):
         ):
             with self.subTest(key=key):
                 self.assertTrue(config[platform][key]["description_de"])
+
+    def test_display_reviewed_parameters_have_visible_help(self):
+        config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
+        for platform in ("sensors", "numbers", "selects"):
+            for key, entity in config[platform].items():
+                if self.zone_display.is_video_zone_parameter(key):
+                    with self.subTest(key=key):
+                        self.assertTrue(entity.get("description_de"))
 
     def test_time_registers_are_read_only_and_schedules_opt_in(self):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])

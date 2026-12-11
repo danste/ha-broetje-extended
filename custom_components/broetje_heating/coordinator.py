@@ -40,6 +40,11 @@ from .iwr_write_policy import (
     validate_value,
     zone_number,
 )
+from .zone_display import (
+    is_video_zone_parameter,
+    should_expose_iwr_entity,
+    zone_is_active,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -91,6 +96,56 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         # Sub-devices active for this installation; populated during _async_setup
         self.active_sub_devices: set[str] = set()
+        self.startup_hidden_entities: set[str] = set()
+
+    def simplify_iwr_entities(self) -> None:
+        """Keep only relevant, readable entities in a fresh IWR setup.
+
+        A missing first-poll value is not proof of absent hardware. This only
+        changes the HA presentation for this setup, never the register map or
+        the physical system. A later reload can rediscover recovered values.
+        """
+        if self._device_type != DeviceType.IWR or self.data is None:
+            return
+        for platform in (self.sensors, self.binary_sensors, self.numbers, self.selects):
+            for key, config in list(platform.items()):
+                zone = config.get("zone_number")
+                zone_type = self.data.get(f"zone{zone}_zone_type") if zone else None
+                function = self.data.get(f"zone{zone}_function") if zone else None
+                if zone and not zone_is_active(zone_type, function):
+                    zone_type = None
+                enum_name = config.get("enum_map")
+                raw_value = self.data.get(config["register"])
+                enum_valid = enum_name is None or (
+                    raw_value is not None
+                    and int(raw_value) in self.enum_maps.get(enum_name, {})
+                )
+                enabled_by_default = self.entity_classification.get(
+                    key, (None, True)
+                )[1]
+                if not should_expose_iwr_entity(
+                    key, zone_type, raw_value, enabled_by_default,
+                    enum_valid=enum_valid,
+                ):
+                    del platform[key]
+                    self.startup_hidden_entities.add(key)
+                elif is_video_zone_parameter(key):
+                    category = self.entity_classification.get(key, (None, True))[0]
+                    self.entity_classification[key] = (category, True)
+        for key, config in list(self.climates.items()):
+            zone = config.get("zone_number")
+            zone_type = self.data.get(f"zone{zone}_zone_type") if zone else None
+            function = self.data.get(f"zone{zone}_function") if zone else None
+            if not zone_is_active(zone_type, function) or zone_type not in (1, 2) or any(
+                self.data.get(config[field]) is None
+                for field in ("setpoint_register", "control_mode_register")
+            ):
+                del self.climates[key]
+                self.startup_hidden_entities.add(key)
+        _LOGGER.info(
+            "Simplified IWR presentation: omitted %d unavailable or inapplicable entities",
+            len(self.startup_hidden_entities),
+        )
 
     def update_scan_interval(self, scan_interval: int) -> None:
         """Update the polling interval (called when options change)."""
@@ -316,6 +371,21 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 type_key = f"zone{zone}_zone_type"
                 if type_key in self.register_map:
                     needed_registers.add(type_key)
+
+        # Always identify configured IWR zones, even when their diagnostic
+        # type/function entities are hidden in the simplified presentation.
+        if self._device_type == DeviceType.IWR:
+            for zone in self.config_entry.data.get("zones", [1]):
+                for suffix in ("zone_type", "function"):
+                    key = f"zone{zone}_{suffix}"
+                    if key in self.register_map:
+                        needed_registers.add(key)
+            if self.data is None:
+                # One startup inventory of display parameters. After pruning,
+                # only retained entities are polled normally.
+                for key in self.sensors:
+                    if is_video_zone_parameter(key):
+                        needed_registers.add(self.sensors[key]["register"])
 
         return needed_registers
 

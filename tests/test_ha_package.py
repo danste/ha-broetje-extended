@@ -7,7 +7,6 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "tools" / "build_ha_package.py"
 
@@ -33,7 +32,12 @@ class PackageTest(unittest.TestCase):
                     "custom_components/broetje_heating/manifest.json"
                 ))
                 self.assertEqual(manifest["domain"], "broetje_heating")
-                self.assertEqual(manifest["version"], "0.4.17b1")
+                source_manifest = json.loads(
+                    (ROOT / "custom_components/broetje_heating/manifest.json").read_text(
+                        encoding="utf-8"
+                    )
+                )
+                self.assertEqual(manifest["version"], source_manifest["version"])
                 self.assertIn(
                     "custom_components/broetje_heating/devices/iwr_additional_reads.py",
                     names,
