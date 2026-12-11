@@ -1928,6 +1928,12 @@
       }
     },
     "number": {
+      "dhw_minimum_heating_time": {"name": "Mindest-Heizzeit vor Warmwasser (DP048)"},
+      "dhw_maximum_production_time": {"name": "Maximale Warmwasser-Dauer (DP047)"},
+      "backup_stage_start_delay": {"name": "Startverzögerung Zusatzheizung (HP030)"},
+      "zone_night_setback": {"name": "Nacht-Sollwert"},
+      "zone_max_flow_setpoint": {"name": "Maximaler Vorlauf-Sollwert (CP000)"},
+      "zone_dhw_hysteresis": {"name": "Warmwasser-Hysterese (DP120)"},
       "backup_block_outdoor_temperature": {
         "name": "Bivalenztemperatur (HP000)"
       },
@@ -1975,6 +1981,10 @@
       }
     },
     "select": {
+      "zone_heating_control_strategy": {"name": "Regelstrategie Heizkreis", "state": {"auto": "Automatisch", "room": "Raumgeführt", "outdoor": "Außengeführt", "outdoor_and_room": "Außen- und raumgeführt"}},
+      "ch_enabled": {"name": "Raumheizung freigeben", "state": {"off": "Aus", "on": "Ein"}},
+      "dhw_enabled": {"name": "Warmwasser freigeben", "state": {"off": "Aus", "on": "Ein"}},
+      "force_summer_mode": {"name": "Sommerbetrieb erzwingen", "state": {"off": "Aus", "on": "Ein"}},
       "buffer_control_strategy": {
         "name": "Pufferspeicher Regelstrategie",
         "state": {

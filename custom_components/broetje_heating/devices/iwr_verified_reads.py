@@ -1,7 +1,7 @@
-"""Documented IWR registers and HP000 appliance control.
+"""Documented IWR registers and bounded appliance controls.
 
 These definitions are generic. A sentinel response still means unavailable on a
-particular device. Only HP000 is separately allowlisted for writing.
+particular device. Only individually validated entries are allowlisted for writing.
 """
 
 from __future__ import annotations
@@ -37,8 +37,14 @@ def _register(address: int, data_type: str, scale: float = 1) -> dict[str, Any]:
 
 
 IWR_VERIFIED_READ_REGISTERS: Final = {
-    "dhw_minimum_heating_time": _register(477, "uint8"),
-    "dhw_maximum_production_time": _register(478, "uint8"),
+    "dhw_minimum_heating_time": {
+        **_register(477, "uint8"), "writable": True,
+        "min": 0, "max": 10, "step": 1,
+    },
+    "dhw_maximum_production_time": {
+        **_register(478, "uint8"), "writable": True,
+        "min": 1, "max": 10, "step": 1,
+    },
     "backup_type_appliance": _register(482, "uint8"),
     "backup_block_outdoor_temperature": {
         **_register(487, "int16", 0.01),
@@ -47,7 +53,10 @@ IWR_VERIFIED_READ_REGISTERS: Final = {
         "max": 20.0,
         "step": 0.1,
     },
-    "backup_stage_start_delay": _register(488, "uint16"),
+    "backup_stage_start_delay": {
+        **_register(488, "uint16"), "writable": True,
+        "min": 0, "max": 600, "step": 1,
+    },
 }
 
 _HYBRID_FIELDS: Final = {
@@ -136,6 +145,11 @@ for _key in IWR_VERIFIED_READ_REGISTERS:
     IWR_VERIFIED_READ_SENSORS[_key] = _config
 
 IWR_VERIFIED_READ_CLASSIFICATION: Final = {
-    key: (None, True) if key == "backup_block_outdoor_temperature" else ("diagnostic", True)
+    key: (None, True) if key in {
+        "backup_block_outdoor_temperature",
+        "dhw_minimum_heating_time",
+        "dhw_maximum_production_time",
+        "backup_stage_start_delay",
+    } else ("diagnostic", True)
     for key in IWR_VERIFIED_READ_SENSORS
 }

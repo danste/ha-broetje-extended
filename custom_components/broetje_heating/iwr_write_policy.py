@@ -17,8 +17,21 @@ _ZONE_CONTROL_TYPES = {
     "dhw_comfort_setpoint": {3},
     "dhw_reduced_setpoint": {3},
     "dhw_holiday_setpoint": {3},
+    "night_setback": {1, 2},
+    "max_flow_setpoint": {1},
+    "dhw_hysteresis": {3},
+    "heating_control_strategy": {1, 2},
 }
-_STATIC_CONTROLS = {"dhw_eco_comfort_mode", "backup_block_outdoor_temperature"}
+_STATIC_CONTROLS = {
+    "dhw_eco_comfort_mode",
+    "backup_block_outdoor_temperature",
+    "dhw_minimum_heating_time",
+    "dhw_maximum_production_time",
+    "backup_stage_start_delay",
+    "ch_enabled",
+    "dhw_enabled",
+    "force_summer_mode",
+}
 _ZONE_KEY = re.compile(r"zone([1-9][0-9]*)_(.+)")
 
 
@@ -78,4 +91,6 @@ def validate_value(register_key: str, value: float, config: dict[str, Any]) -> i
         raise ValueError("Unbekanntes Zeitprogramm")
     if register_key == "dhw_eco_comfort_mode" and raw not in {0, 1}:
         raise ValueError("Unbekannte Warmwasser-Betriebsart")
+    if register_key in {"ch_enabled", "dhw_enabled", "force_summer_mode"} and raw not in {0, 1}:
+        raise ValueError("Unbekannter Schaltzustand")
     return raw & 0xFFFF if dtype == "int16" else raw

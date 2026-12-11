@@ -37,6 +37,7 @@ class BroetjeParameterCard extends HTMLElement {
       .name { flex: 1; font-weight: 600; }
       .value { white-space: nowrap; }
       .description { color: var(--secondary-text-color); margin-top: 5px; line-height: 1.4; }
+      .warning { color: var(--error-color); font-weight: 600; }
       button { color: var(--primary-color); background: transparent; border: 0;
         cursor: pointer; font: inherit; padding: 4px 0; margin-top: 5px; }
       .empty { padding: 16px; }
@@ -60,6 +61,7 @@ class BroetjeParameterCard extends HTMLElement {
       const description = document.createElement("div");
       description.className = "description";
       description.textContent = state.attributes.beschreibung || "Keine Beschreibung hinterlegt.";
+      if (description.textContent.includes("WARNUNG:")) description.classList.add("warning");
       row.append(top, description);
       if (state.attributes.hmi_wertebereich) {
         const bounds = document.createElement("div");

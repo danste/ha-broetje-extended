@@ -16,6 +16,7 @@ from ..const import (
 )
 from ..iwr_write_policy import is_permitted_control
 from .iwr_additional_reads import build_additional_read_config
+from .iwr_explanations import describe_iwr_entity, unreleased_write_warning
 from .iwr_time_reads import build_time_read_config
 from .iwr_verified_reads import (
     BACKUP_TYPES,
@@ -261,7 +262,7 @@ IWR_ZONE_PARAMETER_DESCRIPTIONS_DE: Final = {
     "zone_time_program_selected": "Nummer des aktuell ausgewählten Zeitprogramms; zeigt noch nicht die Schaltzeiten der einzelnen Wochentage.",
     "zone_control_mode": "Steuerungsmodus dieser Zone: Zeitprogramm, Manuell oder Aus. Dies aktiviert keinen Ferienzeitraum; Ferienbeginn und -ende sind eigene, derzeit nur lesbare Parameter.",
     "zone_max_flow_setpoint": "Maximal erlaubter Vorlauf-Sollwert dieses Kreises; begrenzt die Heizanforderung, ist aber keine gemessene Temperatur.",
-    "zone_heating_control_strategy": "Legt fest, ob Raumtemperatur, Außentemperatur oder beide die Vorlaufberechnung beeinflussen; Installateurparameter, nur lesend.",
+    "zone_heating_control_strategy": "Legt fest, ob Raumtemperatur, Außentemperatur oder beide die Vorlaufberechnung beeinflussen; Änderung der Regelstrategie kann die Heizkurve deutlich anders wirken lassen.",
     "zone_fixed_flow_setpoint": "Fester Vorlauf-Sollwert, falls die Regelstrategie einen festen Wert verwendet.",
     "zone_night_setback": "Raumtemperatur-Sollwert für die Nachtabsenkung dieses Heizkreises.",
     "zone_max_preheat_time": "Höchste Vorheizdauer vor einer geplanten Komfortphase; Minuten, nur lesend.",
@@ -269,13 +270,13 @@ IWR_ZONE_PARAMETER_DESCRIPTIONS_DE: Final = {
     "zone_temporary_setpoint": "Vorübergehender Raumtemperatur-Sollwert bis zum Ende der temporären Betriebsart; nur für Heizkreise.",
     "zone_cooling_night_setback": "Abgesenkter Raumtemperatur-Sollwert während einer Kühl-Nachtphase; nur für Kühlkreise.",
     "zone_cooling_mixing_setpoint": "Sollwert der Mischerkreisregelung im Kühlbetrieb; nur für Kühl-Mischerkreise.",
-    "zone_dhw_hysteresis": "Temperaturabstand zwischen Warmwasser-Einschalt- und Ausschaltpunkt; nur lesend.",
+    "zone_dhw_hysteresis": "Temperaturabstand zwischen Warmwasser-Einschalt- und Ausschaltpunkt.",
     "zone_dhw_calorifier_hysteresis": "Hysterese des Warmwasserspeichers: Temperaturabstand für eine erneute Speicherladung.",
     "zone_dhw_calorifier_offset": "Temperaturaufschlag bei der Warmwasserbereitung gegenüber dem Speicher-Sollwert; nur lesend.",
     "zone_dhw_calorifier_raise": "Zusätzliche Anhebung des Erzeuger-Sollwerts bei der Speicherladung; nur lesend.",
     "summer_winter_threshold": "Außentemperatur-Grenze für die automatische Umschaltung zwischen Sommer- und Winterbetrieb; nur lesend.",
     "frost_protection_threshold": "Temperaturgrenze, unterhalb der Frostschutzfunktionen eingreifen können; Schutzparameter, nur lesend.",
-    "force_summer_mode": "Zeigt, ob Sommerbetrieb unabhängig von der normalen Umschaltgrenze erzwungen wird; nur lesend.",
+    "force_summer_mode": "Erzwingt Sommerbetrieb unabhängig von der Umschaltgrenze: Raumheizung aus, Warmwasser bleibt möglich.",
     "zone_flow_temp": "Aktuell gemessene Vorlauftemperatur dieses Heizkreises.",
     "zone_flow_setpoint": "Aktuell von diesem Heizkreis angeforderte Vorlauftemperatur.",
     "zone_room_setpoint": "Derzeit wirksamer Raumtemperatur-Sollwert, abhängig von Zeitprogramm und Betriebsart.",
@@ -292,8 +293,8 @@ IWR_ZONE_PARAMETER_DESCRIPTIONS_DE: Final = {
     "flow_rate": "Aktuell gemessener Volumenstrom durch die Wärmepumpe.",
     "main_status": "Hauptzustand des Wärmeerzeugers, beispielsweise Standby oder Heizbetrieb.",
     "sub_status": "Detaillierter Unterzustand zum Hauptzustand des Wärmeerzeugers.",
-    "ch_enabled": "Zeigt, ob die Heizfunktion freigegeben ist; in HA bewusst nur lesend.",
-    "dhw_enabled": "Zeigt, ob die Warmwasserfunktion freigegeben ist; in HA bewusst nur lesend.",
+    "ch_enabled": "Gibt die Verarbeitung von Heizanforderungen frei oder sperrt sie; ausgeschaltet bleibt der Wohnraum möglicherweise unbeheizt.",
+    "dhw_enabled": "Gibt die Warmwasserbereitung frei oder sperrt sie; ausgeschaltet wird möglicherweise kein Warmwasser nachgeladen.",
     "ch_setpoint": "Aktueller Sollwert der Heizungsregelung; von eingestellten Heizkreis-Sollwerten zu unterscheiden.",
     "internal_dhw_setpoint": "Interner Warmwasser-Sollwert für den aktuellen Betriebszustand.",
     "dhw_flow_setpoint": "Angeforderte Vorlauftemperatur während der Warmwasserbereitung.",
@@ -312,6 +313,16 @@ IWR_ZONE_PARAMETER_DESCRIPTIONS_DE: Final = {
             f"Raumtemperatur-Sollwert der Kühl-Aktivität {n}; nur für Kühlkreise, nur lesend."
         for n in range(1, 6)
     },
+}
+
+_DOCUMENTED_HMI_RANGES: Final = {
+    "backup_block_outdoor_temperature": "−10 bis +20 °C (BLW-Split-C-Anleitung)",
+    "dhw_minimum_heating_time": "0 bis 10 h (BLW-Split-C-Anleitung)",
+    "dhw_maximum_production_time": "1 bis 10 h (BLW-Split-C-Anleitung)",
+    "backup_stage_start_delay": "0 = Automatik oder 1 bis 600 min (BLW-Split-C-Anleitung)",
+    "zone_night_setback": "5 bis 30 °C (BLW-Split-C-Anleitung)",
+    "zone_max_flow_setpoint": "7 bis 90 °C, nur direkter Heizkreis A (BLW-Split-C-Anleitung)",
+    "zone_dhw_hysteresis": "0 bis 40 °C (BLW-Split-C-Anleitung)",
 }
 
 # Board discovery entities — all diagnostic, disabled by default.
@@ -852,6 +863,10 @@ _IWR_STATIC_REGISTER_MAP: Final = {
         "type": REG_HOLDING,
         "count": 1,
         "data_type": "uint16",
+        "writable": True,
+        "min": 0,
+        "max": 1,
+        "step": 1,
         "scale": 1,
     },
     "flow_temperature": {
@@ -1328,6 +1343,10 @@ _IWR_STATIC_REGISTER_MAP: Final = {
         "count": 1,
         "data_type": "uint16",
         "scale": 1,
+        "writable": True,
+        "min": 0,
+        "max": 1,
+        "step": 1,
     },
     "dhw_enabled": {
         "address": 501,
@@ -1335,6 +1354,10 @@ _IWR_STATIC_REGISTER_MAP: Final = {
         "count": 1,
         "data_type": "uint16",
         "scale": 1,
+        "writable": True,
+        "min": 0,
+        "max": 1,
+        "step": 1,
     },
     "cooling_enabled": {
         "address": 502,
@@ -2703,6 +2726,10 @@ def _build_zone_registers(zones: list[int]) -> dict[str, Any]:
             "count": 1,
             "data_type": "uint16",
             "scale": IWR_SCALE_ROOM_TEMP,
+            "writable": True,
+            "min": 5.0,
+            "max": 30.0,
+            "step": 0.1,
         }
         # 656-660 - Room cooling setpoints 1-5 (UINT16, 0.1°C)
         for sp in range(1, 6):
@@ -2808,6 +2835,10 @@ def _build_zone_registers(zones: list[int]) -> dict[str, Any]:
             "count": 1,
             "data_type": "uint16",
             "scale": 1,
+            "writable": True,
+            "min": 0,
+            "max": 3,
+            "step": 1,
         }
         # 672 - Max flow temperature setpoint (UINT16, 0.01°C)
         registers[f"{prefix}_max_flow_setpoint"] = {
@@ -2816,6 +2847,10 @@ def _build_zone_registers(zones: list[int]) -> dict[str, Any]:
             "count": 1,
             "data_type": "uint16",
             "scale": IWR_SCALE_TEMP,
+            "writable": True,
+            "min": 7.0,
+            "max": 90.0,
+            "step": 0.1,
         }
         # 673 - Cooling mixing circuit flow setpoint (UINT16, 0.01°C)
         registers[f"{prefix}_cooling_mixing_setpoint"] = {
@@ -2864,6 +2899,10 @@ def _build_zone_registers(zones: list[int]) -> dict[str, Any]:
             "count": 1,
             "data_type": "uint16",
             "scale": IWR_SCALE_TEMP,
+            "writable": True,
+            "min": 0.0,
+            "max": 40.0,
+            "step": 0.1,
         }
         # 681 - DHW calorifier offset (UINT16, 0.01°C)
         registers[f"{prefix}_dhw_calorifier_offset"] = {
@@ -3656,6 +3695,27 @@ def _build_board_sensors() -> dict[str, Any]:
 
 # Static (non-zone) number entities for the IWR device.
 _IWR_STATIC_NUMBERS: Final[dict[str, Any]] = {
+    "dhw_minimum_heating_time": {
+        "register": "dhw_minimum_heating_time",
+        "translation_key": "dhw_minimum_heating_time",
+        "unit": "h",
+        "mode": "box",
+        "description_de": IWR_VERIFIED_READ_SENSORS["dhw_minimum_heating_time"]["description_de"],
+    },
+    "dhw_maximum_production_time": {
+        "register": "dhw_maximum_production_time",
+        "translation_key": "dhw_maximum_production_time",
+        "unit": "h",
+        "mode": "box",
+        "description_de": IWR_VERIFIED_READ_SENSORS["dhw_maximum_production_time"]["description_de"],
+    },
+    "backup_stage_start_delay": {
+        "register": "backup_stage_start_delay",
+        "translation_key": "backup_stage_start_delay",
+        "unit": "min",
+        "mode": "box",
+        "description_de": IWR_VERIFIED_READ_SENSORS["backup_stage_start_delay"]["description_de"],
+    },
     "backup_block_outdoor_temperature": {
         "register": "backup_block_outdoor_temperature",
         "translation_key": "backup_block_outdoor_temperature",
@@ -3740,6 +3800,20 @@ def _build_zone_numbers(zones: list[int]) -> dict[str, Any]:
     for zn in zones:
         prefix = f"zone{zn}"
 
+        for suffix, unit in (
+            ("night_setback", "°C"),
+            ("max_flow_setpoint", "°C"),
+            ("dhw_hysteresis", "°C"),
+        ):
+            numbers[f"{prefix}_{suffix}"] = {
+                "register": f"{prefix}_{suffix}",
+                "translation_key": f"zone_{suffix}",
+                "device_class": "temperature",
+                "unit": unit,
+                "mode": "box",
+                "zone_number": zn,
+            }
+
         # 665 - DHW comfort setpoint (R/W)
         numbers[f"{prefix}_dhw_comfort_setpoint"] = {
             "register": f"{prefix}_dhw_comfort_setpoint",
@@ -3815,6 +3889,18 @@ def _build_zone_numbers(zones: list[int]) -> dict[str, Any]:
 
 # Static (non-zone) select entities for the IWR device.
 _IWR_STATIC_SELECTS: Final[dict[str, Any]] = {
+    "ch_enabled": {
+        "register": "ch_enabled", "translation_key": "ch_enabled",
+        "enum_map": "iwr_on_off", "icon": "mdi:radiator",
+    },
+    "dhw_enabled": {
+        "register": "dhw_enabled", "translation_key": "dhw_enabled",
+        "enum_map": "iwr_on_off", "icon": "mdi:water-boiler",
+    },
+    "force_summer_mode": {
+        "register": "force_summer_mode", "translation_key": "force_summer_mode",
+        "enum_map": "iwr_on_off", "icon": "mdi:weather-sunny",
+    },
     # DP051 - DHW ECO or COMFORT setting (register 479, R/W)
     # Only relevant for hybrid systems that have a backup boiler.
     "dhw_eco_comfort_mode": {
@@ -3840,6 +3926,14 @@ def _build_zone_selects(zones: list[int]) -> dict[str, Any]:
     selects: dict[str, Any] = {}
     for zn in zones:
         prefix = f"zone{zn}"
+
+        selects[f"{prefix}_heating_control_strategy"] = {
+            "register": f"{prefix}_heating_control_strategy",
+            "translation_key": "zone_heating_control_strategy",
+            "enum_map": "iwr_heating_control_strategy",
+            "icon": "mdi:tune-variant",
+            "zone_number": zn,
+        }
 
         # CP32X - Zone control mode (R/W)
         selects[f"{prefix}_control_mode"] = {
@@ -4050,7 +4144,10 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
     for entity in (*numbers.values(), *selects.values()):
         entity["criticality"] = (
             "safety"
-            if entity.get("translation_key") == "zone_dhw_antilegionella_setpoint"
+            if entity.get("translation_key") in {
+                "zone_dhw_antilegionella_setpoint",
+                "ch_enabled", "dhw_enabled", "force_summer_mode",
+            }
             else "control"
         )
         if entity["criticality"] == "safety":
@@ -4067,6 +4164,24 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
             )
         ):
             entity["description_de"] = description
+
+    for key, entity in {**sensors, **binary_sensors, **numbers, **selects}.items():
+        if not entity.get("description_de"):
+            entity["description_de"] = describe_iwr_entity(key) or (
+                "Technischer Diagnosewert des Heizungsreglers; Bedeutung und "
+                "Einheit für diese Anlage noch nicht eindeutig verifiziert."
+            )
+    for key, entity in sensors.items():
+        if warning := unreleased_write_warning(key):
+            entity["description_de"] += f" {warning}"
+    for entity in (*numbers.values(), *selects.values()):
+        if hmi_range := _DOCUMENTED_HMI_RANGES.get(entity.get("translation_key")):
+            entity["hmi_range"] = hmi_range
+        entity["description_de"] += (
+            " WARNUNG: Änderung beeinflusst die Heizungsregelung. "
+            "Aktuellen Wert notieren und Wirkung am Gerät kontrollieren; "
+            "kein Live-Schreibtest an dieser Anlage durchgeführt."
+        )
 
     # One register must not appear both as a control and a read-only sensor.
     for key in (*numbers, *selects):
@@ -4089,5 +4204,6 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
             **IWR_VERIFIED_READ_CLASSIFICATION,
             **time_classification,
             **additional_classification,
+            **{key: (None, True) for key in (*numbers, *selects)},
         },
     }

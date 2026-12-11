@@ -114,7 +114,7 @@ seasonal_mode,385,1,holding,Appliance - Temperatures,Seasonal mode (0=Winter; 1=
 summer_winter_threshold,386,1,holding,Appliance - Temperatures,Summer/winter switchover temperature,R/W,R,sensors,no,unverified
 neutral_band,387,1,holding,Appliance - Temperatures,Neutral band summer/winter,R/W,R,sensors,no,unverified
 frost_protection_threshold,388,1,holding,Appliance - Temperatures,Frost protection outdoor temperature,R/W,R,sensors,no,unverified
-force_summer_mode,389,1,holding,Appliance - Temperatures,Force summer mode (0=Off; 1=On),R/W,R,sensors,no,unverified
+force_summer_mode,389,1,holding,Appliance - Temperatures,Force summer mode (0=Off; 1=On),R/W,R,selects,yes,unverified
 flow_temperature,400,1,holding,Appliance - Measurements,Flow temperature,R,R,sensors,no,unverified
 return_temperature,401,1,holding,Appliance - Measurements,Return temperature,R,R,sensors,no,unverified
 exhaust_gas_temperature,402,1,holding,Appliance - Measurements,Exhaust gas temperature,R,R,sensors,no,unverified
@@ -169,21 +169,21 @@ xlsx_s5_473,473,1,holding,code-only,Blocking input 1 contact logic; documented r
 xlsx_s5_474,474,1,holding,code-only,Blocking input 2 contact logic; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 xlsx_s5_475,475,1,holding,code-only,Blocking input 2 function; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 xlsx_s5_476,476,1,holding,code-only,Blocking input function; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
-dhw_minimum_heating_time,477,1,holding,code-only,"Minimum central-heating time before domestic hot-water production, in hours.",not in CSV,not in CSV,sensors,no,unverified
-dhw_maximum_production_time,478,1,holding,code-only,"Maximum allowed domestic hot-water production time, in hours.",not in CSV,not in CSV,sensors,no,unverified
+dhw_minimum_heating_time,477,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
+dhw_maximum_production_time,478,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
 dhw_eco_comfort_mode,479,1,holding,code-only,,not in CSV,not in CSV,selects,yes,unverified
 xlsx_s5_480,480,1,holding,code-only,Current silent mode; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 hp_defrost,481,1,holding,Appliance,Heat pump defrost (0=No; 1=Yes),R,R,binary_sensors,no,unverified
 backup_type_appliance,482,1,holding,code-only,"Type of supplementary heat source, such as electric backup or boiler.",not in CSV,not in CSV,sensors,no,unverified
 backup_block_outdoor_temperature,487,1,holding,code-only,"Bivalence temperature HP000: above this outdoor temperature, supplementary heat is blocked in normal heating. Manufacturer range −10 to +20 °C; HA step 0.1 °C (display step unverified). The current bus word is shown as modbus_rohwert.",not in CSV,not in CSV,numbers,yes,unverified
-backup_stage_start_delay,488,1,holding,code-only,"Delay before the next backup stage starts in central-heating mode, in minutes.",not in CSV,not in CSV,sensors,no,unverified
+backup_stage_start_delay,488,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
 xlsx_s5_489,489,1,holding,code-only,Heat-pump low-temperature stop; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 xlsx_s5_490,490,1,holding,code-only,Silent mode setting; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 xlsx_s5_491,491,1,holding,code-only,"Silent mode start time, raw; documented read-only diagnostic display.",not in CSV,not in CSV,sensors,no,unverified
 xlsx_s5_492,492,1,holding,code-only,"Silent mode end time, raw; documented read-only diagnostic display.",not in CSV,not in CSV,sensors,no,unverified
 xlsx_s5_493,493,2,holding,code-only,Total pump starts; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
-ch_enabled,500,1,holding,Appliance - Control,Central heating enabled (0=Off; 1=On),R/W,R,sensors,no,unverified
-dhw_enabled,501,1,holding,Appliance - Control,DHW enabled (0=Off; 1=On),R/W,R,sensors,no,unverified
+ch_enabled,500,1,holding,Appliance - Control,Central heating enabled (0=Off; 1=On),R/W,R,selects,yes,unverified
+dhw_enabled,501,1,holding,Appliance - Control,DHW enabled (0=Off; 1=On),R/W,R,selects,yes,unverified
 cooling_enabled,502,1,holding,Appliance - Control,Cooling enabled (0=Off; 1=Active cooling; 2=Free cooling),R/W,R,sensors,no,unverified
 cooling_forced,503,1,holding,Appliance - Control,Cooling forced (0=Off; 1=On),R/W,R,sensors,no,unverified
 service_required,512,1,holding,Service,Service required,R,R,binary_sensors,no,unverified
@@ -213,7 +213,7 @@ zone1_comfort_setpoint_2,651,1,holding,Zones - Parameters,Zone 1 comfort setpoin
 zone1_comfort_setpoint_3,652,1,holding,Zones - Parameters,Zone 1 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone1_comfort_setpoint_4,653,1,holding,Zones - Parameters,Zone 1 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone1_comfort_setpoint_5,654,1,holding,Zones - Parameters,Zone 1 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone1_night_setback,655,1,holding,Zones - Parameters,Zone 1 night setback,R/W,R,sensors,no,unverified
+zone1_night_setback,655,1,holding,Zones - Parameters,Zone 1 night setback,R/W,R,numbers,yes,unverified
 zone1_cooling_room_setpoint_1,656,1,holding,Zones - Parameters,Zone 1 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone1_cooling_room_setpoint_2,657,1,holding,Zones - Parameters,Zone 1 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone1_cooling_room_setpoint_3,658,1,holding,Zones - Parameters,Zone 1 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -229,8 +229,8 @@ zone1_dhw_holiday_setpoint,667,1,holding,Zones - Parameters,Zone 1 DHW holiday s
 zone1_dhw_antilegionella_setpoint,668,1,holding,Zones - Parameters,Zone 1 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone1_swimming_pool_setpoint,669,1,holding,Zones - Parameters,Zone 1 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone1_process_heat_setpoint,670,1,holding,Zones - Parameters,Zone 1 process heat setpoint,R/W,R,sensors,no,unverified
-zone1_heating_control_strategy,671,1,holding,Zones - Parameters,Zone 1 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone1_max_flow_setpoint,672,1,holding,Zones - Parameters,Zone 1 max flow setpoint,R/W,R,sensors,no,unverified
+zone1_heating_control_strategy,671,1,holding,Zones - Parameters,Zone 1 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone1_max_flow_setpoint,672,1,holding,Zones - Parameters,Zone 1 max flow setpoint,R/W,R,numbers,yes,unverified
 zone1_cooling_mixing_setpoint,673,1,holding,Zones - Parameters,Zone 1 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone1_heating_curve_gradient,674,1,holding,Zones - Parameters,Zone 1 heating curve gradient,R,R,sensors,no,unverified
 zone1_heating_curve_footpoint,675,1,holding,Zones - Parameters,Zone 1 heating curve footpoint,R,R,sensors,no,unverified
@@ -238,7 +238,7 @@ zone1_heating_curve_footpoint_night,676,1,holding,Zones - Parameters,Zone 1 heat
 zone1_max_preheat_time,677,1,holding,Zones - Parameters,Zone 1 max preheat time,R/W,R,sensors,no,unverified
 zone1_mixing_valve_shift,678,1,holding,Zones - Parameters,Zone 1 mixing valve shift,R/W,R,sensors,no,unverified
 zone1_mixing_valve_bandwidth,679,1,holding,Zones - Parameters,Zone 1 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone1_dhw_hysteresis,680,1,holding,Zones - Parameters,Zone 1 DHW hysteresis,R/W,R,sensors,no,unverified
+zone1_dhw_hysteresis,680,1,holding,Zones - Parameters,Zone 1 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone1_dhw_calorifier_offset,681,1,holding,Zones - Parameters,Zone 1 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone1_dhw_calorifier_raise,682,1,holding,Zones - Parameters,Zone 1 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone1_process_heat_hysteresis,683,1,holding,Zones - Parameters,Zone 1 process heat hysteresis,R/W,R,sensors,no,unverified
@@ -310,7 +310,7 @@ zone2_comfort_setpoint_2,1163,1,holding,Zones - Parameters,Zone 2 comfort setpoi
 zone2_comfort_setpoint_3,1164,1,holding,Zones - Parameters,Zone 2 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone2_comfort_setpoint_4,1165,1,holding,Zones - Parameters,Zone 2 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone2_comfort_setpoint_5,1166,1,holding,Zones - Parameters,Zone 2 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone2_night_setback,1167,1,holding,Zones - Parameters,Zone 2 night setback,R/W,R,sensors,no,unverified
+zone2_night_setback,1167,1,holding,Zones - Parameters,Zone 2 night setback,R/W,R,numbers,yes,unverified
 zone2_cooling_room_setpoint_1,1168,1,holding,Zones - Parameters,Zone 2 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone2_cooling_room_setpoint_2,1169,1,holding,Zones - Parameters,Zone 2 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone2_cooling_room_setpoint_3,1170,1,holding,Zones - Parameters,Zone 2 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -326,8 +326,8 @@ zone2_dhw_holiday_setpoint,1179,1,holding,Zones - Parameters,Zone 2 DHW holiday 
 zone2_dhw_antilegionella_setpoint,1180,1,holding,Zones - Parameters,Zone 2 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone2_swimming_pool_setpoint,1181,1,holding,Zones - Parameters,Zone 2 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone2_process_heat_setpoint,1182,1,holding,Zones - Parameters,Zone 2 process heat setpoint,R/W,R,sensors,no,unverified
-zone2_heating_control_strategy,1183,1,holding,Zones - Parameters,Zone 2 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone2_max_flow_setpoint,1184,1,holding,Zones - Parameters,Zone 2 max flow setpoint,R/W,R,sensors,no,unverified
+zone2_heating_control_strategy,1183,1,holding,Zones - Parameters,Zone 2 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone2_max_flow_setpoint,1184,1,holding,Zones - Parameters,Zone 2 max flow setpoint,R/W,R,numbers,yes,unverified
 zone2_cooling_mixing_setpoint,1185,1,holding,Zones - Parameters,Zone 2 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone2_heating_curve_gradient,1186,1,holding,Zones - Parameters,Zone 2 heating curve gradient,R,R,sensors,no,unverified
 zone2_heating_curve_footpoint,1187,1,holding,Zones - Parameters,Zone 2 heating curve footpoint,R,R,sensors,no,unverified
@@ -335,7 +335,7 @@ zone2_heating_curve_footpoint_night,1188,1,holding,Zones - Parameters,Zone 2 hea
 zone2_max_preheat_time,1189,1,holding,Zones - Parameters,Zone 2 max preheat time,R/W,R,sensors,no,unverified
 zone2_mixing_valve_shift,1190,1,holding,Zones - Parameters,Zone 2 mixing valve shift,R/W,R,sensors,no,unverified
 zone2_mixing_valve_bandwidth,1191,1,holding,Zones - Parameters,Zone 2 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone2_dhw_hysteresis,1192,1,holding,Zones - Parameters,Zone 2 DHW hysteresis,R/W,R,sensors,no,unverified
+zone2_dhw_hysteresis,1192,1,holding,Zones - Parameters,Zone 2 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone2_dhw_calorifier_offset,1193,1,holding,Zones - Parameters,Zone 2 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone2_dhw_calorifier_raise,1194,1,holding,Zones - Parameters,Zone 2 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone2_process_heat_hysteresis,1195,1,holding,Zones - Parameters,Zone 2 process heat hysteresis,R/W,R,sensors,no,unverified
@@ -407,7 +407,7 @@ zone3_comfort_setpoint_2,1675,1,holding,Zones - Parameters,Zone 3 comfort setpoi
 zone3_comfort_setpoint_3,1676,1,holding,Zones - Parameters,Zone 3 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone3_comfort_setpoint_4,1677,1,holding,Zones - Parameters,Zone 3 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone3_comfort_setpoint_5,1678,1,holding,Zones - Parameters,Zone 3 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone3_night_setback,1679,1,holding,Zones - Parameters,Zone 3 night setback,R/W,R,sensors,no,unverified
+zone3_night_setback,1679,1,holding,Zones - Parameters,Zone 3 night setback,R/W,R,numbers,yes,unverified
 zone3_cooling_room_setpoint_1,1680,1,holding,Zones - Parameters,Zone 3 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone3_cooling_room_setpoint_2,1681,1,holding,Zones - Parameters,Zone 3 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone3_cooling_room_setpoint_3,1682,1,holding,Zones - Parameters,Zone 3 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -423,8 +423,8 @@ zone3_dhw_holiday_setpoint,1691,1,holding,Zones - Parameters,Zone 3 DHW holiday 
 zone3_dhw_antilegionella_setpoint,1692,1,holding,Zones - Parameters,Zone 3 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone3_swimming_pool_setpoint,1693,1,holding,Zones - Parameters,Zone 3 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone3_process_heat_setpoint,1694,1,holding,Zones - Parameters,Zone 3 process heat setpoint,R/W,R,sensors,no,unverified
-zone3_heating_control_strategy,1695,1,holding,Zones - Parameters,Zone 3 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone3_max_flow_setpoint,1696,1,holding,Zones - Parameters,Zone 3 max flow setpoint,R/W,R,sensors,no,unverified
+zone3_heating_control_strategy,1695,1,holding,Zones - Parameters,Zone 3 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone3_max_flow_setpoint,1696,1,holding,Zones - Parameters,Zone 3 max flow setpoint,R/W,R,numbers,yes,unverified
 zone3_cooling_mixing_setpoint,1697,1,holding,Zones - Parameters,Zone 3 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone3_heating_curve_gradient,1698,1,holding,Zones - Parameters,Zone 3 heating curve gradient,R,R,sensors,no,unverified
 zone3_heating_curve_footpoint,1699,1,holding,Zones - Parameters,Zone 3 heating curve footpoint,R,R,sensors,no,unverified
@@ -432,7 +432,7 @@ zone3_heating_curve_footpoint_night,1700,1,holding,Zones - Parameters,Zone 3 hea
 zone3_max_preheat_time,1701,1,holding,Zones - Parameters,Zone 3 max preheat time,R/W,R,sensors,no,unverified
 zone3_mixing_valve_shift,1702,1,holding,Zones - Parameters,Zone 3 mixing valve shift,R/W,R,sensors,no,unverified
 zone3_mixing_valve_bandwidth,1703,1,holding,Zones - Parameters,Zone 3 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone3_dhw_hysteresis,1704,1,holding,Zones - Parameters,Zone 3 DHW hysteresis,R/W,R,sensors,no,unverified
+zone3_dhw_hysteresis,1704,1,holding,Zones - Parameters,Zone 3 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone3_dhw_calorifier_offset,1705,1,holding,Zones - Parameters,Zone 3 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone3_dhw_calorifier_raise,1706,1,holding,Zones - Parameters,Zone 3 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone3_process_heat_hysteresis,1707,1,holding,Zones - Parameters,Zone 3 process heat hysteresis,R/W,R,sensors,no,unverified
@@ -504,7 +504,7 @@ zone4_comfort_setpoint_2,2187,1,holding,Zones - Parameters,Zone 4 comfort setpoi
 zone4_comfort_setpoint_3,2188,1,holding,Zones - Parameters,Zone 4 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone4_comfort_setpoint_4,2189,1,holding,Zones - Parameters,Zone 4 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone4_comfort_setpoint_5,2190,1,holding,Zones - Parameters,Zone 4 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone4_night_setback,2191,1,holding,Zones - Parameters,Zone 4 night setback,R/W,R,sensors,no,unverified
+zone4_night_setback,2191,1,holding,Zones - Parameters,Zone 4 night setback,R/W,R,numbers,yes,unverified
 zone4_cooling_room_setpoint_1,2192,1,holding,Zones - Parameters,Zone 4 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone4_cooling_room_setpoint_2,2193,1,holding,Zones - Parameters,Zone 4 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone4_cooling_room_setpoint_3,2194,1,holding,Zones - Parameters,Zone 4 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -520,8 +520,8 @@ zone4_dhw_holiday_setpoint,2203,1,holding,Zones - Parameters,Zone 4 DHW holiday 
 zone4_dhw_antilegionella_setpoint,2204,1,holding,Zones - Parameters,Zone 4 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone4_swimming_pool_setpoint,2205,1,holding,Zones - Parameters,Zone 4 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone4_process_heat_setpoint,2206,1,holding,Zones - Parameters,Zone 4 process heat setpoint,R/W,R,sensors,no,unverified
-zone4_heating_control_strategy,2207,1,holding,Zones - Parameters,Zone 4 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone4_max_flow_setpoint,2208,1,holding,Zones - Parameters,Zone 4 max flow setpoint,R/W,R,sensors,no,unverified
+zone4_heating_control_strategy,2207,1,holding,Zones - Parameters,Zone 4 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone4_max_flow_setpoint,2208,1,holding,Zones - Parameters,Zone 4 max flow setpoint,R/W,R,numbers,yes,unverified
 zone4_cooling_mixing_setpoint,2209,1,holding,Zones - Parameters,Zone 4 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone4_heating_curve_gradient,2210,1,holding,Zones - Parameters,Zone 4 heating curve gradient,R,R,sensors,no,unverified
 zone4_heating_curve_footpoint,2211,1,holding,Zones - Parameters,Zone 4 heating curve footpoint,R,R,sensors,no,unverified
@@ -529,7 +529,7 @@ zone4_heating_curve_footpoint_night,2212,1,holding,Zones - Parameters,Zone 4 hea
 zone4_max_preheat_time,2213,1,holding,Zones - Parameters,Zone 4 max preheat time,R/W,R,sensors,no,unverified
 zone4_mixing_valve_shift,2214,1,holding,Zones - Parameters,Zone 4 mixing valve shift,R/W,R,sensors,no,unverified
 zone4_mixing_valve_bandwidth,2215,1,holding,Zones - Parameters,Zone 4 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone4_dhw_hysteresis,2216,1,holding,Zones - Parameters,Zone 4 DHW hysteresis,R/W,R,sensors,no,unverified
+zone4_dhw_hysteresis,2216,1,holding,Zones - Parameters,Zone 4 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone4_dhw_calorifier_offset,2217,1,holding,Zones - Parameters,Zone 4 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone4_dhw_calorifier_raise,2218,1,holding,Zones - Parameters,Zone 4 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone4_process_heat_hysteresis,2219,1,holding,Zones - Parameters,Zone 4 process heat hysteresis,R/W,R,sensors,no,unverified
@@ -601,7 +601,7 @@ zone5_comfort_setpoint_2,2699,1,holding,Zones - Parameters,Zone 5 comfort setpoi
 zone5_comfort_setpoint_3,2700,1,holding,Zones - Parameters,Zone 5 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone5_comfort_setpoint_4,2701,1,holding,Zones - Parameters,Zone 5 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone5_comfort_setpoint_5,2702,1,holding,Zones - Parameters,Zone 5 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone5_night_setback,2703,1,holding,Zones - Parameters,Zone 5 night setback,R/W,R,sensors,no,unverified
+zone5_night_setback,2703,1,holding,Zones - Parameters,Zone 5 night setback,R/W,R,numbers,yes,unverified
 zone5_cooling_room_setpoint_1,2704,1,holding,Zones - Parameters,Zone 5 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone5_cooling_room_setpoint_2,2705,1,holding,Zones - Parameters,Zone 5 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone5_cooling_room_setpoint_3,2706,1,holding,Zones - Parameters,Zone 5 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -617,8 +617,8 @@ zone5_dhw_holiday_setpoint,2715,1,holding,Zones - Parameters,Zone 5 DHW holiday 
 zone5_dhw_antilegionella_setpoint,2716,1,holding,Zones - Parameters,Zone 5 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone5_swimming_pool_setpoint,2717,1,holding,Zones - Parameters,Zone 5 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone5_process_heat_setpoint,2718,1,holding,Zones - Parameters,Zone 5 process heat setpoint,R/W,R,sensors,no,unverified
-zone5_heating_control_strategy,2719,1,holding,Zones - Parameters,Zone 5 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone5_max_flow_setpoint,2720,1,holding,Zones - Parameters,Zone 5 max flow setpoint,R/W,R,sensors,no,unverified
+zone5_heating_control_strategy,2719,1,holding,Zones - Parameters,Zone 5 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone5_max_flow_setpoint,2720,1,holding,Zones - Parameters,Zone 5 max flow setpoint,R/W,R,numbers,yes,unverified
 zone5_cooling_mixing_setpoint,2721,1,holding,Zones - Parameters,Zone 5 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone5_heating_curve_gradient,2722,1,holding,Zones - Parameters,Zone 5 heating curve gradient,R,R,sensors,no,unverified
 zone5_heating_curve_footpoint,2723,1,holding,Zones - Parameters,Zone 5 heating curve footpoint,R,R,sensors,no,unverified
@@ -626,7 +626,7 @@ zone5_heating_curve_footpoint_night,2724,1,holding,Zones - Parameters,Zone 5 hea
 zone5_max_preheat_time,2725,1,holding,Zones - Parameters,Zone 5 max preheat time,R/W,R,sensors,no,unverified
 zone5_mixing_valve_shift,2726,1,holding,Zones - Parameters,Zone 5 mixing valve shift,R/W,R,sensors,no,unverified
 zone5_mixing_valve_bandwidth,2727,1,holding,Zones - Parameters,Zone 5 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone5_dhw_hysteresis,2728,1,holding,Zones - Parameters,Zone 5 DHW hysteresis,R/W,R,sensors,no,unverified
+zone5_dhw_hysteresis,2728,1,holding,Zones - Parameters,Zone 5 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone5_dhw_calorifier_offset,2729,1,holding,Zones - Parameters,Zone 5 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone5_dhw_calorifier_raise,2730,1,holding,Zones - Parameters,Zone 5 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone5_process_heat_hysteresis,2731,1,holding,Zones - Parameters,Zone 5 process heat hysteresis,R/W,R,sensors,no,unverified
@@ -698,7 +698,7 @@ zone6_comfort_setpoint_2,3211,1,holding,Zones - Parameters,Zone 6 comfort setpoi
 zone6_comfort_setpoint_3,3212,1,holding,Zones - Parameters,Zone 6 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone6_comfort_setpoint_4,3213,1,holding,Zones - Parameters,Zone 6 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone6_comfort_setpoint_5,3214,1,holding,Zones - Parameters,Zone 6 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone6_night_setback,3215,1,holding,Zones - Parameters,Zone 6 night setback,R/W,R,sensors,no,unverified
+zone6_night_setback,3215,1,holding,Zones - Parameters,Zone 6 night setback,R/W,R,numbers,yes,unverified
 zone6_cooling_room_setpoint_1,3216,1,holding,Zones - Parameters,Zone 6 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone6_cooling_room_setpoint_2,3217,1,holding,Zones - Parameters,Zone 6 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone6_cooling_room_setpoint_3,3218,1,holding,Zones - Parameters,Zone 6 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -714,8 +714,8 @@ zone6_dhw_holiday_setpoint,3227,1,holding,Zones - Parameters,Zone 6 DHW holiday 
 zone6_dhw_antilegionella_setpoint,3228,1,holding,Zones - Parameters,Zone 6 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone6_swimming_pool_setpoint,3229,1,holding,Zones - Parameters,Zone 6 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone6_process_heat_setpoint,3230,1,holding,Zones - Parameters,Zone 6 process heat setpoint,R/W,R,sensors,no,unverified
-zone6_heating_control_strategy,3231,1,holding,Zones - Parameters,Zone 6 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone6_max_flow_setpoint,3232,1,holding,Zones - Parameters,Zone 6 max flow setpoint,R/W,R,sensors,no,unverified
+zone6_heating_control_strategy,3231,1,holding,Zones - Parameters,Zone 6 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone6_max_flow_setpoint,3232,1,holding,Zones - Parameters,Zone 6 max flow setpoint,R/W,R,numbers,yes,unverified
 zone6_cooling_mixing_setpoint,3233,1,holding,Zones - Parameters,Zone 6 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone6_heating_curve_gradient,3234,1,holding,Zones - Parameters,Zone 6 heating curve gradient,R,R,sensors,no,unverified
 zone6_heating_curve_footpoint,3235,1,holding,Zones - Parameters,Zone 6 heating curve footpoint,R,R,sensors,no,unverified
@@ -723,7 +723,7 @@ zone6_heating_curve_footpoint_night,3236,1,holding,Zones - Parameters,Zone 6 hea
 zone6_max_preheat_time,3237,1,holding,Zones - Parameters,Zone 6 max preheat time,R/W,R,sensors,no,unverified
 zone6_mixing_valve_shift,3238,1,holding,Zones - Parameters,Zone 6 mixing valve shift,R/W,R,sensors,no,unverified
 zone6_mixing_valve_bandwidth,3239,1,holding,Zones - Parameters,Zone 6 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone6_dhw_hysteresis,3240,1,holding,Zones - Parameters,Zone 6 DHW hysteresis,R/W,R,sensors,no,unverified
+zone6_dhw_hysteresis,3240,1,holding,Zones - Parameters,Zone 6 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone6_dhw_calorifier_offset,3241,1,holding,Zones - Parameters,Zone 6 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone6_dhw_calorifier_raise,3242,1,holding,Zones - Parameters,Zone 6 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone6_process_heat_hysteresis,3243,1,holding,Zones - Parameters,Zone 6 process heat hysteresis,R/W,R,sensors,no,unverified
@@ -795,7 +795,7 @@ zone7_comfort_setpoint_2,3723,1,holding,Zones - Parameters,Zone 7 comfort setpoi
 zone7_comfort_setpoint_3,3724,1,holding,Zones - Parameters,Zone 7 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone7_comfort_setpoint_4,3725,1,holding,Zones - Parameters,Zone 7 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone7_comfort_setpoint_5,3726,1,holding,Zones - Parameters,Zone 7 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone7_night_setback,3727,1,holding,Zones - Parameters,Zone 7 night setback,R/W,R,sensors,no,unverified
+zone7_night_setback,3727,1,holding,Zones - Parameters,Zone 7 night setback,R/W,R,numbers,yes,unverified
 zone7_cooling_room_setpoint_1,3728,1,holding,Zones - Parameters,Zone 7 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone7_cooling_room_setpoint_2,3729,1,holding,Zones - Parameters,Zone 7 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone7_cooling_room_setpoint_3,3730,1,holding,Zones - Parameters,Zone 7 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -811,8 +811,8 @@ zone7_dhw_holiday_setpoint,3739,1,holding,Zones - Parameters,Zone 7 DHW holiday 
 zone7_dhw_antilegionella_setpoint,3740,1,holding,Zones - Parameters,Zone 7 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone7_swimming_pool_setpoint,3741,1,holding,Zones - Parameters,Zone 7 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone7_process_heat_setpoint,3742,1,holding,Zones - Parameters,Zone 7 process heat setpoint,R/W,R,sensors,no,unverified
-zone7_heating_control_strategy,3743,1,holding,Zones - Parameters,Zone 7 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone7_max_flow_setpoint,3744,1,holding,Zones - Parameters,Zone 7 max flow setpoint,R/W,R,sensors,no,unverified
+zone7_heating_control_strategy,3743,1,holding,Zones - Parameters,Zone 7 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone7_max_flow_setpoint,3744,1,holding,Zones - Parameters,Zone 7 max flow setpoint,R/W,R,numbers,yes,unverified
 zone7_cooling_mixing_setpoint,3745,1,holding,Zones - Parameters,Zone 7 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone7_heating_curve_gradient,3746,1,holding,Zones - Parameters,Zone 7 heating curve gradient,R,R,sensors,no,unverified
 zone7_heating_curve_footpoint,3747,1,holding,Zones - Parameters,Zone 7 heating curve footpoint,R,R,sensors,no,unverified
@@ -820,7 +820,7 @@ zone7_heating_curve_footpoint_night,3748,1,holding,Zones - Parameters,Zone 7 hea
 zone7_max_preheat_time,3749,1,holding,Zones - Parameters,Zone 7 max preheat time,R/W,R,sensors,no,unverified
 zone7_mixing_valve_shift,3750,1,holding,Zones - Parameters,Zone 7 mixing valve shift,R/W,R,sensors,no,unverified
 zone7_mixing_valve_bandwidth,3751,1,holding,Zones - Parameters,Zone 7 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone7_dhw_hysteresis,3752,1,holding,Zones - Parameters,Zone 7 DHW hysteresis,R/W,R,sensors,no,unverified
+zone7_dhw_hysteresis,3752,1,holding,Zones - Parameters,Zone 7 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone7_dhw_calorifier_offset,3753,1,holding,Zones - Parameters,Zone 7 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone7_dhw_calorifier_raise,3754,1,holding,Zones - Parameters,Zone 7 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone7_process_heat_hysteresis,3755,1,holding,Zones - Parameters,Zone 7 process heat hysteresis,R/W,R,sensors,no,unverified
@@ -888,7 +888,7 @@ zone8_comfort_setpoint_2,4235,1,holding,Zones - Parameters,Zone 8 comfort setpoi
 zone8_comfort_setpoint_3,4236,1,holding,Zones - Parameters,Zone 8 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone8_comfort_setpoint_4,4237,1,holding,Zones - Parameters,Zone 8 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone8_comfort_setpoint_5,4238,1,holding,Zones - Parameters,Zone 8 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone8_night_setback,4239,1,holding,Zones - Parameters,Zone 8 night setback,R/W,R,sensors,no,unverified
+zone8_night_setback,4239,1,holding,Zones - Parameters,Zone 8 night setback,R/W,R,numbers,yes,unverified
 zone8_cooling_room_setpoint_1,4240,1,holding,Zones - Parameters,Zone 8 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone8_cooling_room_setpoint_2,4241,1,holding,Zones - Parameters,Zone 8 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone8_cooling_room_setpoint_3,4242,1,holding,Zones - Parameters,Zone 8 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -904,8 +904,8 @@ zone8_dhw_holiday_setpoint,4251,1,holding,Zones - Parameters,Zone 8 DHW holiday 
 zone8_dhw_antilegionella_setpoint,4252,1,holding,Zones - Parameters,Zone 8 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone8_swimming_pool_setpoint,4253,1,holding,Zones - Parameters,Zone 8 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone8_process_heat_setpoint,4254,1,holding,Zones - Parameters,Zone 8 process heat setpoint,R/W,R,sensors,no,unverified
-zone8_heating_control_strategy,4255,1,holding,Zones - Parameters,Zone 8 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone8_max_flow_setpoint,4256,1,holding,Zones - Parameters,Zone 8 max flow setpoint,R/W,R,sensors,no,unverified
+zone8_heating_control_strategy,4255,1,holding,Zones - Parameters,Zone 8 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone8_max_flow_setpoint,4256,1,holding,Zones - Parameters,Zone 8 max flow setpoint,R/W,R,numbers,yes,unverified
 zone8_cooling_mixing_setpoint,4257,1,holding,Zones - Parameters,Zone 8 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone8_heating_curve_gradient,4258,1,holding,Zones - Parameters,Zone 8 heating curve gradient,R,R,sensors,no,unverified
 zone8_heating_curve_footpoint,4259,1,holding,Zones - Parameters,Zone 8 heating curve footpoint,R,R,sensors,no,unverified
@@ -913,7 +913,7 @@ zone8_heating_curve_footpoint_night,4260,1,holding,Zones - Parameters,Zone 8 hea
 zone8_max_preheat_time,4261,1,holding,Zones - Parameters,Zone 8 max preheat time,R/W,R,sensors,no,unverified
 zone8_mixing_valve_shift,4262,1,holding,Zones - Parameters,Zone 8 mixing valve shift,R/W,R,sensors,no,unverified
 zone8_mixing_valve_bandwidth,4263,1,holding,Zones - Parameters,Zone 8 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone8_dhw_hysteresis,4264,1,holding,Zones - Parameters,Zone 8 DHW hysteresis,R/W,R,sensors,no,unverified
+zone8_dhw_hysteresis,4264,1,holding,Zones - Parameters,Zone 8 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone8_dhw_calorifier_offset,4265,1,holding,Zones - Parameters,Zone 8 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone8_dhw_calorifier_raise,4266,1,holding,Zones - Parameters,Zone 8 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone8_process_heat_hysteresis,4267,1,holding,Zones - Parameters,Zone 8 process heat hysteresis,R/W,R,sensors,no,unverified
@@ -980,7 +980,7 @@ zone9_comfort_setpoint_2,4747,1,holding,Zones - Parameters,Zone 9 comfort setpoi
 zone9_comfort_setpoint_3,4748,1,holding,Zones - Parameters,Zone 9 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone9_comfort_setpoint_4,4749,1,holding,Zones - Parameters,Zone 9 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone9_comfort_setpoint_5,4750,1,holding,Zones - Parameters,Zone 9 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone9_night_setback,4751,1,holding,Zones - Parameters,Zone 9 night setback,R/W,R,sensors,no,unverified
+zone9_night_setback,4751,1,holding,Zones - Parameters,Zone 9 night setback,R/W,R,numbers,yes,unverified
 zone9_cooling_room_setpoint_1,4752,1,holding,Zones - Parameters,Zone 9 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone9_cooling_room_setpoint_2,4753,1,holding,Zones - Parameters,Zone 9 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone9_cooling_room_setpoint_3,4754,1,holding,Zones - Parameters,Zone 9 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -996,8 +996,8 @@ zone9_dhw_holiday_setpoint,4763,1,holding,Zones - Parameters,Zone 9 DHW holiday 
 zone9_dhw_antilegionella_setpoint,4764,1,holding,Zones - Parameters,Zone 9 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone9_swimming_pool_setpoint,4765,1,holding,Zones - Parameters,Zone 9 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone9_process_heat_setpoint,4766,1,holding,Zones - Parameters,Zone 9 process heat setpoint,R/W,R,sensors,no,unverified
-zone9_heating_control_strategy,4767,1,holding,Zones - Parameters,Zone 9 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone9_max_flow_setpoint,4768,1,holding,Zones - Parameters,Zone 9 max flow setpoint,R/W,R,sensors,no,unverified
+zone9_heating_control_strategy,4767,1,holding,Zones - Parameters,Zone 9 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone9_max_flow_setpoint,4768,1,holding,Zones - Parameters,Zone 9 max flow setpoint,R/W,R,numbers,yes,unverified
 zone9_cooling_mixing_setpoint,4769,1,holding,Zones - Parameters,Zone 9 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone9_heating_curve_gradient,4770,1,holding,Zones - Parameters,Zone 9 heating curve gradient,R,R,sensors,no,unverified
 zone8_pump_starts,4771,2,holding,Zones - Measurements,Zone 8 pump starts,R,R,sensors,no,unverified
@@ -1006,7 +1006,7 @@ zone9_heating_curve_footpoint_night,4772,1,holding,Zones - Parameters,Zone 9 hea
 zone9_max_preheat_time,4773,1,holding,Zones - Parameters,Zone 9 max preheat time,R/W,R,sensors,no,unverified
 zone9_mixing_valve_shift,4774,1,holding,Zones - Parameters,Zone 9 mixing valve shift,R/W,R,sensors,no,unverified
 zone9_mixing_valve_bandwidth,4775,1,holding,Zones - Parameters,Zone 9 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone9_dhw_hysteresis,4776,1,holding,Zones - Parameters,Zone 9 DHW hysteresis,R/W,R,sensors,no,unverified
+zone9_dhw_hysteresis,4776,1,holding,Zones - Parameters,Zone 9 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone9_dhw_calorifier_offset,4777,1,holding,Zones - Parameters,Zone 9 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone9_dhw_calorifier_raise,4778,1,holding,Zones - Parameters,Zone 9 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone9_process_heat_hysteresis,4779,1,holding,Zones - Parameters,Zone 9 process heat hysteresis,R/W,R,sensors,no,unverified
@@ -1078,7 +1078,7 @@ zone10_comfort_setpoint_2,5259,1,holding,Zones - Parameters,Zone 10 comfort setp
 zone10_comfort_setpoint_3,5260,1,holding,Zones - Parameters,Zone 10 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone10_comfort_setpoint_4,5261,1,holding,Zones - Parameters,Zone 10 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone10_comfort_setpoint_5,5262,1,holding,Zones - Parameters,Zone 10 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone10_night_setback,5263,1,holding,Zones - Parameters,Zone 10 night setback,R/W,R,sensors,no,unverified
+zone10_night_setback,5263,1,holding,Zones - Parameters,Zone 10 night setback,R/W,R,numbers,yes,unverified
 zone10_cooling_room_setpoint_1,5264,1,holding,Zones - Parameters,Zone 10 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone10_cooling_room_setpoint_2,5265,1,holding,Zones - Parameters,Zone 10 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone10_cooling_room_setpoint_3,5266,1,holding,Zones - Parameters,Zone 10 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -1094,8 +1094,8 @@ zone10_dhw_holiday_setpoint,5275,1,holding,Zones - Parameters,Zone 10 DHW holida
 zone10_dhw_antilegionella_setpoint,5276,1,holding,Zones - Parameters,Zone 10 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone10_swimming_pool_setpoint,5277,1,holding,Zones - Parameters,Zone 10 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone10_process_heat_setpoint,5278,1,holding,Zones - Parameters,Zone 10 process heat setpoint,R/W,R,sensors,no,unverified
-zone10_heating_control_strategy,5279,1,holding,Zones - Parameters,Zone 10 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone10_max_flow_setpoint,5280,1,holding,Zones - Parameters,Zone 10 max flow setpoint,R/W,R,sensors,no,unverified
+zone10_heating_control_strategy,5279,1,holding,Zones - Parameters,Zone 10 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone10_max_flow_setpoint,5280,1,holding,Zones - Parameters,Zone 10 max flow setpoint,R/W,R,numbers,yes,unverified
 zone10_cooling_mixing_setpoint,5281,1,holding,Zones - Parameters,Zone 10 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone10_heating_curve_gradient,5282,1,holding,Zones - Parameters,Zone 10 heating curve gradient,R,R,sensors,no,unverified
 zone10_heating_curve_footpoint,5283,1,holding,Zones - Parameters,Zone 10 heating curve footpoint,R,R,sensors,no,unverified
@@ -1103,7 +1103,7 @@ zone10_heating_curve_footpoint_night,5284,1,holding,Zones - Parameters,Zone 10 h
 zone10_max_preheat_time,5285,1,holding,Zones - Parameters,Zone 10 max preheat time,R/W,R,sensors,no,unverified
 zone10_mixing_valve_shift,5286,1,holding,Zones - Parameters,Zone 10 mixing valve shift,R/W,R,sensors,no,unverified
 zone10_mixing_valve_bandwidth,5287,1,holding,Zones - Parameters,Zone 10 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone10_dhw_hysteresis,5288,1,holding,Zones - Parameters,Zone 10 DHW hysteresis,R/W,R,sensors,no,unverified
+zone10_dhw_hysteresis,5288,1,holding,Zones - Parameters,Zone 10 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone10_dhw_calorifier_offset,5289,1,holding,Zones - Parameters,Zone 10 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone10_dhw_calorifier_raise,5290,1,holding,Zones - Parameters,Zone 10 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone10_process_heat_hysteresis,5291,1,holding,Zones - Parameters,Zone 10 process heat hysteresis,R/W,R,sensors,no,unverified
@@ -1175,7 +1175,7 @@ zone11_comfort_setpoint_2,5771,1,holding,Zones - Parameters,Zone 11 comfort setp
 zone11_comfort_setpoint_3,5772,1,holding,Zones - Parameters,Zone 11 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone11_comfort_setpoint_4,5773,1,holding,Zones - Parameters,Zone 11 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone11_comfort_setpoint_5,5774,1,holding,Zones - Parameters,Zone 11 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone11_night_setback,5775,1,holding,Zones - Parameters,Zone 11 night setback,R/W,R,sensors,no,unverified
+zone11_night_setback,5775,1,holding,Zones - Parameters,Zone 11 night setback,R/W,R,numbers,yes,unverified
 zone11_cooling_room_setpoint_1,5776,1,holding,Zones - Parameters,Zone 11 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone11_cooling_room_setpoint_2,5777,1,holding,Zones - Parameters,Zone 11 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone11_cooling_room_setpoint_3,5778,1,holding,Zones - Parameters,Zone 11 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -1191,8 +1191,8 @@ zone11_dhw_holiday_setpoint,5787,1,holding,Zones - Parameters,Zone 11 DHW holida
 zone11_dhw_antilegionella_setpoint,5788,1,holding,Zones - Parameters,Zone 11 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone11_swimming_pool_setpoint,5789,1,holding,Zones - Parameters,Zone 11 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone11_process_heat_setpoint,5790,1,holding,Zones - Parameters,Zone 11 process heat setpoint,R/W,R,sensors,no,unverified
-zone11_heating_control_strategy,5791,1,holding,Zones - Parameters,Zone 11 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone11_max_flow_setpoint,5792,1,holding,Zones - Parameters,Zone 11 max flow setpoint,R/W,R,sensors,no,unverified
+zone11_heating_control_strategy,5791,1,holding,Zones - Parameters,Zone 11 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone11_max_flow_setpoint,5792,1,holding,Zones - Parameters,Zone 11 max flow setpoint,R/W,R,numbers,yes,unverified
 zone11_cooling_mixing_setpoint,5793,1,holding,Zones - Parameters,Zone 11 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone11_heating_curve_gradient,5794,1,holding,Zones - Parameters,Zone 11 heating curve gradient,R,R,sensors,no,unverified
 zone11_heating_curve_footpoint,5795,1,holding,Zones - Parameters,Zone 11 heating curve footpoint,R,R,sensors,no,unverified
@@ -1200,7 +1200,7 @@ zone11_heating_curve_footpoint_night,5796,1,holding,Zones - Parameters,Zone 11 h
 zone11_max_preheat_time,5797,1,holding,Zones - Parameters,Zone 11 max preheat time,R/W,R,sensors,no,unverified
 zone11_mixing_valve_shift,5798,1,holding,Zones - Parameters,Zone 11 mixing valve shift,R/W,R,sensors,no,unverified
 zone11_mixing_valve_bandwidth,5799,1,holding,Zones - Parameters,Zone 11 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone11_dhw_hysteresis,5800,1,holding,Zones - Parameters,Zone 11 DHW hysteresis,R/W,R,sensors,no,unverified
+zone11_dhw_hysteresis,5800,1,holding,Zones - Parameters,Zone 11 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone11_dhw_calorifier_offset,5801,1,holding,Zones - Parameters,Zone 11 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone11_dhw_calorifier_raise,5802,1,holding,Zones - Parameters,Zone 11 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone11_process_heat_hysteresis,5803,1,holding,Zones - Parameters,Zone 11 process heat hysteresis,R/W,R,sensors,no,unverified
@@ -1272,7 +1272,7 @@ zone12_comfort_setpoint_2,6283,1,holding,Zones - Parameters,Zone 12 comfort setp
 zone12_comfort_setpoint_3,6284,1,holding,Zones - Parameters,Zone 12 comfort setpoint 3,R/W,R,sensors,no,unverified
 zone12_comfort_setpoint_4,6285,1,holding,Zones - Parameters,Zone 12 comfort setpoint 4,R/W,R,sensors,no,unverified
 zone12_comfort_setpoint_5,6286,1,holding,Zones - Parameters,Zone 12 comfort setpoint 5,R/W,R,sensors,no,unverified
-zone12_night_setback,6287,1,holding,Zones - Parameters,Zone 12 night setback,R/W,R,sensors,no,unverified
+zone12_night_setback,6287,1,holding,Zones - Parameters,Zone 12 night setback,R/W,R,numbers,yes,unverified
 zone12_cooling_room_setpoint_1,6288,1,holding,Zones - Parameters,Zone 12 cooling setpoint 1,R/W,R,sensors,no,unverified
 zone12_cooling_room_setpoint_2,6289,1,holding,Zones - Parameters,Zone 12 cooling setpoint 2,R/W,R,sensors,no,unverified
 zone12_cooling_room_setpoint_3,6290,1,holding,Zones - Parameters,Zone 12 cooling setpoint 3,R/W,R,sensors,no,unverified
@@ -1288,8 +1288,8 @@ zone12_dhw_holiday_setpoint,6299,1,holding,Zones - Parameters,Zone 12 DHW holida
 zone12_dhw_antilegionella_setpoint,6300,1,holding,Zones - Parameters,Zone 12 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone12_swimming_pool_setpoint,6301,1,holding,Zones - Parameters,Zone 12 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone12_process_heat_setpoint,6302,1,holding,Zones - Parameters,Zone 12 process heat setpoint,R/W,R,sensors,no,unverified
-zone12_heating_control_strategy,6303,1,holding,Zones - Parameters,Zone 12 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
-zone12_max_flow_setpoint,6304,1,holding,Zones - Parameters,Zone 12 max flow setpoint,R/W,R,sensors,no,unverified
+zone12_heating_control_strategy,6303,1,holding,Zones - Parameters,Zone 12 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,selects,yes,unverified
+zone12_max_flow_setpoint,6304,1,holding,Zones - Parameters,Zone 12 max flow setpoint,R/W,R,numbers,yes,unverified
 zone12_cooling_mixing_setpoint,6305,1,holding,Zones - Parameters,Zone 12 cooling mixing circuit setpoint,R/W,R,sensors,no,unverified
 zone12_heating_curve_gradient,6306,1,holding,Zones - Parameters,Zone 12 heating curve gradient,R,R,sensors,no,unverified
 zone12_heating_curve_footpoint,6307,1,holding,Zones - Parameters,Zone 12 heating curve footpoint,R,R,sensors,no,unverified
@@ -1297,7 +1297,7 @@ zone12_heating_curve_footpoint_night,6308,1,holding,Zones - Parameters,Zone 12 h
 zone12_max_preheat_time,6309,1,holding,Zones - Parameters,Zone 12 max preheat time,R/W,R,sensors,no,unverified
 zone12_mixing_valve_shift,6310,1,holding,Zones - Parameters,Zone 12 mixing valve shift,R/W,R,sensors,no,unverified
 zone12_mixing_valve_bandwidth,6311,1,holding,Zones - Parameters,Zone 12 mixing valve bandwidth,R/W,R,sensors,no,unverified
-zone12_dhw_hysteresis,6312,1,holding,Zones - Parameters,Zone 12 DHW hysteresis,R/W,R,sensors,no,unverified
+zone12_dhw_hysteresis,6312,1,holding,Zones - Parameters,Zone 12 DHW hysteresis,R/W,R,numbers,yes,unverified
 zone12_dhw_calorifier_offset,6313,1,holding,Zones - Parameters,Zone 12 DHW calorifier offset,R/W,R,sensors,no,unverified
 zone12_dhw_calorifier_raise,6314,1,holding,Zones - Parameters,Zone 12 DHW calorifier setpoint raise,R/W,R,sensors,no,unverified
 zone12_process_heat_hysteresis,6315,1,holding,Zones - Parameters,Zone 12 process heat hysteresis,R/W,R,sensors,no,unverified

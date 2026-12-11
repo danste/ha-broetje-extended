@@ -128,6 +128,9 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if not should_expose_iwr_entity(
                     key, zone_type, raw_value, enabled_by_default,
                     enum_valid=enum_valid,
+                ) or (
+                    (platform is self.numbers or platform is self.selects)
+                    and not self.is_control_available(config["register"])
                 ):
                     del platform[key]
                     self.startup_hidden_entities.add(key)
@@ -401,7 +404,15 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return zone_type is not None and int(zone_type) in permitted_zone_types(
                 register_key
             )
-        return register_key == "backup_block_outdoor_temperature" or (
+        return register_key in {
+            "backup_block_outdoor_temperature",
+            "dhw_minimum_heating_time",
+            "dhw_maximum_production_time",
+            "backup_stage_start_delay",
+            "ch_enabled",
+            "dhw_enabled",
+            "force_summer_mode",
+        } or (
             register_key == "dhw_eco_comfort_mode"
             and SUBDEV_HYBRID in self.active_sub_devices
         )
@@ -709,7 +720,15 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                             "Sollwert überschreitet die aktuelle Warmwasser-Obergrenze"
                         )
             elif (
-                register_key != "backup_block_outdoor_temperature"
+                register_key not in {
+                    "backup_block_outdoor_temperature",
+                    "dhw_minimum_heating_time",
+                    "dhw_maximum_production_time",
+                    "backup_stage_start_delay",
+                    "ch_enabled",
+                    "dhw_enabled",
+                    "force_summer_mode",
+                }
                 and SUBDEV_HYBRID not in self.active_sub_devices
             ):
                 raise HomeAssistantError("Hybrid-Baugruppe ist nicht aktiv")

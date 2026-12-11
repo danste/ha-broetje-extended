@@ -1656,6 +1656,12 @@
       }
     },
     "number": {
+      "dhw_minimum_heating_time": {"name": "Minimum heating time before DHW (DP048)"},
+      "dhw_maximum_production_time": {"name": "Maximum DHW production time (DP047)"},
+      "backup_stage_start_delay": {"name": "Backup stage start delay (HP030)"},
+      "zone_night_setback": {"name": "Night setback setpoint"},
+      "zone_max_flow_setpoint": {"name": "Maximum flow setpoint (CP000)"},
+      "zone_dhw_hysteresis": {"name": "DHW hysteresis (DP120)"},
       "backup_block_outdoor_temperature": {
         "name": "Bivalence temperature (HP000)"
       },
@@ -1703,6 +1709,10 @@
       }
     },
     "select": {
+      "zone_heating_control_strategy": {"name": "Heating control strategy", "state": {"auto": "Automatic", "room": "Room", "outdoor": "Outdoor", "outdoor_and_room": "Outdoor and room"}},
+      "ch_enabled": {"name": "Enable space heating", "state": {"off": "Off", "on": "On"}},
+      "dhw_enabled": {"name": "Enable hot water", "state": {"off": "Off", "on": "On"}},
+      "force_summer_mode": {"name": "Force summer mode", "state": {"off": "Off", "on": "On"}},
       "buffer_control_strategy": {
         "name": "Buffer tank control strategy",
         "state": {

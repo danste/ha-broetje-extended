@@ -33,9 +33,9 @@ einer Zeile; „Einstellung öffnen“ öffnet für Zahlen und Auswahlen die nor
 HA-Bedienoberfläche. Ohne diese Dashboard-Karte bleiben die Erklärungen in den
 Entitätsdetails abrufbar, aber nicht ständig sichtbar.
 
-Nach Installation von Version 0.4.18b1 und HA-Neustart unter **Einstellungen →
+Nach Installation von Version 0.4.21b1 und HA-Neustart unter **Einstellungen →
 Dashboards → Ressourcen** die JavaScript-Ressource
-`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.18b1` als
+`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.21b1` als
 **JavaScript-Modul** ergänzen. Dann eine manuelle Dashboard-Karte anlegen:
 
 ```yaml
@@ -69,6 +69,22 @@ Nur folgende IWR-Register sind als Standard-Bedienelemente freigegeben:
 | TWW Komfort | 665 + 512 je Zone | Nur Warmwasserzone, 40–65 °C, 0,5 °C |
 | TWW Reduziert / Ferien | 666–667 + 512 je Zone | Nur Warmwasserzone, 10–60 °C, 0,5 °C |
 | TWW ECO / Komfort | 479 | Nur bei erkanntem Hybrid-Zusatzerzeuger, Werte 0/1 |
+| TWW Mindest-Heizzeit / Höchstdauer | 477 / 478 | 0–10 h bzw. 1–10 h; ganze Stunden |
+| Startverzögerung Zusatzstufe | 488 | 0 = Automatik oder 1–600 min |
+| Nacht-Sollwert Heizkreis | 655 + 512 je Zone | Nur Heizkreise, 5–30 °C; HA-Schritt 0,1 °C |
+| Maximaler Vorlauf Heizkreis A | 672 | Nur direkter Heizkreis A, 7–90 °C; HA-Schritt 0,1 °C |
+| Warmwasser-Hysterese | 680 + 512 je Zone | Nur Warmwasserzone, 0–40 °C; HA-Schritt 0,1 °C |
+| Bivalenztemperatur HP000 | 487 | −10 bis +20 °C; HA-Schritt 0,1 °C |
+| Heizen / Warmwasser freigeben | 500 / 501 | Aus/Ein; WARNUNG: Abschalten unterbricht die jeweilige Versorgung |
+| Sommerbetrieb erzwingen | 389 | Aus/Ein; WARNUNG: Raumheizung wird unterdrückt |
+| Regelstrategie Heizkreis | 671 + 512 je Zone | Automatisch, Raum-, Außen- oder kombinierte Regelung; nur Heizkreise |
+
+Alle in HA geladenen IWR-Sensoren, Binärsensoren und Bedienelemente besitzen
+ein Attribut `beschreibung`. Die Karte zeigt es dauerhaft direkt beim Wert.
+Jedes Bedienelement trägt eine sichtbare **WARNUNG**, die die Karte farblich
+hervorhebt. Wo eine technische Bedeutung nicht verifiziert ist, wird das
+ausdrücklich gesagt. Ein R/W-Vermerk in der Herstellerliste allein schaltet
+keinen weiteren Schreibregler frei.
 
 **Wichtige Einordnung:** Die Typenschilder ordnen die Anlage der
 [Brötje BLW Split 6–16 C](https://polo.broetje.de/pdf/not-7685648-08.pdf)

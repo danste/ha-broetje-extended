@@ -74,6 +74,20 @@ class IwrWritePolicyTest(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 policy.validate_value(key, value, config)
 
+    def test_additional_allowlist_is_exact(self):
+        for key in (
+            "dhw_minimum_heating_time", "dhw_maximum_production_time",
+            "backup_stage_start_delay", "zone1_night_setback",
+            "zone1_max_flow_setpoint", "zone2_dhw_hysteresis",
+            "ch_enabled", "dhw_enabled", "force_summer_mode",
+            "zone1_heating_control_strategy",
+        ):
+            self.assertTrue(policy.is_permitted_control(key))
+        self.assertEqual(policy.permitted_zone_types("zone1_max_flow_setpoint"), {1})
+        self.assertEqual(policy.permitted_zone_types("zone2_dhw_hysteresis"), {3})
+        for key in ("zone1_holiday_start", "zone2_dhw_antilegionella_setpoint", "hybrid_mode_appliance"):
+            self.assertFalse(policy.is_permitted_control(key))
+
 
 if __name__ == "__main__":
     unittest.main()
