@@ -1,0 +1,98 @@
+# HA-Parameteransicht mit dauerhaft sichtbaren Erklärungen
+
+## Übersichtliche Einrichtung und Zonennamen
+
+Die automatische Zonenerkennung zeigt nur Zonen mit gültigem Typ und
+eingeschalteter Funktion (Heizkreis, Heiz-/Kühlkreis, Warmwasser,
+Prozesswärme oder Schwimmbad). Eine
+fehlgeschlagene Registerabfrage ist **keine** zusätzliche „unknown“-Zone.
+Bei einer frischen Einrichtung werden pro aktivem Kreis nur zum Typ passende
+und beim ersten Abruf lesbare Entitäten angelegt; nicht passende oder
+unbekannte Werte werden nicht als 98 identische Entitäten je Kreis gezeigt.
+Ein vorübergehender Lesefehler kann einen Wert beim ersten Start auslassen;
+nach Wiederherstellung der Verbindung lässt er sich durch Neuladen der
+Integration erneut erkennen.
+
+Nach der Zonenauswahl kann jeder Kreis einen **lokalen Namen** erhalten,
+zum Beispiel „Erdgeschoss“. Die funktionale Bezeichnung bleibt daneben
+sichtbar, etwa „Zone 1 – Erdgeschoss (direkter Heizkreis)“. Individuelle Namen
+werden nur in der lokalen HA-Konfiguration gespeichert, nicht im Quellcode.
+Sie lassen sich später unter den Integrationsoptionen → **Zonen benennen**
+ändern. Die *manuelle* Zonenauswahl bleibt für Sonderfälle verfügbar und
+zeigt weiterhin alle 12 technisch möglichen Zonen.
+
+Das Modell BLWSI1116OHC/AWHP 11 TR-2 ist nicht als allgemeiner Gerätename
+fest eingebaut, weil dieselbe Integration andere IWR/GTW-08-Anlagen bedienen
+kann. Die Zuordnung und Grenzen der für dieses Modell belegten Parameter
+stehen in [IWR_EHC04_PARAMETER_RANGES.de.md](./IWR_EHC04_PARAMETER_RANGES.de.md).
+
+Die normale Home-Assistant-Entitätenkarte zeigt das Attribut `beschreibung`
+nicht dauerhaft. Diese Integration liefert deshalb die optionale Karte
+`broetje-parameter-card.js`. Sie zeigt Name, aktuellen Wert und Erklärung in
+einer Zeile; „Einstellung öffnen“ öffnet für Zahlen und Auswahlen die normale
+HA-Bedienoberfläche. Ohne diese Dashboard-Karte bleiben die Erklärungen in den
+Entitätsdetails abrufbar, aber nicht ständig sichtbar.
+
+Nach Installation von Version 0.4.18b1 und HA-Neustart unter **Einstellungen →
+Dashboards → Ressourcen** die JavaScript-Ressource
+`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.18b1` als
+**JavaScript-Modul** ergänzen. Dann eine manuelle Dashboard-Karte anlegen:
+
+```yaml
+type: custom:broetje-parameter-card
+title: Brötje – wichtigste Einstellungen
+entities:
+  - number.brotje_zone_1_zone_1_room_setpoint
+  - select.brotje_zone_1_zone_1_control_mode
+  - number.brotje_zone_2_zone_2_dhw_comfort_setpoint
+  - number.brotje_zone_2_zone_2_dhw_reduced_setpoint
+  - number.brotje_zone_2_zone_2_dhw_holiday_setpoint
+  - select.brotje_iwr_gtw_08_hybrid_dhw_mode
+  - number.brotje_zone_3_zone_3_room_setpoint
+  - select.brotje_zone_3_zone_3_control_mode
+```
+
+Die Kennungen stammen aus einem früheren HA-Snapshot und können bei manuellen
+Umbenennungen abweichen. Ohne `entities` zeigt die Karte alle geladenen
+Zahlen, Auswahlen und Sensoren mit einem `beschreibung`-Attribut. Für Werte ohne
+Beschreibung zeigt sie ausdrücklich „Keine Beschreibung hinterlegt“.
+
+## Schreibfreigabe dieses Entwicklungsstands
+
+Nur folgende IWR-Register sind als Standard-Bedienelemente freigegeben:
+
+| Funktion | Register | Prüfung |
+|---|---|---|
+| Manuelle Raumtemperatur | 664 + 512 je Zone | Nur Heiz-/Kühlzone, 5–30 °C, 0,5 °C |
+| Zonen-Betriebsart | 649 + 512 je Zone | Nur aktiver Kreis, dokumentierte Werte 0–2 |
+| Gewähltes Zeitprogramm | 688 + 512 je Zone | Nur aktiver Kreis, Programm 1–3; Schaltzeiten bleiben unverändert |
+| TWW Komfort | 665 + 512 je Zone | Nur Warmwasserzone, 40–65 °C, 0,5 °C |
+| TWW Reduziert / Ferien | 666–667 + 512 je Zone | Nur Warmwasserzone, 10–60 °C, 0,5 °C |
+| TWW ECO / Komfort | 479 | Nur bei erkanntem Hybrid-Zusatzerzeuger, Werte 0/1 |
+
+**Wichtige Einordnung:** Die Typenschilder ordnen die Anlage der
+[Brötje BLW Split 6–16 C](https://polo.broetje.de/pdf/not-7685648-08.pdf)
+zu. Deren Anleitung beziffert die Grenzen von DP070/DP080/DP337 nicht; die
+HA-Schutzbereiche 40–65 °C (Komfort) und 10–60 °C (Reduziert/Ferien) stammen
+aus der [verwandten Brötje Split-K-Anleitung](https://polo.broetje.de/pdf/7682766.pdf).
+Sie sind deshalb **nicht als Display-Grenzen der konkreten Anlage verifiziert**.
+Gleiches gilt für die 0,5-°C-Schrittweite und den manuellen Raum-Sollwert
+5–30 °C. Die Parameterkarte kennzeichnet das dauerhaft. Die Enum-Werte der
+Betriebsarten und Zeitprogrammauswahl sind in der Registerliste beschrieben.
+
+Vor jedem Schreiben werden Zonentyp und aktueller Registerwert neu gelesen.
+Der Schreibwert wird auf Grenzen, Schrittweite, Datenbreite und exakte
+Skalierung geprüft. Nach dem Schreiben muss derselbe Rohwert zurückgelesen
+werden; sonst meldet HA einen Fehler. Zwischen Änderungen liegen mindestens
+fünf Sekunden. Der Debug-Schreibdienst bleibt gesperrt. **Es wurde kein
+Schreibvorgang an der realen Heizung getestet.**
+
+Die Videos zeigen weitere am Display bedienbare Installateurparameter, unter
+anderem Heizkurve, maximale Vorlauftemperatur, Bivalenz, Hybridpreise,
+Pumpengrenzen, Sperreingänge, Legionellenschutz und Zeitprogramme. Diese sind
+derzeit nicht als HA-Schreibbefehle freigegeben: Für sie fehlen teils genaue
+HMI-Grenzen, Auswirkungen/Abhängigkeiten, eine geprüfte Bank-Zuordnung oder
+ein sicheres mehrteiliges Schreibverfahren. Lesbare Werte bleiben Sensoren.
+Zeitprogramme und Ferien-Zeitstempel sind nur lesend; leere Blöcke bleiben
+nicht verfügbar. Änderungen dieser Funktionen gehören in eine separat
+geprüfte Ausbaustufe, nicht in eine pauschale Registerfreigabe.

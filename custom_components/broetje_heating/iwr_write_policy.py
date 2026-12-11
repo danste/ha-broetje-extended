@@ -1,0 +1,77 @@
+"""Small, explicit allowlist for ordinary IWR controls.
+
+An HMI edit or a vendor R/W flag alone is not permission for a Modbus write.
+Commissioning, protection, schedule-block and backup-bank settings stay read-only.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from typing import Any
+
+_ZONE_CONTROL_TYPES = {
+    "control_mode": {1, 2, 3},
+    "room_setpoint_manual": {1, 2},
+    "time_program_selected": {1, 2, 3},
+    "dhw_comfort_setpoint": {3},
+    "dhw_reduced_setpoint": {3},
+    "dhw_holiday_setpoint": {3},
+}
+_STATIC_CONTROLS = {"dhw_eco_comfort_mode"}
+_ZONE_KEY = re.compile(r"zone([1-9][0-9]*)_(.+)")
+
+
+def permitted_zone_types(register_key: str) -> set[int] | None:
+    """Return allowed zone types, or None for a permitted static control."""
+    if register_key in _STATIC_CONTROLS:
+        return None
+    match = _ZONE_KEY.fullmatch(register_key)
+    if match:
+        return _ZONE_CONTROL_TYPES.get(match.group(2))
+    return None
+
+
+def is_permitted_control(register_key: str) -> bool:
+    """Whether the exact register belongs to the reviewed control set."""
+    return register_key in _STATIC_CONTROLS or (
+        (match := _ZONE_KEY.fullmatch(register_key)) is not None
+        and match.group(2) in _ZONE_CONTROL_TYPES
+    )
+
+
+def zone_number(register_key: str) -> int | None:
+    """Extract a zone number only from a reviewed zone-control key."""
+    match = _ZONE_KEY.fullmatch(register_key)
+    return int(match.group(1)) if match and is_permitted_control(register_key) else None
+
+
+def validate_value(register_key: str, value: float, config: dict[str, Any]) -> int:
+    """Validate a user value and return its exact, representable raw integer."""
+    if not is_permitted_control(register_key) or not config.get("writable"):
+        raise ValueError("Dieses Register ist nicht als HA-Bedienelement freigegeben")
+    if config.get("type") != "holding" or config.get("count", 1) != 1:
+        raise ValueError("Ungültiger Registertyp für ein Bedienelement")
+    if not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError("Der Sollwert muss eine endliche Zahl sein")
+    lower, upper = config.get("min"), config.get("max")
+    if lower is None or upper is None or not lower <= value <= upper:
+        raise ValueError("Sollwert außerhalb des freigegebenen Bereichs")
+    step = config.get("step", 1)
+    if step <= 0 or not math.isclose(value / step, round(value / step), abs_tol=1e-7):
+        raise ValueError("Sollwert entspricht nicht der erlaubten Schrittweite")
+    scale = config.get("scale", 1)
+    raw = round(value / scale)
+    if not math.isclose(raw * scale, value, abs_tol=1e-7):
+        raise ValueError("Sollwert ist im Register nicht exakt darstellbar")
+    dtype = config.get("data_type")
+    maximum = 254 if dtype == "uint8" else 65534 if dtype == "uint16" else None
+    if maximum is None or not 0 <= raw <= maximum:
+        raise ValueError("Sollwert überschreitet die Registerbreite")
+    if register_key.endswith("control_mode") and raw not in {0, 1, 2}:
+        raise ValueError("Unbekannte Betriebsart")
+    if register_key.endswith("time_program_selected") and raw not in {0, 1, 2}:
+        raise ValueError("Unbekanntes Zeitprogramm")
+    if register_key == "dhw_eco_comfort_mode" and raw not in {0, 1}:
+        raise ValueError("Unbekannte Warmwasser-Betriebsart")
+    return raw

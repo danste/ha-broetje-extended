@@ -1,11 +1,11 @@
 # Home-Assistant-Teststand und Vergleich
 
-Dieser Entwicklungsbranch liefert eine **schreibgeschützte Vorschau**. Beide
-Modbus-Schreibmethoden weisen Aufrufe ab, bevor eine Verbindung zum Gateway
-aufgebaut wird; der rohe Debug-Schreibdienst wird nicht registriert. Bereits
-vorhandene `number`-, `select`- und `climate`-Entitäten können sichtbar bleiben,
-ihre Schreibaktionen schlagen in diesem Build aber absichtlich fehl. Neue
-Diagnose-Entitäten sind ausschließlich Sensoren.
+Dieser Entwicklungsbranch enthält jetzt eine **eng begrenzte IWR-Schreibfreigabe**
+für alltägliche Sollwerte und Betriebsarten. Der rohe Debug-Schreibdienst wird
+weiterhin nicht registriert; die entsprechende Methode bleibt gesperrt.
+Installateur- und Schutzparameter sind nur lesend. An der realen Heizung wurde
+kein Schreibtest durchgeführt. Vor produktivem Einsatz die Änderungen und die
+[HA-Parameteransicht](HA_PARAMETER_CARD.de.md) prüfen.
 
 ## Ist ein paralleler Betrieb möglich?
 
@@ -19,20 +19,18 @@ Bei einem Gateway ohne nachgewiesene Mehrfachverbindung ist das kein
 zuverlässiger Live-Vergleich. Für diese Anlage ist der sichere Weg ein
 **Vorher-/Nachher-Vergleich mit demselben Konfigurationseintrag**.
 
-## Lokal bauen und prüfen
+## Lokal prüfen und per Git übernehmen
 
 Im Repository-Stammverzeichnis:
 
 ```text
 python -m unittest discover -s tests -v
-python tools/build_ha_package.py
+git status --short
+git log -1 --oneline
 ```
 
-Der zweite Befehl erzeugt `dist/broetje-heating-0.4.16b1.zip`. Im Archiv liegt
-genau der Pfad `custom_components/broetje_heating/`. `dist/` und die privaten
-`diagnostics/`-Dateien sind von Git ausgeschlossen; Busmitschnitte und
-Verbindungsdaten werden nicht verpackt. Vor der Installation den ausgegebenen
-SHA-256-Wert prüfen.
+Die Änderungen werden ausschließlich als Git-Commits bereitgestellt; es wird
+kein ZIP-Artefakt erzeugt. Private `diagnostics/`-Dateien gehören nicht in Git.
 
 ## Spätere Einbindung (hier noch nicht durchgeführt)
 
@@ -41,15 +39,16 @@ SHA-256-Wert prüfen.
    Entitätsbestand festhalten. Das vorhandene rein lesende Werkzeug
    `tools/inspect_ha_entities.py` kann Registry-/Recorder-Status erfassen;
    Ausgaben bleiben ausschließlich unter `diagnostics/`.
-2. Home Assistant für ein Wartungsfenster anhalten. Das ZIP ins HA-
-   Konfigurationsverzeichnis entpacken, sodass der enthaltene Ordner
-   `custom_components` den bisherigen Integrationsordner überlagert. **Keinen
+2. Home Assistant für ein Wartungsfenster anhalten. Den geprüften Git-Commit
+   auschecken und den enthaltenen Ordner `custom_components/broetje_heating/`
+   in die bestehende HA-Konfiguration übernehmen. **Keinen
    zweiten Brötje-Konfigurationseintrag anlegen.** HA neu starten. Der bestehende
    Eintrag und seine eindeutigen Entitätskennungen sollen erhalten bleiben.
 3. Im Integrationsprotokoll nach Import-/Einrichtungsfehlern sehen, dann
    repräsentative Temperatur-, Warmwasser-, Hybrid- und Zonenwerte prüfen.
    Deaktivierte kritische Sensoren einzeln aktivieren, nicht alle Zeitprogramme
-   zugleich. Schreibaktionen nicht benutzen; der Build blockiert sie zusätzlich.
+   zugleich. Schreibaktionen erst nach gesonderter Prüfung der neuen
+   Bedienelemente im Test-/Wartungsfenster ausführen; kein automatischer Live-Test.
 4. Neue oder nicht verfügbare Entitäten mit dem gesicherten Stand vergleichen.
    `Nicht verfügbar` kann Sentinel, inaktives Teilsystem oder Lesefehler bedeuten.
    Zwei private Snapshots lassen sich so vergleichen:

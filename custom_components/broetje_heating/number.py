@@ -111,6 +111,13 @@ class BroetjeNumber(BroetjeEntity, NumberEntity):
 
         return round(float(value), 2)
 
+    @property
+    def available(self) -> bool:
+        """Only offer controls whose register and active zone are present."""
+        return super().available and self.coordinator.is_control_available(
+            self._register_key
+        )
+
     async def async_set_native_value(self, value: float) -> None:
         """Set the register value."""
         await self.coordinator.async_write_register(self._register_key, value)

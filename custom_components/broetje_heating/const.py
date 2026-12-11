@@ -4,8 +4,8 @@ from typing import Final
 
 DOMAIN: Final = "broetje_heating"
 
-# Development preview: all Modbus write paths are blocked in this branch.
-# This also applies to pre-existing number/select/climate controls.
+# Raw debug writes remain disabled. Ordinary IWR writes use a separate,
+# narrowly reviewed allowlist in iwr_write_policy.py.
 READ_ONLY_BUILD: Final = True
 
 # Default values
@@ -33,11 +33,11 @@ SUBDEV_BUFFER_TANK: Final = "buffer_tank"
 SUBDEV_HYBRID: Final = "hybrid"
 
 SUB_DEVICE_LABELS: Final[dict[str, str]] = {
-    SUBDEV_BOILER: "Boiler",
-    SUBDEV_SERVICE: "Service",
+    SUBDEV_BOILER: "Anlage & Wärmepumpe",
+    SUBDEV_SERVICE: "Wartung & Diagnose",
     SUBDEV_SOLAR: "Solar",
     SUBDEV_BUFFER_TANK: "Buffer Tank",
-    SUBDEV_HYBRID: "Hybrid",
+    SUBDEV_HYBRID: "Hybridregelung",
 }
 
 # Always-present sub-devices for IWR (created unconditionally)

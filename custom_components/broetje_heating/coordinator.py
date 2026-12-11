@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from datetime import timedelta
 from typing import Any, ClassVar
 
@@ -24,15 +25,26 @@ from .const import (
     DEFAULT_UNIT_ID,
     DOMAIN,
     MANUFACTURER,
+    READ_ONLY_BUILD,
     REG_HOLDING,
     REG_INPUT,
-    READ_ONLY_BUILD,
     SUBDEV_BUFFER_TANK,
     SUBDEV_HYBRID,
     SUBDEV_SOLAR,
 )
 from .devices import CONF_DEVICE_TYPE, DEVICE_MODELS, DeviceType, get_device_config
 from .iwr_time_formats import decode_cia_time_of_day, decode_day_schedule
+from .iwr_write_policy import (
+    is_permitted_control,
+    permitted_zone_types,
+    validate_value,
+    zone_number,
+)
+from .zone_display import (
+    is_video_zone_parameter,
+    should_expose_iwr_entity,
+    zone_is_active,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -57,6 +69,8 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._unit_id = entry.data.get(CONF_UNIT_ID, DEFAULT_UNIT_ID)
         self._client: AsyncModbusTcpClient | None = None
         self._lock = asyncio.Lock()
+        self._write_lock = asyncio.Lock()
+        self._last_write_at = 0.0
 
         # Load device-specific configuration
         device_type_str = entry.data.get(CONF_DEVICE_TYPE, DeviceType.ISR.value)
@@ -82,6 +96,56 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         # Sub-devices active for this installation; populated during _async_setup
         self.active_sub_devices: set[str] = set()
+        self.startup_hidden_entities: set[str] = set()
+
+    def simplify_iwr_entities(self) -> None:
+        """Keep only relevant, readable entities in a fresh IWR setup.
+
+        A missing first-poll value is not proof of absent hardware. This only
+        changes the HA presentation for this setup, never the register map or
+        the physical system. A later reload can rediscover recovered values.
+        """
+        if self._device_type != DeviceType.IWR or self.data is None:
+            return
+        for platform in (self.sensors, self.binary_sensors, self.numbers, self.selects):
+            for key, config in list(platform.items()):
+                zone = config.get("zone_number")
+                zone_type = self.data.get(f"zone{zone}_zone_type") if zone else None
+                function = self.data.get(f"zone{zone}_function") if zone else None
+                if zone and not zone_is_active(zone_type, function):
+                    zone_type = None
+                enum_name = config.get("enum_map")
+                raw_value = self.data.get(config["register"])
+                enum_valid = enum_name is None or (
+                    raw_value is not None
+                    and int(raw_value) in self.enum_maps.get(enum_name, {})
+                )
+                enabled_by_default = self.entity_classification.get(
+                    key, (None, True)
+                )[1]
+                if not should_expose_iwr_entity(
+                    key, zone_type, raw_value, enabled_by_default,
+                    enum_valid=enum_valid,
+                ):
+                    del platform[key]
+                    self.startup_hidden_entities.add(key)
+                elif is_video_zone_parameter(key):
+                    category = self.entity_classification.get(key, (None, True))[0]
+                    self.entity_classification[key] = (category, True)
+        for key, config in list(self.climates.items()):
+            zone = config.get("zone_number")
+            zone_type = self.data.get(f"zone{zone}_zone_type") if zone else None
+            function = self.data.get(f"zone{zone}_function") if zone else None
+            if not zone_is_active(zone_type, function) or zone_type not in (1, 2) or any(
+                self.data.get(config[field]) is None
+                for field in ("setpoint_register", "control_mode_register")
+            ):
+                del self.climates[key]
+                self.startup_hidden_entities.add(key)
+        _LOGGER.info(
+            "Simplified IWR presentation: omitted %d unavailable or inapplicable entities",
+            len(self.startup_hidden_entities),
+        )
 
     def update_scan_interval(self, scan_interval: int) -> None:
         """Update the polling interval (called when options change)."""
@@ -300,7 +364,45 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             if entry and not entry.disabled:
                 needed_registers.update(climate_registers)
 
+        # A visible control must carry its live zone-type guard in every poll.
+        for key in tuple(needed_registers):
+            zone = zone_number(key)
+            if zone is not None:
+                type_key = f"zone{zone}_zone_type"
+                if type_key in self.register_map:
+                    needed_registers.add(type_key)
+
+        # Always identify configured IWR zones, even when their diagnostic
+        # type/function entities are hidden in the simplified presentation.
+        if self._device_type == DeviceType.IWR:
+            for zone in self.config_entry.data.get("zones", [1]):
+                for suffix in ("zone_type", "function"):
+                    key = f"zone{zone}_{suffix}"
+                    if key in self.register_map:
+                        needed_registers.add(key)
+            if self.data is None:
+                # One startup inventory of display parameters. After pruning,
+                # only retained entities are polled normally.
+                for key in self.sensors:
+                    if is_video_zone_parameter(key):
+                        needed_registers.add(self.sensors[key]["register"])
+
         return needed_registers
+
+    def is_control_available(self, register_key: str) -> bool:
+        """Hide a control when its value or required subsystem is unavailable."""
+        if self.data is None or self.data.get(register_key) is None:
+            return False
+        zone = zone_number(register_key)
+        if zone is not None:
+            zone_type = self.data.get(f"zone{zone}_zone_type")
+            return zone_type is not None and int(zone_type) in permitted_zone_types(
+                register_key
+            )
+        return (
+            register_key == "dhw_eco_comfort_mode"
+            and SUBDEV_HYBRID in self.active_sub_devices
+        )
 
     def _group_registers_for_batch_read(
         self, register_keys: set[str]
@@ -547,93 +649,88 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return [value & 0xFFFF]
 
     async def async_write_register(self, register_key: str, value: float) -> None:
-        """Write a value to a writable register.
-
-        Validates the writable flag and bounds, applies reverse scaling,
-        encodes to register words, writes via Modbus, and verifies with
-        a read-back.
-        """
-        if READ_ONLY_BUILD:
-            raise HomeAssistantError("This Brötje preview build is read-only")
+        """Write one reviewed IWR control with live availability and read-back checks."""
+        if self._device_type != DeviceType.IWR or not is_permitted_control(
+            register_key
+        ):
+            raise HomeAssistantError(
+                "Dieses Register ist nicht für HA-Schreiben freigegeben"
+            )
         if register_key not in self.register_map:
             raise HomeAssistantError(f"Unknown register: {register_key}")
-
         config = self.register_map[register_key]
-
-        if not config.get("writable"):
-            raise HomeAssistantError(f"Register {register_key} is not writable")
-
-        if config["type"] != REG_HOLDING:
-            raise HomeAssistantError(
-                f"Register {register_key} is not a holding register"
-            )
-
-        # Bounds validation (min/max are in user-facing scaled units)
-        min_val = config.get("min")
-        max_val = config.get("max")
-        if min_val is not None and value < min_val:
-            raise HomeAssistantError(
-                f"Value {value} below minimum {min_val} for {register_key}"
-            )
-        if max_val is not None and value > max_val:
-            raise HomeAssistantError(
-                f"Value {value} above maximum {max_val} for {register_key}"
-            )
-
-        # Reverse scaling: convert user-facing value to raw register value
-        scale = config.get("scale", 1.0)
-        raw_value = round(value / scale) if scale != 1 else int(value)
-
-        # Encode to register word(s)
-        data_type = config.get("data_type", "uint16")
-        register_words = self._encode_register_value(raw_value, data_type)
+        try:
+            raw_value = validate_value(register_key, value, config)
+        except ValueError as err:
+            raise HomeAssistantError(str(err)) from err
+        register_words = [raw_value]
         address = config["address"]
-
-        _LOGGER.debug(
-            "Writing register %s (addr=%d): value=%s, raw=%d, words=%s",
-            register_key,
-            address,
-            value,
-            raw_value,
-            register_words,
-        )
-
-        async with self._lock:
-            try:
-                await self._connect()
-
-                result = await self._client.write_registers(
-                    address=address,
-                    values=register_words,
-                    device_id=self._unit_id,
-                )
-
-                if result.isError():
-                    raise HomeAssistantError(
-                        f"Modbus write error for {register_key}: {result}"
-                    )
-
-            except ModbusException as err:
-                await self._disconnect()
+        async with self._write_lock:
+            if time.monotonic() - self._last_write_at < 5:
                 raise HomeAssistantError(
-                    f"Modbus exception writing {register_key}: {err}"
-                ) from err
-
-        # Read-back verification
-        readback = await self._read_registers(
-            address, config.get("count", 1), REG_HOLDING
-        )
-        if readback is not None:
-            readback_words = readback[: len(register_words)]
-            if readback_words != register_words:
-                _LOGGER.warning(
-                    "Read-back mismatch for %s: wrote %s, read %s",
-                    register_key,
-                    register_words,
-                    readback_words,
+                    "Bitte mindestens fünf Sekunden zwischen Änderungen warten"
                 )
+            zone = zone_number(register_key)
+            if zone is not None:
+                zone_config = self.register_map.get(f"zone{zone}_zone_type")
+                if zone_config is None:
+                    raise HomeAssistantError("Heizkreis ist nicht konfiguriert")
+                zone_words = await self._read_registers(
+                    zone_config["address"], 1, REG_HOLDING
+                )
+                allowed_types = permitted_zone_types(register_key)
+                if zone_words is None or zone_words[0] not in allowed_types:
+                    raise HomeAssistantError(
+                        "Bedienelement passt nicht zum aktiven Heizkreis"
+                    )
+                if register_key.endswith(
+                    (
+                        "dhw_comfort_setpoint",
+                        "dhw_reduced_setpoint",
+                        "dhw_holiday_setpoint",
+                    )
+                ):
+                    limit_config = self.register_map[f"zone{zone}_max_flow_setpoint"]
+                    limit_words = await self._read_registers(
+                        limit_config["address"], 1, REG_HOLDING
+                    )
+                    limit = (
+                        self._process_register_value(limit_words, limit_config)
+                        if limit_words is not None
+                        else None
+                    )
+                    if limit is None or value > limit:
+                        raise HomeAssistantError(
+                            "Sollwert überschreitet die aktuelle Warmwasser-Obergrenze"
+                        )
+            elif SUBDEV_HYBRID not in self.active_sub_devices:
+                raise HomeAssistantError("Hybrid-Baugruppe ist nicht aktiv")
 
-        await self.async_request_refresh()
+            current = await self._read_registers(address, 1, REG_HOLDING)
+            if current is None or self._process_register_value(current, config) is None:
+                raise HomeAssistantError("Parameter ist aktuell nicht lesbar")
+            async with self._lock:
+                try:
+                    await self._connect()
+                    result = await self._client.write_registers(
+                        address=address, values=register_words, device_id=self._unit_id
+                    )
+                    if result.isError():
+                        raise HomeAssistantError(
+                            f"Modbus-Fehler beim Schreiben: {result}"
+                        )
+                except ModbusException as err:
+                    await self._disconnect()
+                    raise HomeAssistantError(
+                        f"Modbus exception writing {register_key}: {err}"
+                    ) from err
+            self._last_write_at = time.monotonic()
+            readback = await self._read_registers(address, 1, REG_HOLDING)
+            if readback is None or readback[0] != raw_value:
+                raise HomeAssistantError(
+                    "Schreibwert konnte nicht bestätigt werden; Einstellung am Gerät prüfen"
+                )
+            await self.async_request_refresh()
 
     async def async_debug_read_registers(
         self, address: int, count: int, register_type: str

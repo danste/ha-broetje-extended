@@ -105,6 +105,13 @@ class BroetjeClimate(BroetjeEntity, ClimateEntity):
         return round(float(value), 1)
 
     @property
+    def available(self) -> bool:
+        """Do not present a room thermostat for a DHW-only zone."""
+        return super().available and self.coordinator.is_control_available(
+            self._setpoint_register
+        )
+
+    @property
     def hvac_mode(self) -> HVACMode:
         """Return current HVAC mode based on zone control mode register."""
         if self.coordinator.data is None:

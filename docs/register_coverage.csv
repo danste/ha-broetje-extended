@@ -226,7 +226,7 @@ zone1_room_setpoint_manual,664,1,holding,Zones - Parameters,Zone 1 room setpoint
 zone1_dhw_comfort_setpoint,665,1,holding,Zones - Parameters,Zone 1 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone1_dhw_reduced_setpoint,666,1,holding,Zones - Parameters,Zone 1 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone1_dhw_holiday_setpoint,667,1,holding,Zones - Parameters,Zone 1 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone1_dhw_antilegionella_setpoint,668,1,holding,Zones - Parameters,Zone 1 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone1_dhw_antilegionella_setpoint,668,1,holding,Zones - Parameters,Zone 1 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone1_swimming_pool_setpoint,669,1,holding,Zones - Parameters,Zone 1 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone1_process_heat_setpoint,670,1,holding,Zones - Parameters,Zone 1 process heat setpoint,R/W,R,sensors,no,unverified
 zone1_heating_control_strategy,671,1,holding,Zones - Parameters,Zone 1 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -244,9 +244,9 @@ zone1_dhw_calorifier_raise,682,1,holding,Zones - Parameters,Zone 1 DHW calorifie
 zone1_process_heat_hysteresis,683,1,holding,Zones - Parameters,Zone 1 process heat hysteresis,R/W,R,sensors,no,unverified
 zone1_process_heat_offset,684,1,holding,Zones - Parameters,Zone 1 process heat offset,R/W,R,sensors,no,unverified
 zone1_process_heat_calorifier_raise,685,1,holding,Zones - Parameters,Zone 1 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone1_dhw_calorifier_hysteresis,686,1,holding,Zones - Parameters,Zone 1 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone1_dhw_calorifier_hysteresis,686,1,holding,Zones - Parameters,Zone 1 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone1_pump_post_run,687,1,holding,Zones - Parameters,Zone 1 pump post-run,R/W,R,sensors,no,unverified
-zone1_time_program_selected,688,1,holding,Zones - Parameters,Zone 1 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone1_time_program_selected,688,1,holding,Zones - Parameters,Zone 1 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone1_program1_day1,689,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone1_program1_day2,699,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone1_program1_day3,709,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -284,7 +284,7 @@ zone1_flow_setpoint,1101,1,holding,Zones - Measurements,Zone 1 flow setpoint,R,R
 zone1_room_setpoint,1102,1,holding,Zones - Measurements,Zone 1 room setpoint,R,R,sensors,no,unverified
 zone1_outside_temp,1103,1,holding,Zones - Measurements,Zone 1 outdoor temperature,R,R,sensors,no,unverified
 zone1_room_temp,1104,1,holding,Zones - Measurements,Zone 1 room temperature,R,R,sensors,no,unverified
-zone1_room_temp_measured,1105,1,holding,Zones - Measurements,Zone 1 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone1_room_temp_measured,1105,1,holding,Zones - Measurements,Zone 1 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone1_heat_demand,1106,1,holding,Zones - Measurements,Zone 1 heat demand,R,R,binary_sensors,no,unverified
 zone1_activity,1107,1,holding,Zones - Measurements,Zone 1 activity (0=Off; 1=Eco; 2=Comfort; 3=Anti-legionella),R,R,sensors,no,unverified
 zone1_operating_mode,1108,1,holding,Zones - Measurements,Zone 1 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
@@ -323,7 +323,7 @@ zone2_room_setpoint_manual,1176,1,holding,Zones - Parameters,Zone 2 room setpoin
 zone2_dhw_comfort_setpoint,1177,1,holding,Zones - Parameters,Zone 2 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone2_dhw_reduced_setpoint,1178,1,holding,Zones - Parameters,Zone 2 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone2_dhw_holiday_setpoint,1179,1,holding,Zones - Parameters,Zone 2 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone2_dhw_antilegionella_setpoint,1180,1,holding,Zones - Parameters,Zone 2 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone2_dhw_antilegionella_setpoint,1180,1,holding,Zones - Parameters,Zone 2 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone2_swimming_pool_setpoint,1181,1,holding,Zones - Parameters,Zone 2 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone2_process_heat_setpoint,1182,1,holding,Zones - Parameters,Zone 2 process heat setpoint,R/W,R,sensors,no,unverified
 zone2_heating_control_strategy,1183,1,holding,Zones - Parameters,Zone 2 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -341,9 +341,9 @@ zone2_dhw_calorifier_raise,1194,1,holding,Zones - Parameters,Zone 2 DHW calorifi
 zone2_process_heat_hysteresis,1195,1,holding,Zones - Parameters,Zone 2 process heat hysteresis,R/W,R,sensors,no,unverified
 zone2_process_heat_offset,1196,1,holding,Zones - Parameters,Zone 2 process heat offset,R/W,R,sensors,no,unverified
 zone2_process_heat_calorifier_raise,1197,1,holding,Zones - Parameters,Zone 2 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone2_dhw_calorifier_hysteresis,1198,1,holding,Zones - Parameters,Zone 2 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone2_dhw_calorifier_hysteresis,1198,1,holding,Zones - Parameters,Zone 2 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone2_pump_post_run,1199,1,holding,Zones - Parameters,Zone 2 pump post-run,R/W,R,sensors,no,unverified
-zone2_time_program_selected,1200,1,holding,Zones - Parameters,Zone 2 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone2_time_program_selected,1200,1,holding,Zones - Parameters,Zone 2 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone2_program1_day1,1201,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone2_program1_day2,1211,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone2_program1_day3,1221,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -381,7 +381,7 @@ zone2_flow_setpoint,1613,1,holding,Zones - Measurements,Zone 2 flow setpoint,R,R
 zone2_room_setpoint,1614,1,holding,Zones - Measurements,Zone 2 room setpoint,R,R,sensors,no,unverified
 zone2_outside_temp,1615,1,holding,Zones - Measurements,Zone 2 outdoor temperature,R,R,sensors,no,unverified
 zone2_room_temp,1616,1,holding,Zones - Measurements,Zone 2 room temperature,R,R,sensors,no,unverified
-zone2_room_temp_measured,1617,1,holding,Zones - Measurements,Zone 2 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone2_room_temp_measured,1617,1,holding,Zones - Measurements,Zone 2 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone2_heat_demand,1618,1,holding,Zones - Measurements,Zone 2 heat demand,R,R,binary_sensors,no,unverified
 zone2_activity,1619,1,holding,Zones - Measurements,Zone 2 activity (0=Off; 1=Eco; 2=Comfort; 3=Anti-legionella),R,R,sensors,no,unverified
 zone2_operating_mode,1620,1,holding,Zones - Measurements,Zone 2 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
@@ -420,7 +420,7 @@ zone3_room_setpoint_manual,1688,1,holding,Zones - Parameters,Zone 3 room setpoin
 zone3_dhw_comfort_setpoint,1689,1,holding,Zones - Parameters,Zone 3 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone3_dhw_reduced_setpoint,1690,1,holding,Zones - Parameters,Zone 3 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone3_dhw_holiday_setpoint,1691,1,holding,Zones - Parameters,Zone 3 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone3_dhw_antilegionella_setpoint,1692,1,holding,Zones - Parameters,Zone 3 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone3_dhw_antilegionella_setpoint,1692,1,holding,Zones - Parameters,Zone 3 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone3_swimming_pool_setpoint,1693,1,holding,Zones - Parameters,Zone 3 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone3_process_heat_setpoint,1694,1,holding,Zones - Parameters,Zone 3 process heat setpoint,R/W,R,sensors,no,unverified
 zone3_heating_control_strategy,1695,1,holding,Zones - Parameters,Zone 3 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -438,9 +438,9 @@ zone3_dhw_calorifier_raise,1706,1,holding,Zones - Parameters,Zone 3 DHW calorifi
 zone3_process_heat_hysteresis,1707,1,holding,Zones - Parameters,Zone 3 process heat hysteresis,R/W,R,sensors,no,unverified
 zone3_process_heat_offset,1708,1,holding,Zones - Parameters,Zone 3 process heat offset,R/W,R,sensors,no,unverified
 zone3_process_heat_calorifier_raise,1709,1,holding,Zones - Parameters,Zone 3 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone3_dhw_calorifier_hysteresis,1710,1,holding,Zones - Parameters,Zone 3 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone3_dhw_calorifier_hysteresis,1710,1,holding,Zones - Parameters,Zone 3 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone3_pump_post_run,1711,1,holding,Zones - Parameters,Zone 3 pump post-run,R/W,R,sensors,no,unverified
-zone3_time_program_selected,1712,1,holding,Zones - Parameters,Zone 3 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone3_time_program_selected,1712,1,holding,Zones - Parameters,Zone 3 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone3_program1_day1,1713,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone3_program1_day2,1723,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone3_program1_day3,1733,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -478,7 +478,7 @@ zone3_flow_setpoint,2125,1,holding,Zones - Measurements,Zone 3 flow setpoint,R,R
 zone3_room_setpoint,2126,1,holding,Zones - Measurements,Zone 3 room setpoint,R,R,sensors,no,unverified
 zone3_outside_temp,2127,1,holding,Zones - Measurements,Zone 3 outdoor temperature,R,R,sensors,no,unverified
 zone3_room_temp,2128,1,holding,Zones - Measurements,Zone 3 room temperature,R,R,sensors,no,unverified
-zone3_room_temp_measured,2129,1,holding,Zones - Measurements,Zone 3 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone3_room_temp_measured,2129,1,holding,Zones - Measurements,Zone 3 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone3_heat_demand,2130,1,holding,Zones - Measurements,Zone 3 heat demand,R,R,binary_sensors,no,unverified
 zone3_activity,2131,1,holding,Zones - Measurements,Zone 3 activity (0=Off; 1=Eco; 2=Comfort; 3=Anti-legionella),R,R,sensors,no,unverified
 zone3_operating_mode,2132,1,holding,Zones - Measurements,Zone 3 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
@@ -517,7 +517,7 @@ zone4_room_setpoint_manual,2200,1,holding,Zones - Parameters,Zone 4 room setpoin
 zone4_dhw_comfort_setpoint,2201,1,holding,Zones - Parameters,Zone 4 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone4_dhw_reduced_setpoint,2202,1,holding,Zones - Parameters,Zone 4 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone4_dhw_holiday_setpoint,2203,1,holding,Zones - Parameters,Zone 4 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone4_dhw_antilegionella_setpoint,2204,1,holding,Zones - Parameters,Zone 4 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone4_dhw_antilegionella_setpoint,2204,1,holding,Zones - Parameters,Zone 4 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone4_swimming_pool_setpoint,2205,1,holding,Zones - Parameters,Zone 4 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone4_process_heat_setpoint,2206,1,holding,Zones - Parameters,Zone 4 process heat setpoint,R/W,R,sensors,no,unverified
 zone4_heating_control_strategy,2207,1,holding,Zones - Parameters,Zone 4 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -535,9 +535,9 @@ zone4_dhw_calorifier_raise,2218,1,holding,Zones - Parameters,Zone 4 DHW calorifi
 zone4_process_heat_hysteresis,2219,1,holding,Zones - Parameters,Zone 4 process heat hysteresis,R/W,R,sensors,no,unverified
 zone4_process_heat_offset,2220,1,holding,Zones - Parameters,Zone 4 process heat offset,R/W,R,sensors,no,unverified
 zone4_process_heat_calorifier_raise,2221,1,holding,Zones - Parameters,Zone 4 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone4_dhw_calorifier_hysteresis,2222,1,holding,Zones - Parameters,Zone 4 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone4_dhw_calorifier_hysteresis,2222,1,holding,Zones - Parameters,Zone 4 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone4_pump_post_run,2223,1,holding,Zones - Parameters,Zone 4 pump post-run,R/W,R,sensors,no,unverified
-zone4_time_program_selected,2224,1,holding,Zones - Parameters,Zone 4 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone4_time_program_selected,2224,1,holding,Zones - Parameters,Zone 4 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone4_program1_day1,2225,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone4_program1_day2,2235,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone4_program1_day3,2245,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -575,7 +575,7 @@ zone4_flow_setpoint,2637,1,holding,Zones - Measurements,Zone 4 flow setpoint,R,R
 zone4_room_setpoint,2638,1,holding,Zones - Measurements,Zone 4 room setpoint,R,R,sensors,no,unverified
 zone4_outside_temp,2639,1,holding,Zones - Measurements,Zone 4 outdoor temperature,R,R,sensors,no,unverified
 zone4_room_temp,2640,1,holding,Zones - Measurements,Zone 4 room temperature,R,R,sensors,no,unverified
-zone4_room_temp_measured,2641,1,holding,Zones - Measurements,Zone 4 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone4_room_temp_measured,2641,1,holding,Zones - Measurements,Zone 4 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone4_heat_demand,2642,1,holding,Zones - Measurements,Zone 4 heat demand,R,R,binary_sensors,no,unverified
 zone4_activity,2643,1,holding,Zones - Measurements,Zone 4 activity (0=Off; 1=Eco; 2=Comfort; 3=Anti-legionella),R,R,sensors,no,unverified
 zone4_operating_mode,2644,1,holding,Zones - Measurements,Zone 4 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
@@ -614,7 +614,7 @@ zone5_room_setpoint_manual,2712,1,holding,Zones - Parameters,Zone 5 room setpoin
 zone5_dhw_comfort_setpoint,2713,1,holding,Zones - Parameters,Zone 5 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone5_dhw_reduced_setpoint,2714,1,holding,Zones - Parameters,Zone 5 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone5_dhw_holiday_setpoint,2715,1,holding,Zones - Parameters,Zone 5 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone5_dhw_antilegionella_setpoint,2716,1,holding,Zones - Parameters,Zone 5 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone5_dhw_antilegionella_setpoint,2716,1,holding,Zones - Parameters,Zone 5 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone5_swimming_pool_setpoint,2717,1,holding,Zones - Parameters,Zone 5 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone5_process_heat_setpoint,2718,1,holding,Zones - Parameters,Zone 5 process heat setpoint,R/W,R,sensors,no,unverified
 zone5_heating_control_strategy,2719,1,holding,Zones - Parameters,Zone 5 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -632,9 +632,9 @@ zone5_dhw_calorifier_raise,2730,1,holding,Zones - Parameters,Zone 5 DHW calorifi
 zone5_process_heat_hysteresis,2731,1,holding,Zones - Parameters,Zone 5 process heat hysteresis,R/W,R,sensors,no,unverified
 zone5_process_heat_offset,2732,1,holding,Zones - Parameters,Zone 5 process heat offset,R/W,R,sensors,no,unverified
 zone5_process_heat_calorifier_raise,2733,1,holding,Zones - Parameters,Zone 5 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone5_dhw_calorifier_hysteresis,2734,1,holding,Zones - Parameters,Zone 5 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone5_dhw_calorifier_hysteresis,2734,1,holding,Zones - Parameters,Zone 5 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone5_pump_post_run,2735,1,holding,Zones - Parameters,Zone 5 pump post-run,R/W,R,sensors,no,unverified
-zone5_time_program_selected,2736,1,holding,Zones - Parameters,Zone 5 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone5_time_program_selected,2736,1,holding,Zones - Parameters,Zone 5 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone5_program1_day1,2737,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone5_program1_day2,2747,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone5_program1_day3,2757,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -672,7 +672,7 @@ zone5_flow_setpoint,3149,1,holding,Zones - Measurements,Zone 5 flow setpoint,R,R
 zone5_room_setpoint,3150,1,holding,Zones - Measurements,Zone 5 room setpoint,R,R,sensors,no,unverified
 zone5_outside_temp,3151,1,holding,Zones - Measurements,Zone 5 outdoor temperature,R,R,sensors,no,unverified
 zone5_room_temp,3152,1,holding,Zones - Measurements,Zone 5 room temperature,R,R,sensors,no,unverified
-zone5_room_temp_measured,3153,1,holding,Zones - Measurements,Zone 5 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone5_room_temp_measured,3153,1,holding,Zones - Measurements,Zone 5 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone5_heat_demand,3154,1,holding,Zones - Measurements,Zone 5 heat demand,R,R,binary_sensors,no,unverified
 zone5_activity,3155,1,holding,Zones - Measurements,Zone 5 activity (0=Off; 1=Eco; 2=Comfort; 3=Anti-legionella),R,R,sensors,no,unverified
 zone5_operating_mode,3156,1,holding,Zones - Measurements,Zone 5 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
@@ -711,7 +711,7 @@ zone6_room_setpoint_manual,3224,1,holding,Zones - Parameters,Zone 6 room setpoin
 zone6_dhw_comfort_setpoint,3225,1,holding,Zones - Parameters,Zone 6 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone6_dhw_reduced_setpoint,3226,1,holding,Zones - Parameters,Zone 6 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone6_dhw_holiday_setpoint,3227,1,holding,Zones - Parameters,Zone 6 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone6_dhw_antilegionella_setpoint,3228,1,holding,Zones - Parameters,Zone 6 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone6_dhw_antilegionella_setpoint,3228,1,holding,Zones - Parameters,Zone 6 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone6_swimming_pool_setpoint,3229,1,holding,Zones - Parameters,Zone 6 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone6_process_heat_setpoint,3230,1,holding,Zones - Parameters,Zone 6 process heat setpoint,R/W,R,sensors,no,unverified
 zone6_heating_control_strategy,3231,1,holding,Zones - Parameters,Zone 6 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -729,9 +729,9 @@ zone6_dhw_calorifier_raise,3242,1,holding,Zones - Parameters,Zone 6 DHW calorifi
 zone6_process_heat_hysteresis,3243,1,holding,Zones - Parameters,Zone 6 process heat hysteresis,R/W,R,sensors,no,unverified
 zone6_process_heat_offset,3244,1,holding,Zones - Parameters,Zone 6 process heat offset,R/W,R,sensors,no,unverified
 zone6_process_heat_calorifier_raise,3245,1,holding,Zones - Parameters,Zone 6 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone6_dhw_calorifier_hysteresis,3246,1,holding,Zones - Parameters,Zone 6 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone6_dhw_calorifier_hysteresis,3246,1,holding,Zones - Parameters,Zone 6 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone6_pump_post_run,3247,1,holding,Zones - Parameters,Zone 6 pump post-run,R/W,R,sensors,no,unverified
-zone6_time_program_selected,3248,1,holding,Zones - Parameters,Zone 6 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone6_time_program_selected,3248,1,holding,Zones - Parameters,Zone 6 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone6_program1_day1,3249,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone6_program1_day2,3259,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone6_program1_day3,3269,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -769,7 +769,7 @@ zone6_flow_setpoint,3661,1,holding,Zones - Measurements,Zone 6 flow setpoint,R,R
 zone6_room_setpoint,3662,1,holding,Zones - Measurements,Zone 6 room setpoint,R,R,sensors,no,unverified
 zone6_outside_temp,3663,1,holding,Zones - Measurements,Zone 6 outdoor temperature,R,R,sensors,no,unverified
 zone6_room_temp,3664,1,holding,Zones - Measurements,Zone 6 room temperature,R,R,sensors,no,unverified
-zone6_room_temp_measured,3665,1,holding,Zones - Measurements,Zone 6 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone6_room_temp_measured,3665,1,holding,Zones - Measurements,Zone 6 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone6_heat_demand,3666,1,holding,Zones - Measurements,Zone 6 heat demand,R,R,binary_sensors,no,unverified
 zone6_activity,3667,1,holding,Zones - Measurements,Zone 6 activity (0=Off; 1=Eco; 2=Comfort; 3=Anti-legionella),R,R,sensors,no,unverified
 zone6_operating_mode,3668,1,holding,Zones - Measurements,Zone 6 operating mode (0=Scheduling; 1=Manual; 2=Off; 3=Temporary),R,R,sensors,no,unverified
@@ -808,7 +808,7 @@ zone7_room_setpoint_manual,3736,1,holding,Zones - Parameters,Zone 7 room setpoin
 zone7_dhw_comfort_setpoint,3737,1,holding,Zones - Parameters,Zone 7 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone7_dhw_reduced_setpoint,3738,1,holding,Zones - Parameters,Zone 7 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone7_dhw_holiday_setpoint,3739,1,holding,Zones - Parameters,Zone 7 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone7_dhw_antilegionella_setpoint,3740,1,holding,Zones - Parameters,Zone 7 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone7_dhw_antilegionella_setpoint,3740,1,holding,Zones - Parameters,Zone 7 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone7_swimming_pool_setpoint,3741,1,holding,Zones - Parameters,Zone 7 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone7_process_heat_setpoint,3742,1,holding,Zones - Parameters,Zone 7 process heat setpoint,R/W,R,sensors,no,unverified
 zone7_heating_control_strategy,3743,1,holding,Zones - Parameters,Zone 7 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -826,9 +826,9 @@ zone7_dhw_calorifier_raise,3754,1,holding,Zones - Parameters,Zone 7 DHW calorifi
 zone7_process_heat_hysteresis,3755,1,holding,Zones - Parameters,Zone 7 process heat hysteresis,R/W,R,sensors,no,unverified
 zone7_process_heat_offset,3756,1,holding,Zones - Parameters,Zone 7 process heat offset,R/W,R,sensors,no,unverified
 zone7_process_heat_calorifier_raise,3757,1,holding,Zones - Parameters,Zone 7 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone7_dhw_calorifier_hysteresis,3758,1,holding,Zones - Parameters,Zone 7 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone7_dhw_calorifier_hysteresis,3758,1,holding,Zones - Parameters,Zone 7 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone7_pump_post_run,3759,1,holding,Zones - Parameters,Zone 7 pump post-run,R/W,R,sensors,no,unverified
-zone7_time_program_selected,3760,1,holding,Zones - Parameters,Zone 7 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone7_time_program_selected,3760,1,holding,Zones - Parameters,Zone 7 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone7_program1_day1,3761,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone7_program1_day2,3771,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone7_program1_day3,3781,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -866,7 +866,7 @@ zone7_flow_setpoint,4173,1,holding,Zones - Measurements,Zone 7 flow setpoint,R,R
 zone7_room_setpoint,4174,1,holding,Zones - Measurements,Zone 7 room setpoint,R,R,sensors,no,unverified
 zone7_outside_temp,4175,1,holding,Zones - Measurements,Zone 7 outdoor temperature,R,R,sensors,no,unverified
 zone7_room_temp,4176,1,holding,Zones - Measurements,Zone 7 room temperature,R,R,sensors,no,unverified
-zone7_room_temp_measured,4177,1,holding,Zones - Measurements,Zone 7 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone7_room_temp_measured,4177,1,holding,Zones - Measurements,Zone 7 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone7_heat_demand,4178,1,holding,Zones - Measurements,Zone 7 heat demand,R,R,binary_sensors,no,unverified
 zone7_heating_mode,4181,1,holding,Zones - Measurements,Zone 7 heating mode (0=Standby; 1=Heating; 2=Cooling),R,R,climates+sensors,no,unverified
 zone7_mixing_valve_opening,4184,1,holding,Zones - Measurements,Zone 7 mixing valve opening,R,R,binary_sensors,no,unverified
@@ -901,7 +901,7 @@ zone8_room_setpoint_manual,4248,1,holding,Zones - Parameters,Zone 8 room setpoin
 zone8_dhw_comfort_setpoint,4249,1,holding,Zones - Parameters,Zone 8 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone8_dhw_reduced_setpoint,4250,1,holding,Zones - Parameters,Zone 8 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone8_dhw_holiday_setpoint,4251,1,holding,Zones - Parameters,Zone 8 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone8_dhw_antilegionella_setpoint,4252,1,holding,Zones - Parameters,Zone 8 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone8_dhw_antilegionella_setpoint,4252,1,holding,Zones - Parameters,Zone 8 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone8_swimming_pool_setpoint,4253,1,holding,Zones - Parameters,Zone 8 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone8_process_heat_setpoint,4254,1,holding,Zones - Parameters,Zone 8 process heat setpoint,R/W,R,sensors,no,unverified
 zone8_heating_control_strategy,4255,1,holding,Zones - Parameters,Zone 8 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -919,9 +919,9 @@ zone8_dhw_calorifier_raise,4266,1,holding,Zones - Parameters,Zone 8 DHW calorifi
 zone8_process_heat_hysteresis,4267,1,holding,Zones - Parameters,Zone 8 process heat hysteresis,R/W,R,sensors,no,unverified
 zone8_process_heat_offset,4268,1,holding,Zones - Parameters,Zone 8 process heat offset,R/W,R,sensors,no,unverified
 zone8_process_heat_calorifier_raise,4269,1,holding,Zones - Parameters,Zone 8 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone8_dhw_calorifier_hysteresis,4270,1,holding,Zones - Parameters,Zone 8 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone8_dhw_calorifier_hysteresis,4270,1,holding,Zones - Parameters,Zone 8 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone8_pump_post_run,4271,1,holding,Zones - Parameters,Zone 8 pump post-run,R/W,R,sensors,no,unverified
-zone8_time_program_selected,4272,1,holding,Zones - Parameters,Zone 8 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone8_time_program_selected,4272,1,holding,Zones - Parameters,Zone 8 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone8_program1_day1,4273,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone8_program1_day2,4283,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone8_program1_day3,4293,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -959,7 +959,7 @@ zone8_flow_setpoint,4685,1,holding,Zones - Measurements,Zone 8 flow setpoint,R,R
 zone8_room_setpoint,4686,1,holding,Zones - Measurements,Zone 8 room setpoint,R,R,sensors,no,unverified
 zone8_outside_temp,4687,1,holding,Zones - Measurements,Zone 8 outdoor temperature,R,R,sensors,no,unverified
 zone8_room_temp,4688,1,holding,Zones - Measurements,Zone 8 room temperature,R,R,sensors,no,unverified
-zone8_room_temp_measured,4689,1,holding,Zones - Measurements,Zone 8 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone8_room_temp_measured,4689,1,holding,Zones - Measurements,Zone 8 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone8_heat_demand,4690,1,holding,Zones - Measurements,Zone 8 heat demand,R,R,binary_sensors,no,unverified
 zone8_heating_mode,4693,1,holding,Zones - Measurements,Zone 8 heating mode (0=Standby; 1=Heating; 2=Cooling),R,R,climates+sensors,no,unverified
 zone8_mixing_valve_opening,4696,1,holding,Zones - Measurements,Zone 8 mixing valve opening,R,R,binary_sensors,no,unverified
@@ -993,7 +993,7 @@ zone9_room_setpoint_manual,4760,1,holding,Zones - Parameters,Zone 9 room setpoin
 zone9_dhw_comfort_setpoint,4761,1,holding,Zones - Parameters,Zone 9 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone9_dhw_reduced_setpoint,4762,1,holding,Zones - Parameters,Zone 9 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone9_dhw_holiday_setpoint,4763,1,holding,Zones - Parameters,Zone 9 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone9_dhw_antilegionella_setpoint,4764,1,holding,Zones - Parameters,Zone 9 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone9_dhw_antilegionella_setpoint,4764,1,holding,Zones - Parameters,Zone 9 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone9_swimming_pool_setpoint,4765,1,holding,Zones - Parameters,Zone 9 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone9_process_heat_setpoint,4766,1,holding,Zones - Parameters,Zone 9 process heat setpoint,R/W,R,sensors,no,unverified
 zone9_heating_control_strategy,4767,1,holding,Zones - Parameters,Zone 9 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -1012,9 +1012,9 @@ zone9_dhw_calorifier_raise,4778,1,holding,Zones - Parameters,Zone 9 DHW calorifi
 zone9_process_heat_hysteresis,4779,1,holding,Zones - Parameters,Zone 9 process heat hysteresis,R/W,R,sensors,no,unverified
 zone9_process_heat_offset,4780,1,holding,Zones - Parameters,Zone 9 process heat offset,R/W,R,sensors,no,unverified
 zone9_process_heat_calorifier_raise,4781,1,holding,Zones - Parameters,Zone 9 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone9_dhw_calorifier_hysteresis,4782,1,holding,Zones - Parameters,Zone 9 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone9_dhw_calorifier_hysteresis,4782,1,holding,Zones - Parameters,Zone 9 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone9_pump_post_run,4783,1,holding,Zones - Parameters,Zone 9 pump post-run,R/W,R,sensors,no,unverified
-zone9_time_program_selected,4784,1,holding,Zones - Parameters,Zone 9 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone9_time_program_selected,4784,1,holding,Zones - Parameters,Zone 9 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone9_program1_day1,4785,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone9_program1_day2,4795,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone9_program1_day3,4805,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -1056,7 +1056,7 @@ zone9_flow_setpoint,5197,1,holding,Zones - Measurements,Zone 9 flow setpoint,R,R
 zone9_room_setpoint,5198,1,holding,Zones - Measurements,Zone 9 room setpoint,R,R,sensors,no,unverified
 zone9_outside_temp,5199,1,holding,Zones - Measurements,Zone 9 outdoor temperature,R,R,sensors,no,unverified
 zone9_room_temp,5200,1,holding,Zones - Measurements,Zone 9 room temperature,R,R,sensors,no,unverified
-zone9_room_temp_measured,5201,1,holding,Zones - Measurements,Zone 9 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone9_room_temp_measured,5201,1,holding,Zones - Measurements,Zone 9 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone9_heat_demand,5202,1,holding,Zones - Measurements,Zone 9 heat demand,R,R,binary_sensors,no,unverified
 zone9_heating_mode,5205,1,holding,Zones - Measurements,Zone 9 heating mode (0=Standby; 1=Heating; 2=Cooling),R,R,climates+sensors,no,unverified
 zone9_mixing_valve_opening,5208,1,holding,Zones - Measurements,Zone 9 mixing valve opening,R,R,binary_sensors,no,unverified
@@ -1091,7 +1091,7 @@ zone10_room_setpoint_manual,5272,1,holding,Zones - Parameters,Zone 10 room setpo
 zone10_dhw_comfort_setpoint,5273,1,holding,Zones - Parameters,Zone 10 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone10_dhw_reduced_setpoint,5274,1,holding,Zones - Parameters,Zone 10 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone10_dhw_holiday_setpoint,5275,1,holding,Zones - Parameters,Zone 10 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone10_dhw_antilegionella_setpoint,5276,1,holding,Zones - Parameters,Zone 10 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone10_dhw_antilegionella_setpoint,5276,1,holding,Zones - Parameters,Zone 10 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone10_swimming_pool_setpoint,5277,1,holding,Zones - Parameters,Zone 10 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone10_process_heat_setpoint,5278,1,holding,Zones - Parameters,Zone 10 process heat setpoint,R/W,R,sensors,no,unverified
 zone10_heating_control_strategy,5279,1,holding,Zones - Parameters,Zone 10 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -1109,9 +1109,9 @@ zone10_dhw_calorifier_raise,5290,1,holding,Zones - Parameters,Zone 10 DHW calori
 zone10_process_heat_hysteresis,5291,1,holding,Zones - Parameters,Zone 10 process heat hysteresis,R/W,R,sensors,no,unverified
 zone10_process_heat_offset,5292,1,holding,Zones - Parameters,Zone 10 process heat offset,R/W,R,sensors,no,unverified
 zone10_process_heat_calorifier_raise,5293,1,holding,Zones - Parameters,Zone 10 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone10_dhw_calorifier_hysteresis,5294,1,holding,Zones - Parameters,Zone 10 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone10_dhw_calorifier_hysteresis,5294,1,holding,Zones - Parameters,Zone 10 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone10_pump_post_run,5295,1,holding,Zones - Parameters,Zone 10 pump post-run,R/W,R,sensors,no,unverified
-zone10_time_program_selected,5296,1,holding,Zones - Parameters,Zone 10 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone10_time_program_selected,5296,1,holding,Zones - Parameters,Zone 10 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone10_program1_day1,5297,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone10_program1_day2,5307,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone10_program1_day3,5317,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -1153,7 +1153,7 @@ zone10_flow_setpoint,5709,1,holding,Zones - Measurements,Zone 10 flow setpoint,R
 zone10_room_setpoint,5710,1,holding,Zones - Measurements,Zone 10 room setpoint,R,R,sensors,no,unverified
 zone10_outside_temp,5711,1,holding,Zones - Measurements,Zone 10 outdoor temperature,R,R,sensors,no,unverified
 zone10_room_temp,5712,1,holding,Zones - Measurements,Zone 10 room temperature,R,R,sensors,no,unverified
-zone10_room_temp_measured,5713,1,holding,Zones - Measurements,Zone 10 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone10_room_temp_measured,5713,1,holding,Zones - Measurements,Zone 10 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone10_heat_demand,5714,1,holding,Zones - Measurements,Zone 10 heat demand,R,R,binary_sensors,no,unverified
 zone10_heating_mode,5717,1,holding,Zones - Measurements,Zone 10 heating mode (0=Standby; 1=Heating; 2=Cooling),R,R,climates+sensors,no,unverified
 zone10_mixing_valve_opening,5720,1,holding,Zones - Measurements,Zone 10 mixing valve opening,R,R,binary_sensors,no,unverified
@@ -1188,7 +1188,7 @@ zone11_room_setpoint_manual,5784,1,holding,Zones - Parameters,Zone 11 room setpo
 zone11_dhw_comfort_setpoint,5785,1,holding,Zones - Parameters,Zone 11 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone11_dhw_reduced_setpoint,5786,1,holding,Zones - Parameters,Zone 11 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone11_dhw_holiday_setpoint,5787,1,holding,Zones - Parameters,Zone 11 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone11_dhw_antilegionella_setpoint,5788,1,holding,Zones - Parameters,Zone 11 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone11_dhw_antilegionella_setpoint,5788,1,holding,Zones - Parameters,Zone 11 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone11_swimming_pool_setpoint,5789,1,holding,Zones - Parameters,Zone 11 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone11_process_heat_setpoint,5790,1,holding,Zones - Parameters,Zone 11 process heat setpoint,R/W,R,sensors,no,unverified
 zone11_heating_control_strategy,5791,1,holding,Zones - Parameters,Zone 11 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -1206,9 +1206,9 @@ zone11_dhw_calorifier_raise,5802,1,holding,Zones - Parameters,Zone 11 DHW calori
 zone11_process_heat_hysteresis,5803,1,holding,Zones - Parameters,Zone 11 process heat hysteresis,R/W,R,sensors,no,unverified
 zone11_process_heat_offset,5804,1,holding,Zones - Parameters,Zone 11 process heat offset,R/W,R,sensors,no,unverified
 zone11_process_heat_calorifier_raise,5805,1,holding,Zones - Parameters,Zone 11 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone11_dhw_calorifier_hysteresis,5806,1,holding,Zones - Parameters,Zone 11 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone11_dhw_calorifier_hysteresis,5806,1,holding,Zones - Parameters,Zone 11 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone11_pump_post_run,5807,1,holding,Zones - Parameters,Zone 11 pump post-run,R/W,R,sensors,no,unverified
-zone11_time_program_selected,5808,1,holding,Zones - Parameters,Zone 11 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone11_time_program_selected,5808,1,holding,Zones - Parameters,Zone 11 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone11_program1_day1,5809,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone11_program1_day2,5819,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone11_program1_day3,5829,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -1250,7 +1250,7 @@ zone11_flow_setpoint,6221,1,holding,Zones - Measurements,Zone 11 flow setpoint,R
 zone11_room_setpoint,6222,1,holding,Zones - Measurements,Zone 11 room setpoint,R,R,sensors,no,unverified
 zone11_outside_temp,6223,1,holding,Zones - Measurements,Zone 11 outdoor temperature,R,R,sensors,no,unverified
 zone11_room_temp,6224,1,holding,Zones - Measurements,Zone 11 room temperature,R,R,sensors,no,unverified
-zone11_room_temp_measured,6225,1,holding,Zones - Measurements,Zone 11 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone11_room_temp_measured,6225,1,holding,Zones - Measurements,Zone 11 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone11_heat_demand,6226,1,holding,Zones - Measurements,Zone 11 heat demand,R,R,binary_sensors,no,unverified
 zone11_heating_mode,6229,1,holding,Zones - Measurements,Zone 11 heating mode (0=Standby; 1=Heating; 2=Cooling),R,R,climates+sensors,no,unverified
 zone11_mixing_valve_opening,6232,1,holding,Zones - Measurements,Zone 11 mixing valve opening,R,R,binary_sensors,no,unverified
@@ -1285,7 +1285,7 @@ zone12_room_setpoint_manual,6296,1,holding,Zones - Parameters,Zone 12 room setpo
 zone12_dhw_comfort_setpoint,6297,1,holding,Zones - Parameters,Zone 12 DHW comfort setpoint,R/W,R/W,numbers,yes,unverified
 zone12_dhw_reduced_setpoint,6298,1,holding,Zones - Parameters,Zone 12 DHW reduced setpoint,R/W,R/W,numbers,yes,unverified
 zone12_dhw_holiday_setpoint,6299,1,holding,Zones - Parameters,Zone 12 DHW holiday setpoint,R/W,R/W,numbers,yes,unverified
-zone12_dhw_antilegionella_setpoint,6300,1,holding,Zones - Parameters,Zone 12 DHW anti-legionella setpoint,R/W,R/W,numbers,yes,unverified
+zone12_dhw_antilegionella_setpoint,6300,1,holding,Zones - Parameters,Zone 12 DHW anti-legionella setpoint,R/W,R/W,sensors,no,unverified
 zone12_swimming_pool_setpoint,6301,1,holding,Zones - Parameters,Zone 12 swimming pool setpoint,R/W,R,sensors,no,unverified
 zone12_process_heat_setpoint,6302,1,holding,Zones - Parameters,Zone 12 process heat setpoint,R/W,R,sensors,no,unverified
 zone12_heating_control_strategy,6303,1,holding,Zones - Parameters,Zone 12 heating control strategy (0=Automatic; 1=Room control; 2=Weather-compensated; 3=Weather-compensated + room),R/W,R,sensors,no,unverified
@@ -1303,9 +1303,9 @@ zone12_dhw_calorifier_raise,6314,1,holding,Zones - Parameters,Zone 12 DHW calori
 zone12_process_heat_hysteresis,6315,1,holding,Zones - Parameters,Zone 12 process heat hysteresis,R/W,R,sensors,no,unverified
 zone12_process_heat_offset,6316,1,holding,Zones - Parameters,Zone 12 process heat offset,R/W,R,sensors,no,unverified
 zone12_process_heat_calorifier_raise,6317,1,holding,Zones - Parameters,Zone 12 process heat calorifier raise,R/W,R,sensors,no,unverified
-zone12_dhw_calorifier_hysteresis,6318,1,holding,Zones - Parameters,Zone 12 DHW calorifier hysteresis,R/W,R/W,numbers,yes,unverified
+zone12_dhw_calorifier_hysteresis,6318,1,holding,Zones - Parameters,Zone 12 DHW calorifier hysteresis,R/W,R/W,sensors,no,unverified
 zone12_pump_post_run,6319,1,holding,Zones - Parameters,Zone 12 pump post-run,R/W,R,sensors,no,unverified
-zone12_time_program_selected,6320,1,holding,Zones - Parameters,Zone 12 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,sensors,no,unverified
+zone12_time_program_selected,6320,1,holding,Zones - Parameters,Zone 12 time program (0=Time program 1; 1=Time program 2; 2=Time program 3),R/W,R,selects,yes,unverified
 zone12_program1_day1,6321,10,holding,code-only,Switch times and setpoint activities for program 1 on monday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone12_program1_day2,6331,10,holding,code-only,Switch times and setpoint activities for program 1 on tuesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
 zone12_program1_day3,6341,10,holding,code-only,Switch times and setpoint activities for program 1 on wednesday. Programs 1–3 are heating schedules; program 4 is the cooling schedule. An empty response has no valid day plan.,not in CSV,not in CSV,sensors,no,unverified
@@ -1347,7 +1347,7 @@ zone12_flow_setpoint,6733,1,holding,Zones - Measurements,Zone 12 flow setpoint,R
 zone12_room_setpoint,6734,1,holding,Zones - Measurements,Zone 12 room setpoint,R,R,sensors,no,unverified
 zone12_outside_temp,6735,1,holding,Zones - Measurements,Zone 12 outdoor temperature,R,R,sensors,no,unverified
 zone12_room_temp,6736,1,holding,Zones - Measurements,Zone 12 room temperature,R,R,sensors,no,unverified
-zone12_room_temp_measured,6737,1,holding,Zones - Measurements,Zone 12 room temperature measured,R/W,R/W,climates+numbers,yes,unverified
+zone12_room_temp_measured,6737,1,holding,Zones - Measurements,Zone 12 room temperature measured,R/W,R/W,climates+sensors,no,unverified
 zone12_heat_demand,6738,1,holding,Zones - Measurements,Zone 12 heat demand,R,R,binary_sensors,no,unverified
 zone12_heating_mode,6741,1,holding,Zones - Measurements,Zone 12 heating mode (0=Standby; 1=Heating; 2=Cooling),R,R,climates+sensors,no,unverified
 zone12_mixing_valve_opening,6744,1,holding,Zones - Measurements,Zone 12 mixing valve opening,R,R,binary_sensors,no,unverified
@@ -1365,14 +1365,14 @@ zone11_pump,7172,1,holding,Zones - Measurements,Zone 11 pump,R,R,binary_sensors,
 zone11_flow_measurement,7173,1,holding,Zones - Measurements,Zone 11 flow measurement,R,R,binary_sensors,no,unverified
 xlsx_s9_7207,7207,1,holding,code-only,"Required generators, raw; documented read-only diagnostic display.",not in CSV,not in CSV,sensors,no,unverified
 xlsx_s9_7208,7208,1,holding,code-only,"Temporary generator order, raw; documented read-only diagnostic display.",not in CSV,not in CSV,sensors,no,unverified
-buffer_hysteresis_start,7500,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
-buffer_hysteresis_stop,7501,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
-buffer_pump_post_run,7502,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
-buffer_control_strategy,7503,1,holding,code-only,,not in CSV,not in CSV,selects,yes,unverified
-buffer_fixed_setpoint_heating,7504,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
-buffer_fixed_setpoint_cooling,7505,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
-buffer_slope,7506,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
-buffer_setpoint_offset,7507,1,holding,code-only,,not in CSV,not in CSV,numbers,yes,unverified
+buffer_hysteresis_start,7500,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
+buffer_hysteresis_stop,7501,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
+buffer_pump_post_run,7502,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
+buffer_control_strategy,7503,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
+buffer_fixed_setpoint_heating,7504,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
+buffer_fixed_setpoint_cooling,7505,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
+buffer_slope,7506,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
+buffer_setpoint_offset,7507,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 buffer_temp_bottom,7600,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 buffer_temp_top,7601,1,holding,code-only,,not in CSV,not in CSV,sensors,no,unverified
 buffer_pump_state,7602,1,holding,code-only,,not in CSV,not in CSV,binary_sensors,no,unverified

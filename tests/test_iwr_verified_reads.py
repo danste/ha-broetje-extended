@@ -40,6 +40,10 @@ class VerifiedIwrReadsTest(unittest.TestCase):
             "custom_components.broetje_heating.devices.iwr",
             COMPONENT / "devices" / "iwr.py",
         )
+        cls.zone_display = load_module(
+            "custom_components.broetje_heating.zone_display",
+            COMPONENT / "zone_display.py",
+        )
 
     def test_exact_addresses_scaling_and_no_write_entities(self):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
@@ -96,12 +100,20 @@ class VerifiedIwrReadsTest(unittest.TestCase):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
         for platform, key in (
             ("sensors", "zone1_heating_curve_gradient"),
-            ("sensors", "zone2_time_program_selected"),
+            ("selects", "zone2_time_program_selected"),
             ("numbers", "zone2_dhw_comfort_setpoint"),
             ("selects", "zone3_control_mode"),
         ):
             with self.subTest(key=key):
                 self.assertTrue(config[platform][key]["description_de"])
+
+    def test_display_reviewed_parameters_have_visible_help(self):
+        config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
+        for platform in ("sensors", "numbers", "selects"):
+            for key, entity in config[platform].items():
+                if self.zone_display.is_video_zone_parameter(key):
+                    with self.subTest(key=key):
+                        self.assertTrue(entity.get("description_de"))
 
     def test_time_registers_are_read_only_and_schedules_opt_in(self):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
@@ -152,19 +164,28 @@ class VerifiedIwrReadsTest(unittest.TestCase):
         self.assertEqual(registers["xlsx_s7_642"]["data_type"], "string")
         self.assertEqual(registers["xlsx_s7_2005"]["scale"], 0.01)
 
-    def test_existing_controls_are_classified_without_new_write_paths(self):
+    def test_only_reviewed_controls_remain_editable(self):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
         for platform in ("numbers", "selects"):
             for key, entity in config[platform].items():
                 with self.subTest(key=key):
-                    expected = (
-                        "safety" if entity["translation_key"]
-                        == "zone_dhw_antilegionella_setpoint" else "control"
-                    )
-                    self.assertEqual(entity["criticality"], expected)
+                    self.assertEqual(entity["criticality"], "control")
+                    self.assertTrue(config["register_map"][entity["register"]]["writable"])
+        for key in (
+            "zone2_dhw_antilegionella_setpoint",
+            "zone2_dhw_calorifier_hysteresis",
+            "zone1_room_temp_measured",
+            "buffer_control_strategy",
+        ):
+            with self.subTest(key=key):
+                self.assertIn(key, config["sensors"])
+                self.assertNotIn(key, config["numbers"])
+                self.assertNotIn(key, config["selects"])
+                self.assertFalse(config["register_map"][key]["writable"])
+                self.assertTrue(config["sensors"][key]["description_de"])
         self.assertEqual(
-            config["numbers"]["zone2_dhw_antilegionella_setpoint"]["icon"],
-            "mdi:alert",
+            config["sensors"]["zone2_dhw_antilegionella_setpoint"]["criticality"],
+            "safety",
         )
 
 

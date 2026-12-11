@@ -64,14 +64,14 @@ Alle Brötje Wärmepumpen oder Gasthermen mit einem der beiden oben genannten Mo
 
 - **Zwei Modultypen**: IWR/GTW-08 und ISR Plus, bei der Einrichtung auswählbar
 - **Parallelbetrieb**: Beide Module können gleichzeitig für verschiedene Geräte laufen
-- **Lese- und Schreibunterstützung (ausgewählte Register)**: Schwerpunkt bleibt Monitoring; für ausgewählte IWR Holding-Register ist sicheres Schreiben über `number`/`select`/`climate` Entitäten möglich
+- **Lese- und begrenzte Schreibunterstützung**: Schwerpunkt bleibt Monitoring; ausgewählte IWR-Sollwerte/Betriebsarten sind über `number`/`select`/`climate` bedienbar. Live-Schreiben wurde noch nicht an der Anlage getestet.
 - **IWR**: Die Entitätenzahl hängt von den ausgewählten Zonen und optionalen Tagesprogrammen ab — Hauptgerät, Zonenparameter und Messwerte, Geräteinformationen, Wartung, Fehlerdiagnose
 - **Rein lesende Zeitdiagnose**: Ferienbeginn/-ende und Ende einer temporären Betriebsart je Zone; Tagesprogramm-Sensoren sind zur Schonung der Abfrage standardmäßig deaktiviert. Siehe [Zonen und Parameter](docs/ZONES_AND_PARAMETERS.md).
 - **Zusätzliche lesende Diagnoseparameter**: dokumentierte Geräte-, Zonen- und Zusatzerzeugerwerte mit verständlicher Beschreibung. Sicherheitskritische (`⚠`) und regelungsrelevante (`⚙`) Zusatzsensoren sind zunächst deaktiviert; sie sind keine Bedienelemente.
 - **ISR**: 117 Entitäten (100 Sensoren + 17 Binärsensoren) in 6 Kategorien
 - **Zonenerkennung** (IWR): Erkennt aktive Zonen automatisch durch Auslesen der Zonentyp- und Zonenfunktionsregister vom Gerät; aktive Zonen werden vorausgewählt, inaktive angezeigt aber nicht ausgewählt. Manuelle Auswahl ebenfalls möglich.
 - **Climate-Subsystem** (IWR): Pro Zone werden Home-Assistant-`climate` Entitäten bereitgestellt (Thermostat-Karte kompatibel) mit Isttemperatur, Solltemperatur und HVAC-Modus/Aktion.
-- **Schreibbare Zonensteuerung** (IWR): Schreibfähige Entitäten für ausgewählte Zonenregister, u. a. Steuerungsmodus, Raumsollwert (manuell), gemessene Raumtemperatur (externer Fühlerwert), TWW-Speicher-Hysterese sowie TWW-Komfort-, Reduziert- und Feriensollwert.
+- **Gezielt schreibbare Zonensteuerung** (IWR): Betriebsart, manueller Raumsollwert und TWW-Komfort-, Reduziert- und Feriensollwert; außerdem TWW-ECO/Komfort. Schutz- und Installateurwerte bleiben lesend. Details und dauerhaft sichtbare Beschreibungen: [HA-Parameteransicht](docs/HA_PARAMETER_CARD.de.md).
 - **Sub-Devices**: Entitäten werden unter funktionalen Untergeräten gruppiert (z. B. Kessel/Service/Solar/Pufferspeicher/Hybrid). Nur erkannte Untergeräte werden geführt; verwaiste Untergeräte werden beim Reload automatisch entfernt.
 - **Konfigurierbare Zonen** (IWR): 1–12 Zonen bei der Einrichtung auswählbar oder über Integrationsoptionen neu konfigurierbar
 - **Konfigurierbares Abfrageintervall**: Über Integrationsoptionen einstellbar (Standard: 120 Sekunden)
@@ -108,7 +108,7 @@ Alle Brötje Wärmepumpen oder Gasthermen mit einem der beiden oben genannten Mo
 
 ## Installation
 
-**Entwicklungsbranch:** Für einen reversiblen, schreibgeschützten HA-Teststand
+**Entwicklungsbranch:** Für einen reversiblen HA-Teststand
 siehe [HA-Staging-Anleitung](docs/HA_STAGING.de.md). Der Fork nutzt dieselbe
 Integrations-Domain wie Upstream und kann daher nicht als zweite Live-Integration
 neben der bisherigen Version für dasselbe Gateway installiert werden.
@@ -119,7 +119,7 @@ neben der bisherigen Version für dasselbe Gateway installiert werden.
 2. Auf "Integrationen" klicken
 3. Die drei Punkte oben rechts anklicken
 4. "Benutzerdefinierte Repositories" auswählen
-5. `https://github.com/henrywiechert/ha-broetje` hinzufügen und "Integration" als Kategorie wählen
+5. `https://github.com/danste/ha-broetje-extended` hinzufügen und "Integration" als Kategorie wählen. Dieser Fork verwendet dieselbe HA-Domain wie Upstream und ersetzt dessen Installationsdateien; beide Versionen nicht parallel installieren.
 6. "Hinzufügen" klicken
 7. Nach "Brötje" suchen und installieren
 8. Home Assistant neu starten

@@ -31,6 +31,7 @@ from .const import (
 )
 from .devices import CONF_DEVICE_TYPE, DEVICE_MODELS, DeviceType
 from .devices.iwr import ZONE_ADDR_OFFSET, ZONE_FUNCTION_BASE_ADDR, ZONE_TYPE_BASE_ADDR
+from .zone_display import zone_is_active, zone_label
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -53,33 +54,14 @@ _ZONE_TYPE_LABELS: dict[int, str] = {
     255: "undefined",
 }
 
-_ZONE_FUNCTION_LABELS: dict[int, str] = {
-    0: "disable",
-    1: "direct",
-    2: "mixing circuit",
-    3: "swimming pool",
-    4: "high temperature",
-    5: "fan convector",
-    6: "DHW tank",
-    7: "electrical DHW",
-    8: "time program",
-    9: "process heat",
-    10: "DHW layered",
-    11: "DHW internal tank",
-    12: "DHW commercial tank",
-    13: "occupied",
-    254: "DHW primary",
-    255: "undefined",
-}
-
-_ZONE_TYPE_INACTIVE: frozenset[int] = frozenset({0, 255})
-
 
 class CannotConnect(Exception):
     """Error to indicate we cannot connect."""
 
 
-async def detect_zones(client: Any, unit_id: int) -> list[dict[str, Any]]:
+async def detect_zones(
+    client: Any, unit_id: int, *, german: bool = False
+) -> list[dict[str, Any]]:
     """Read zone_type and zone_function registers for all 12 zones.
 
     Returns list of 12 dicts with keys: zone, zone_type, zone_function, active, label.
@@ -90,8 +72,8 @@ async def detect_zones(client: Any, unit_id: int) -> list[dict[str, Any]]:
         type_addr = ZONE_TYPE_BASE_ADDR + ZONE_ADDR_OFFSET * z
         func_addr = ZONE_FUNCTION_BASE_ADDR + ZONE_ADDR_OFFSET * z
 
-        zone_type = 0
-        zone_function = 0
+        zone_type: int | None = None
+        zone_function: int | None = None
 
         try:
             type_result = await client.read_holding_registers(
@@ -122,14 +104,13 @@ async def detect_zones(client: Any, unit_id: int) -> list[dict[str, Any]]:
         except Exception:
             _LOGGER.exception("Zone %d: exception reading registers", zn)
 
-        active = zone_type not in _ZONE_TYPE_INACTIVE
-        type_label = _ZONE_TYPE_LABELS.get(zone_type, f"type {zone_type}")
-        func_label = _ZONE_FUNCTION_LABELS.get(zone_function, f"func {zone_function}")
-
-        if zone_type in _ZONE_TYPE_INACTIVE:
-            label = f"Zone {zn} — {type_label}"
+        active = zone_is_active(zone_type, zone_function)
+        if active:
+            label = zone_label(zn, zone_type, zone_function or -1, german=german)
+        elif zone_type is None:
+            label = f"Zone {zn} – {'Lesefehler' if german else 'read error'}"
         else:
-            label = f"Zone {zn} — {type_label}, {func_label}"
+            label = f"Zone {zn} – {_ZONE_TYPE_LABELS.get(zone_type, f'type {zone_type}')}"
 
         results.append(
             {
@@ -167,6 +148,25 @@ def _parse_zone_selection(user_input: dict[str, Any]) -> list[int]:
     return sorted(int(z) for z in user_input["zones"])
 
 
+def _zone_name_schema(zones: list[int], names: dict[str, str]) -> vol.Schema:
+    """Offer an optional installation-local name for each selected zone."""
+    return vol.Schema({
+        vol.Optional(f"zone_{zone}_name", default=names.get(str(zone), "")): vol.All(
+            str, vol.Length(max=40)
+        )
+        for zone in zones
+    })
+
+
+def _parse_zone_names(user_input: dict[str, Any], zones: list[int]) -> dict[str, str]:
+    """Store only nonempty names of configured zones."""
+    return {
+        str(zone): name
+        for zone in zones
+        if (name := user_input.get(f"zone_{zone}_name", "").strip())
+    }
+
+
 # ---------------------------------------------------------------------------
 # Options flow
 # ---------------------------------------------------------------------------
@@ -188,7 +188,7 @@ class BroetjeOptionsFlow(OptionsFlow):
         if device_type == DeviceType.IWR.value:
             return self.async_show_menu(
                 step_id="init",
-                menu_options=["general", "zone_config"],
+                menu_options=["general", "zone_config", "zone_names"],
             )
         return await self.async_step_general(user_input)
 
@@ -234,10 +234,28 @@ class BroetjeOptionsFlow(OptionsFlow):
     ) -> ConfigFlowResult:
         """Autodetect zones via the running coordinator."""
         if user_input is not None:
+            if not _parse_zone_selection(user_input):
+                return self.async_show_form(
+                    step_id="zones_auto",
+                    data_schema=_build_zone_select_schema(
+                        self._zone_options, self._preselected
+                    ),
+                    errors={"base": "no_zones_selected"},
+                )
             return await self._async_save_zones(user_input)
 
         coordinator = self.config_entry.runtime_data
-        zone_info = await detect_zones(coordinator._client, coordinator._unit_id)
+        if coordinator._client is None or not coordinator._client.connected:
+            return self.async_show_form(
+                step_id="zones_auto",
+                data_schema=_build_zone_select_schema([], []),
+                errors={"base": "cannot_connect"},
+            )
+        zone_info = await detect_zones(
+            coordinator._client, coordinator._unit_id,
+            german=self.hass.config.language.startswith("de"),
+        )
+        zone_info = [z for z in zone_info if z["active"]]
 
         self._zone_options = [
             SelectOptionDict(value=str(z["zone"]), label=z["label"]) for z in zone_info
@@ -249,6 +267,7 @@ class BroetjeOptionsFlow(OptionsFlow):
             data_schema=_build_zone_select_schema(
                 self._zone_options, self._preselected
             ),
+            errors={"base": "no_zones_detected"} if not zone_info else {},
         )
 
     async def async_step_zones_manual(
@@ -280,6 +299,28 @@ class BroetjeOptionsFlow(OptionsFlow):
             self.hass.config_entries.async_reload(self.config_entry.entry_id)
         )
         return self.async_create_entry(data=self.config_entry.options)
+
+    async def async_step_zone_names(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Rename configured zones without hard-coding the owner's floor plan."""
+        zones = self.config_entry.data.get("zones", [1])
+        if user_input is not None:
+            names = _parse_zone_names(user_input, zones)
+            self.hass.config_entries.async_update_entry(
+                self.config_entry,
+                data={**self.config_entry.data, "zone_names": names},
+            )
+            self.hass.async_create_task(
+                self.hass.config_entries.async_reload(self.config_entry.entry_id)
+            )
+            return self.async_create_entry(data=self.config_entry.options)
+        return self.async_show_form(
+            step_id="zone_names",
+            data_schema=_zone_name_schema(
+                zones, self.config_entry.data.get("zone_names", {})
+            ),
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -375,8 +416,17 @@ class BroetjeHeatpumpConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Autodetect zones and present multi-select with pre-checked active zones."""
         if user_input is not None:
-            self._connection_data["zones"] = _parse_zone_selection(user_input)
-            return await self._async_create_entry(self._connection_data)
+            zones = _parse_zone_selection(user_input)
+            if not zones:
+                return self.async_show_form(
+                    step_id="iwr_zones_auto",
+                    data_schema=_build_zone_select_schema(
+                        self._zone_options, self._preselected
+                    ),
+                    errors={"base": "no_zones_selected"},
+                )
+            self._connection_data["zones"] = zones
+            return await self.async_step_iwr_zone_names()
 
         from pymodbus.client import AsyncModbusTcpClient
 
@@ -388,7 +438,13 @@ class BroetjeHeatpumpConfigFlow(ConfigFlow, domain=DOMAIN):
             connected = await client.connect()
             if not connected:
                 _LOGGER.error("Zone detection: failed to connect to Modbus device")
-            zone_info = await detect_zones(client, self._connection_data[CONF_UNIT_ID])
+                zone_info = []
+            else:
+                zone_info = await detect_zones(
+                    client, self._connection_data[CONF_UNIT_ID],
+                    german=self.hass.config.language.startswith("de"),
+                )
+            zone_info = [z for z in zone_info if z["active"]]
         finally:
             client.close()
 
@@ -402,6 +458,8 @@ class BroetjeHeatpumpConfigFlow(ConfigFlow, domain=DOMAIN):
             data_schema=_build_zone_select_schema(
                 self._zone_options, self._preselected
             ),
+            errors={"base": "cannot_connect" if not connected else "no_zones_detected"}
+            if not zone_info else {},
         )
 
     async def async_step_iwr_zones_manual(
@@ -410,7 +468,7 @@ class BroetjeHeatpumpConfigFlow(ConfigFlow, domain=DOMAIN):
         """Manually select zones from all 12 options."""
         if user_input is not None:
             self._connection_data["zones"] = _parse_zone_selection(user_input)
-            return await self._async_create_entry(self._connection_data)
+            return await self.async_step_iwr_zone_names()
 
         self._zone_options = [
             SelectOptionDict(value=str(z), label=f"Zone {z}") for z in range(1, 13)
@@ -419,6 +477,19 @@ class BroetjeHeatpumpConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="iwr_zones_manual",
             data_schema=_build_zone_select_schema(self._zone_options, []),
+        )
+
+    async def async_step_iwr_zone_names(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Allow meaningful local zone names during initial setup."""
+        zones = self._connection_data["zones"]
+        if user_input is not None:
+            self._connection_data["zone_names"] = _parse_zone_names(user_input, zones)
+            return await self._async_create_entry(self._connection_data)
+        return self.async_show_form(
+            step_id="iwr_zone_names",
+            data_schema=_zone_name_schema(zones, {}),
         )
 
     async def _async_create_entry(

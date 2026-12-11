@@ -58,10 +58,24 @@
         "data": {
           "zones": "Zones"
         }
+      },
+      "iwr_zone_names": {
+        "title": "Name zones",
+        "description": "Optional: Give your circuits local names, such as ground floor. The detected circuit type remains visible in the device name.",
+        "data": {
+          "zone_1_name": "Zone 1 – custom name", "zone_2_name": "Zone 2 – custom name",
+          "zone_3_name": "Zone 3 – custom name", "zone_4_name": "Zone 4 – custom name",
+          "zone_5_name": "Zone 5 – custom name", "zone_6_name": "Zone 6 – custom name",
+          "zone_7_name": "Zone 7 – custom name", "zone_8_name": "Zone 8 – custom name",
+          "zone_9_name": "Zone 9 – custom name", "zone_10_name": "Zone 10 – custom name",
+          "zone_11_name": "Zone 11 – custom name", "zone_12_name": "Zone 12 – custom name"
+        }
       }
     },
     "error": {
       "cannot_connect": "Failed to connect to the Modbus device. Please check the host, port, and unit ID.",
+      "no_zones_detected": "No active zone could be identified. Check the connection or use manual selection.",
+      "no_zones_selected": "Select at least one detected zone.",
       "unknown": "An unexpected error occurred."
     },
     "abort": {
@@ -75,7 +89,8 @@
         "description": "Select which settings to configure.",
         "menu_options": {
           "general": "General settings",
-          "zone_config": "Zone configuration"
+          "zone_config": "Zone selection",
+          "zone_names": "Name zones"
         }
       },
       "general": {
@@ -111,40 +126,57 @@
         "data": {
           "zones": "Zones"
         }
+      },
+      "zone_names": {
+        "title": "Name zones",
+        "description": "Rename the configured circuits. Leave a field blank to use the detected circuit type.",
+        "data": {
+          "zone_1_name": "Zone 1 – custom name", "zone_2_name": "Zone 2 – custom name",
+          "zone_3_name": "Zone 3 – custom name", "zone_4_name": "Zone 4 – custom name",
+          "zone_5_name": "Zone 5 – custom name", "zone_6_name": "Zone 6 – custom name",
+          "zone_7_name": "Zone 7 – custom name", "zone_8_name": "Zone 8 – custom name",
+          "zone_9_name": "Zone 9 – custom name", "zone_10_name": "Zone 10 – custom name",
+          "zone_11_name": "Zone 11 – custom name", "zone_12_name": "Zone 12 – custom name"
+        }
       }
+    },
+    "error": {
+      "cannot_connect": "The connection to the controller is unavailable.",
+      "no_zones_detected": "No active zone could be identified. Check the connection or use manual selection.",
+      "no_zones_selected": "Select at least one detected zone."
     }
   },
   "entity": {
     "sensor": {
       "zone_holiday_start": {
-        "name": "Zone {zone}: holiday start"
+        "name": "holiday start"
       },
       "zone_holiday_end": {
-        "name": "Zone {zone}: holiday end"
+        "name": "holiday end"
       },
       "zone_temporary_mode_end": {
-        "name": "Zone {zone}: temporary mode end"
+        "name": "temporary mode end"
       },
       "zone_schedule_monday": {
-        "name": "Zone {zone}: program {program}, Monday"
+        "name": "program {program}, Monday"
       },
       "zone_schedule_tuesday": {
-        "name": "Zone {zone}: program {program}, Tuesday"
+        "name": "program {program}, Tuesday"
       },
       "zone_schedule_wednesday": {
-        "name": "Zone {zone}: program {program}, Wednesday"
+        "name": "program {program}, Wednesday"
       },
       "zone_schedule_thursday": {
-        "name": "Zone {zone}: program {program}, Thursday"
+        "name": "program {program}, Thursday"
       },
       "zone_schedule_friday": {
-        "name": "Zone {zone}: program {program}, Friday"
+        "name": "program {program}, Friday"
       },
       "zone_schedule_saturday": {
-        "name": "Zone {zone}: program {program}, Saturday"
+        "name": "program {program}, Saturday"
       },
       "zone_schedule_sunday": {
-        "name": "Zone {zone}: program {program}, Sunday"
+        "name": "program {program}, Sunday"
       },
       "dhw_minimum_heating_time": {
         "name": "Minimum heating time before hot water"
@@ -1399,16 +1431,16 @@
         }
       },
       "zone_flow_temp": {
-        "name": "Zone {zone} flow temperature"
+        "name": "flow temperature"
       },
       "zone_flow_setpoint": {
-        "name": "Zone {zone} flow setpoint"
+        "name": "flow setpoint"
       },
       "zone_room_setpoint": {
-        "name": "Zone {zone} room setpoint"
+        "name": "room setpoint"
       },
       "zone_activity": {
-        "name": "Zone {zone} activity",
+        "name": "activity",
         "state": {
           "off": "Off",
           "eco": "Eco",
@@ -1417,7 +1449,7 @@
         }
       },
       "zone_operating_mode": {
-        "name": "Zone {zone} operating mode",
+        "name": "operating mode",
         "state": {
           "scheduling": "Scheduling",
           "manual": "Manual",
@@ -1426,13 +1458,13 @@
         }
       },
       "zone_pump_hours": {
-        "name": "Zone {zone} pump hours"
+        "name": "pump hours"
       },
       "zone_pump_starts": {
-        "name": "Zone {zone} pump starts"
+        "name": "pump starts"
       },
       "zone_function": {
-        "name": "Zone {zone} function",
+        "name": "function",
         "state": {
           "disable": "Disabled",
           "direct": "Direct",
@@ -1451,10 +1483,10 @@
         }
       },
       "zone_device_type": {
-        "name": "Zone {zone} device type"
+        "name": "device type"
       },
       "zone_control_mode": {
-        "name": "Zone {zone} control mode",
+        "name": "control mode",
         "state": {
           "scheduling": "Scheduling",
           "manual": "Manual",
@@ -1462,22 +1494,22 @@
         }
       },
       "zone_fixed_flow_setpoint": {
-        "name": "Zone {zone} fixed flow setpoint"
+        "name": "fixed flow setpoint"
       },
       "zone_room_setpoint_manual": {
-        "name": "Zone {zone} room setpoint (manual)"
+        "name": "room setpoint (manual)"
       },
       "zone_heating_curve_gradient": {
-        "name": "Zone {zone} heating curve gradient"
+        "name": "heating curve gradient"
       },
       "zone_heating_curve_footpoint": {
-        "name": "Zone {zone} heating curve footpoint"
+        "name": "heating curve footpoint"
       },
       "zone_dhw_tank_temp_bottom": {
-        "name": "Zone {zone} DHW tank temperature (bottom)"
+        "name": "DHW tank temperature (bottom)"
       },
       "zone_dhw_tank_temp_top": {
-        "name": "Zone {zone} DHW tank temperature (top)"
+        "name": "DHW tank temperature (top)"
       }
     },
     "binary_sensor": {
@@ -1611,15 +1643,15 @@
         "name": "Buffer tank pump"
       },
       "zone_pump": {
-        "name": "Zone {zone} pump"
+        "name": "pump"
       },
       "zone_flow_measurement": {
-        "name": "Zone {zone} flow measurement"
+        "name": "flow measurement"
       }
     },
     "climate": {
       "zone_climate": {
-        "name": "Zone {zone} thermostat",
+        "name": "thermostat",
         "state": {
           "off": "Off",
           "heat": "Heat"
@@ -1649,25 +1681,25 @@
         "name": "Buffer tank setpoint offset"
       },
       "zone_dhw_comfort_setpoint": {
-        "name": "Zone {zone} DHW comfort setpoint"
+        "name": "DHW comfort setpoint"
       },
       "zone_dhw_reduced_setpoint": {
-        "name": "Zone {zone} DHW reduced setpoint"
+        "name": "DHW reduced setpoint"
       },
       "zone_dhw_holiday_setpoint": {
-        "name": "Zone {zone} DHW holiday setpoint"
+        "name": "DHW holiday setpoint"
       },
       "zone_dhw_antilegionella_setpoint": {
-        "name": "Zone {zone} DHW anti-legionella setpoint"
+        "name": "DHW anti-legionella setpoint"
       },
       "zone_dhw_calorifier_hysteresis": {
-        "name": "Zone {zone} DHW calorifier hysteresis"
+        "name": "DHW calorifier hysteresis"
       },
       "zone_room_temp_measured": {
-        "name": "Zone {zone} room temperature (measured)"
+        "name": "room temperature (measured)"
       },
       "zone_room_setpoint_manual": {
-        "name": "Zone {zone} room setpoint"
+        "name": "room setpoint"
       }
     },
     "select": {
@@ -1680,11 +1712,19 @@
         }
       },
       "zone_control_mode": {
-        "name": "Zone {zone} control mode",
+        "name": "control mode",
         "state": {
           "scheduling": "Scheduling",
           "manual": "Manual",
           "off": "Off"
+        }
+      },
+      "zone_time_program_selected": {
+        "name": "selected time program",
+        "state": {
+          "time_program_1": "Time program 1",
+          "time_program_2": "Time program 2",
+          "time_program_3": "Time program 3"
         }
       }
     }

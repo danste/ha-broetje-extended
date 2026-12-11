@@ -10,6 +10,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, SUB_DEVICE_LABELS
 from .coordinator import BroetjeModbusCoordinator
+from .zone_display import zone_label
 
 
 class BroetjeEntity(CoordinatorEntity[BroetjeModbusCoordinator]):
@@ -51,9 +52,23 @@ class BroetjeEntity(CoordinatorEntity[BroetjeModbusCoordinator]):
         entry_id = self.coordinator.config_entry.entry_id
 
         if self._zone_number is not None:
+            zone_type = (self.coordinator.data or {}).get(
+                f"zone{self._zone_number}_zone_type"
+            )
+            function = (self.coordinator.data or {}).get(
+                f"zone{self._zone_number}_function"
+            )
+            label = zone_label(
+                self._zone_number, int(zone_type) if zone_type is not None else -1,
+                int(function) if function is not None else -1,
+                german=self.coordinator.hass.config.language.startswith("de"),
+                alias=self.coordinator.config_entry.data.get("zone_names", {}).get(
+                    str(self._zone_number)
+                ),
+            )
             return DeviceInfo(
                 identifiers={(DOMAIN, f"{entry_id}_zone_{self._zone_number}")},
-                name=f"Brötje Zone {self._zone_number}",
+                name=f"Brötje {label}",
                 manufacturer=self.coordinator.device_manufacturer,
                 model=self.coordinator.device_model,
                 via_device=(DOMAIN, entry_id),
@@ -99,12 +114,21 @@ class BroetjeEntity(CoordinatorEntity[BroetjeModbusCoordinator]):
 
         entity_config = (
             self.coordinator.sensors.get(self._entity_key)
+            or self.coordinator.binary_sensors.get(self._entity_key)
             or self.coordinator.numbers.get(self._entity_key)
             or self.coordinator.selects.get(self._entity_key)
             or {}
         )
         if description := entity_config.get("description_de"):
             attrs["beschreibung"] = description
+        if self._entity_key in self.coordinator.numbers:
+            attrs["hmi_wertebereich"] = "nicht verifiziert"
+            attrs["ha_schutzbereich"] = (
+                f"{reg_config['min']}–{reg_config['max']} "
+                f"(Schritt {reg_config['step']}; keine bestätigten Display-Grenzen)"
+            ) if all(key in reg_config for key in ("min", "max", "step")) else "nicht festgelegt"
+        elif self._entity_key in self.coordinator.sensors and reg_config.get("writable"):
+            attrs["hmi_wertebereich"] = "nicht verifiziert; nur lesend in HA"
         if criticality := entity_config.get("criticality"):
             is_control = (
                 self._entity_key in self.coordinator.numbers
