@@ -74,6 +74,18 @@ class IwrWritePolicyTest(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 policy.validate_value(key, value, config)
 
+    def test_quiet_mode_time_boundaries(self):
+        config = {
+            "type": "holding", "count": 1, "writable": True,
+            "data_type": "uint8", "scale": 1,
+            "min": 0, "max": 143, "step": 1,
+        }
+        self.assertEqual(policy.validate_value("quiet_start_time", 132, config), 132)
+        self.assertEqual(policy.validate_value("quiet_end_time", 36, config), 36)
+        for value in (-1, 144, 36.5):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                policy.validate_value("quiet_start_time", value, config)
+
     def test_mixed_circuit_display_bounds_do_not_expand_direct_circuit(self):
         config = {
             "type": "holding", "count": 1, "writable": True,
@@ -86,9 +98,8 @@ class IwrWritePolicyTest(unittest.TestCase):
         self.assertEqual(policy.validate_zone_value(key, 90.0, config, 1), 9000)
         self.assertEqual(policy.validate_zone_value(key, 95.0, config, 2), 9500)
         for value, zone_type in ((90.1, 1), (95.1, 2), (94.5, 2)):
-            with self.subTest(value=value, zone_type=zone_type):
-                with self.assertRaises(ValueError):
-                    policy.validate_zone_value(key, value, config, zone_type)
+            with self.subTest(value=value, zone_type=zone_type), self.assertRaises(ValueError):
+                policy.validate_zone_value(key, value, config, zone_type)
 
     def test_additional_allowlist_is_exact(self):
         for key in (

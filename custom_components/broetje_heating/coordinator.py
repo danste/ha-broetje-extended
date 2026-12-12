@@ -413,6 +413,9 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "ch_enabled",
             "dhw_enabled",
             "force_summer_mode",
+            "quiet_mode_level",
+            "quiet_start_time",
+            "quiet_end_time",
         } or (
             register_key == "dhw_eco_comfort_mode"
             and SUBDEV_HYBRID in self.active_sub_devices
@@ -733,6 +736,9 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     "ch_enabled",
                     "dhw_enabled",
                     "force_summer_mode",
+                    "quiet_mode_level",
+                    "quiet_start_time",
+                    "quiet_end_time",
                 }
                 and SUBDEV_HYBRID not in self.active_sub_devices
             ):

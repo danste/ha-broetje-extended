@@ -57,6 +57,20 @@ IWR_VERIFIED_READ_REGISTERS: Final = {
         **_register(488, "uint16"), "writable": True,
         "min": 0, "max": 600, "step": 1,
     },
+    "quiet_mode_level": {
+        **_register(490, "uint8"), "writable": True,
+        "min": 0, "max": 5, "step": 1,
+    },
+    # HP094/095: the vendor maps one UINT8 word per time, 0..143 in ten-minute
+    # units. Both locally observed words matched the corresponding HMI times.
+    "quiet_start_time": {
+        **_register(491, "uint8"), "writable": True,
+        "min": 0, "max": 143, "step": 1,
+    },
+    "quiet_end_time": {
+        **_register(492, "uint8"), "writable": True,
+        "min": 0, "max": 143, "step": 1,
+    },
 }
 
 _HYBRID_FIELDS: Final = {
@@ -91,6 +105,9 @@ _DESCRIPTIONS: Final = {
     "backup_type_appliance": "Art des zusätzlichen Wärmeerzeugers, z. B. Elektroheizung oder Heizkessel.",
     "backup_block_outdoor_temperature": "Bivalenztemperatur HP000: Oberhalb dieses Außenwerts bleibt der Zusatzerzeuger im normalen Heizbetrieb gesperrt. Herstellerbereich −10 bis +20 °C; HA-Schrittweite 0,1 °C (Display-Schrittweite nicht verifiziert). Das aktuelle Buswort steht im Attribut modbus_rohwert.",
     "backup_stage_start_delay": "Wartezeit vor dem Start der nächsten Zusatzerzeuger-Stufe im Heizbetrieb; Minuten.",
+    "quiet_mode_level": "HP058: Vorgabe für den geräuschreduzierten Betrieb (0 = aus, 1–5 = Stufe). WARNUNG: Eine Änderung kann die Lautstärke und Leistung der Wärmepumpe beeinflussen.",
+    "quiet_start_time": "HP094: Beginn des Leisemodus als Uhrzeit in 10-Minuten-Schritten. WARNUNG: Eine Änderung verschiebt den geräuschreduzierten Betrieb.",
+    "quiet_end_time": "HP095: Ende des Leisemodus als Uhrzeit in 10-Minuten-Schritten. WARNUNG: Eine Änderung verschiebt den geräuschreduzierten Betrieb.",
     "mode": "Strategie, nach der die Hybridregelung zwischen Wärmepumpe und Zusatzerzeuger entscheidet.",
     "electricity_high_tariff": "Strompreis im Hochtarif (HP062) in Cent laut Anleitung; Displaybereich 1–250. Registerwert nur lesend; führende Bank und Schreibwirkung nicht verifiziert.",
     "electricity_low_tariff": "Strompreis im Niedertarif (HP063) in Cent laut Anleitung; Displaybereich 1–250. Registerwert nur lesend; führende Bank und Schreibwirkung nicht verifiziert.",
@@ -108,6 +125,9 @@ _DESCRIPTIONS_EN: Final = {
     "backup_type_appliance": "Type of supplementary heat source, such as electric backup or boiler.",
     "backup_block_outdoor_temperature": "Bivalence temperature HP000: above this outdoor temperature, supplementary heat is blocked in normal heating. Manufacturer range −10 to +20 °C; HA step 0.1 °C (display step unverified). The current bus word is shown as modbus_rohwert.",
     "backup_stage_start_delay": "Delay before the next backup stage starts in central-heating mode, in minutes.",
+    "quiet_mode_level": "HP058: requested low-noise level (0 = off, 1–5 = level). WARNING: changing this may affect heat-pump noise and capacity.",
+    "quiet_start_time": "HP094: start of silent mode as a clock time in ten-minute steps. WARNING: changes shift the low-noise interval.",
+    "quiet_end_time": "HP095: end of silent mode as a clock time in ten-minute steps. WARNING: changes shift the low-noise interval.",
     "mode": "Strategy used by the hybrid controller to choose between heat pump and backup heat source.",
     "electricity_high_tariff": "Configured high-tariff electricity price in cents according to the BLW Split C manual; register value. The permitted range for this appliance is undocumented.",
     "electricity_low_tariff": "Configured low-tariff electricity price in cents according to the BLW Split C manual; register value. The permitted range for this appliance is undocumented.",

@@ -1985,6 +1985,9 @@
       "ch_enabled": {"name": "Raumheizung freigeben", "state": {"off": "Aus", "on": "Ein"}},
       "dhw_enabled": {"name": "Warmwasser freigeben", "state": {"off": "Aus", "on": "Ein"}},
       "force_summer_mode": {"name": "Sommerbetrieb erzwingen", "state": {"off": "Aus", "on": "Ein"}},
+      "quiet_mode_level": {"name": "Leisemodus-Stufe (HP058)", "state": {"off": "Aus", "level_1": "Stufe 1", "level_2": "Stufe 2", "level_3": "Stufe 3", "level_4": "Stufe 4", "level_5": "Stufe 5"}},
+      "quiet_start_time": {"name": "Leisemodus Beginn (HP094)"},
+      "quiet_end_time": {"name": "Leisemodus Ende (HP095)"},
       "buffer_control_strategy": {
         "name": "Pufferspeicher Regelstrategie",
         "state": {

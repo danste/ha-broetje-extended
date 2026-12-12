@@ -3891,6 +3891,30 @@ def _build_zone_numbers(zones: list[int]) -> dict[str, Any]:
 
 # Static (non-zone) select entities for the IWR device.
 _IWR_STATIC_SELECTS: Final[dict[str, Any]] = {
+    "quiet_mode_level": {
+        "register": "quiet_mode_level",
+        "translation_key": "quiet_mode_level",
+        "enum_map": "iwr_quiet_level",
+        "icon": "mdi:volume-low",
+        "description_de": IWR_VERIFIED_READ_SENSORS["quiet_mode_level"]["description_de"],
+        "description_en": IWR_VERIFIED_READ_SENSORS["quiet_mode_level"]["description_en"],
+    },
+    "quiet_start_time": {
+        "register": "quiet_start_time",
+        "translation_key": "quiet_start_time",
+        "enum_map": "iwr_quiet_time",
+        "icon": "mdi:weather-night",
+        "description_de": IWR_VERIFIED_READ_SENSORS["quiet_start_time"]["description_de"],
+        "description_en": IWR_VERIFIED_READ_SENSORS["quiet_start_time"]["description_en"],
+    },
+    "quiet_end_time": {
+        "register": "quiet_end_time",
+        "translation_key": "quiet_end_time",
+        "enum_map": "iwr_quiet_time",
+        "icon": "mdi:weather-night",
+        "description_de": IWR_VERIFIED_READ_SENSORS["quiet_end_time"]["description_de"],
+        "description_en": IWR_VERIFIED_READ_SENSORS["quiet_end_time"]["description_en"],
+    },
     "ch_enabled": {
         "register": "ch_enabled", "translation_key": "ch_enabled",
         "enum_map": "iwr_on_off", "icon": "mdi:radiator",
@@ -4200,6 +4224,13 @@ def get_iwr_device_config(zones: list[int] | None = None) -> dict[str, Any]:
             **IWR_ENUM_MAPS,
             "iwr_hybrid_mode": HYBRID_MODES,
             "iwr_backup_type": BACKUP_TYPES,
+            "iwr_quiet_level": {
+                0: "off", **{index: f"level_{index}" for index in range(1, 6)}
+            },
+            "iwr_quiet_time": {
+                index: f"{index // 6:02d}:{(index % 6) * 10:02d}"
+                for index in range(144)
+            },
         },
         "entity_classification": {
             **_build_entity_classification(sensors, binary_sensors, numbers, selects),

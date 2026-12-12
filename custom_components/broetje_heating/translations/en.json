@@ -1985,6 +1985,9 @@
       "ch_enabled": {"name": "Enable space heating", "state": {"off": "Off", "on": "On"}},
       "dhw_enabled": {"name": "Enable hot water", "state": {"off": "Off", "on": "On"}},
       "force_summer_mode": {"name": "Force summer mode", "state": {"off": "Off", "on": "On"}},
+      "quiet_mode_level": {"name": "Quiet mode level (HP058)", "state": {"off": "Off", "level_1": "Level 1", "level_2": "Level 2", "level_3": "Level 3", "level_4": "Level 4", "level_5": "Level 5"}},
+      "quiet_start_time": {"name": "Quiet mode start (HP094)"},
+      "quiet_end_time": {"name": "Quiet mode end (HP095)"},
       "buffer_control_strategy": {
         "name": "Buffer tank control strategy",
         "state": {

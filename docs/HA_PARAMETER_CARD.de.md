@@ -44,7 +44,9 @@ verwandte Modellanleitungen („Kesselwirkungsgrad im Hybridsystem“ versus
 „Nicht verwendet“); die modellgenaue Anleitung nennt ihn nicht in der
 Hybridstrategie-Tabelle. Daher bleibt HP068 in der Hybrid-Bank lesbar, aber
 nicht schreibbar; eine Regelwirkung ist nicht belegt. Die Leisemodus-Uhrzeiten zeigen
-zehnminütige HMI-Schritte, sind aber nicht zum Schreiben freigegeben.
+zehnminütige HMI-Schritte und sind jetzt als Uhrzeit-Auswahl in HA schreibbar;
+auch die Leisemodus-Stufe HP058 ist als Auswahl verfügbar. Ein physischer
+Schreibtest an der laufenden Anlage wurde nicht durchgeführt.
 Die Heizkennlinien-Grafik zeigt nur aktuelle Werte und keine
 Eingabegrenzen für Steigung oder Fußpunkte.
 
@@ -55,9 +57,9 @@ einer Zeile; „Einstellung öffnen“ öffnet für Zahlen und Auswahlen die nor
 HA-Bedienoberfläche. Ohne diese Dashboard-Karte bleiben die Erklärungen in den
 Entitätsdetails abrufbar, aber nicht ständig sichtbar.
 
-Nach Installation von Version 0.4.22b3 und HA-Neustart unter **Einstellungen →
+Nach Installation von Version 0.4.22b4 und HA-Neustart unter **Einstellungen →
 Dashboards → Ressourcen** die JavaScript-Ressource
-`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.22b3` als
+`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.22b4` als
 **JavaScript-Modul** ergänzen. Dann eine manuelle Dashboard-Karte anlegen:
 
 ```yaml
@@ -92,6 +94,7 @@ Nur folgende IWR-Register sind als Standard-Bedienelemente freigegeben:
 | Heizen / Warmwasser freigeben | 500 / 501 | Aus/Ein; WARNUNG: Abschalten unterbricht die jeweilige Versorgung |
 | Sommerbetrieb erzwingen | 389 | Aus/Ein; WARNUNG: Raumheizung wird unterdrückt |
 | Regelstrategie Heizkreis | 671 + 512 je Zone | Automatisch, Raum-, Außen- oder kombinierte Regelung; nur Heizkreise |
+| Leisemodus-Stufe und Uhrzeiten HP058/094/095 | 490–492 | Stufe Aus/1–5 und Uhrzeiten 00:00–23:50 in 10-Minuten-Schritten; WARNUNG, kein Live-Schreibtest |
 
 Alle in HA geladenen IWR-Sensoren, Binärsensoren und Bedienelemente besitzen
 ein Attribut `beschreibung`. Die Karte zeigt es dauerhaft direkt beim Wert.

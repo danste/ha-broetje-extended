@@ -31,6 +31,9 @@ _STATIC_CONTROLS = {
     "ch_enabled",
     "dhw_enabled",
     "force_summer_mode",
+    "quiet_mode_level",
+    "quiet_start_time",
+    "quiet_end_time",
 }
 _ZONE_KEY = re.compile(r"zone([1-9][0-9]*)_(.+)")
 

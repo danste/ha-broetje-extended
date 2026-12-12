@@ -52,6 +52,9 @@ class VerifiedIwrReadsTest(unittest.TestCase):
             "dhw_maximum_production_time": (478, "uint8", 1),
             "backup_block_outdoor_temperature": (487, "int16", 0.01),
             "backup_stage_start_delay": (488, "uint16", 1),
+            "quiet_mode_level": (490, "uint8", 1),
+            "quiet_start_time": (491, "uint8", 1),
+            "quiet_end_time": (492, "uint8", 1),
             "hybrid_mode_appliance": (464, "uint8", 1),
             "hybrid_mode_backup": (9221, "uint8", 1),
             "hybrid_boiler_efficiency_appliance": (471, "uint8", 1),
@@ -65,11 +68,16 @@ class VerifiedIwrReadsTest(unittest.TestCase):
                     self.assertTrue(register["writable"])
                     self.assertIn(key, config["numbers"])
                     self.assertNotIn(key, config["sensors"])
+                elif key in {"quiet_mode_level", "quiet_start_time", "quiet_end_time"}:
+                    self.assertTrue(register["writable"])
+                    self.assertIn(key, config["selects"])
+                    self.assertNotIn(key, config["sensors"])
+                    self.assertNotIn(key, config["numbers"])
                 else:
                     self.assertFalse(register["writable"])
                     self.assertIn(key, config["sensors"])
                     self.assertNotIn(key, config["numbers"])
-                self.assertNotIn(key, config["selects"])
+                    self.assertNotIn(key, config["selects"])
 
     def test_all_new_entities_have_description_and_translation(self):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
@@ -90,13 +98,26 @@ class VerifiedIwrReadsTest(unittest.TestCase):
                     self.assertTrue(config["register_map"][key]["writable"])
                     self.assertIn(key, config["numbers"])
                     self.assertNotIn(key, config["sensors"])
+                elif key in {"quiet_mode_level", "quiet_start_time", "quiet_end_time"}:
+                    self.assertTrue(config["register_map"][key]["writable"])
+                    self.assertIn(key, config["selects"])
+                    self.assertNotIn(key, config["sensors"])
                 else:
                     self.assertFalse(config["register_map"][key]["writable"])
                     self.assertNotIn(key, config["numbers"])
-                self.assertNotIn(key, config["selects"])
+                    self.assertNotIn(key, config["selects"])
                 for names in translations:
-                    platform = "number" if key in {"backup_block_outdoor_temperature", "dhw_minimum_heating_time", "dhw_maximum_production_time", "backup_stage_start_delay"} else "sensor"
+                    platform = "select" if key in {"quiet_mode_level", "quiet_start_time", "quiet_end_time"} else "number" if key in {"backup_block_outdoor_temperature", "dhw_minimum_heating_time", "dhw_maximum_production_time", "backup_stage_start_delay"} else "sensor"
                     self.assertTrue(names[platform][key]["name"])
+
+    def test_quiet_mode_clock_options_match_observed_words(self):
+        config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
+        options = config["enum_maps"]["iwr_quiet_time"]
+        self.assertEqual(len(options), 144)
+        self.assertEqual(options[0], "00:00")
+        self.assertEqual(options[36], "06:00")
+        self.assertEqual(options[132], "22:00")
+        self.assertEqual(options[143], "23:50")
 
     def test_unproven_hp068_read_only_and_mirrored_bank_hidden_by_default(self):
         classification = self.extra.IWR_VERIFIED_READ_CLASSIFICATION
