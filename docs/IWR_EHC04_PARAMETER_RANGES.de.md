@@ -7,6 +7,7 @@
 | Parameter | Dokumentierter Bereich | Status in HA |
 |---|---|---|
 | CP000, maximaler Vorlauf CIRCA | 7–90 °C für Heizkreis A; angegebene Werkseinstellung bei hydraulischem Zusatzerzeuger 75 °C | Schreibbar nur für direkten Heizkreis A; WARNUNG in HA |
+| Maximaler Vorlauf CIRCB (Mischerheizkreis) | 7–95 °C laut Einstellbildschirm am konkreten Gerät; Registerskalierung separat lokal abgeglichen | Schreibbar nur für Mischerheizkreis; WARNUNG in HA, kein Live-Schreibtest |
 | CP070, Nacht-Sollwert | 5–30 °C | Schreibbar für Heizkreise; WARNUNG in HA |
 | CP240, Raumfühlereinfluss | 0–10 | Lesend |
 | DP046, maximale TWW-Temperatur | 10–70 °C | Lesend |
@@ -18,6 +19,12 @@
 | DP213, Nachlaufzeit der Warmwasserpumpe | 0–99 min | HMI-Bereich belegt; HA-Registerzuordnung nicht verifiziert |
 | HP000, Bivalenztemperatur | −10–20 °C | In HA schreibbar: Register 487 (INT16, 0,01 °C), HA-Schrittweite 0,1 °C. Display-Schrittweite und Abgleich mit dem aktuellen Buswert sind noch offen; kein Live-Schreibtest. |
 | HP030, Generator-Startverzögerung | 0 = Automatik oder 1–600 min | Schreibbar; WARNUNG in HA |
+| HP031, Generator-Stoppverzögerung | 0–600 min laut Einstellbildschirm am konkreten Gerät | Keine eindeutige GTW-08-Registerzuordnung; nur HMI-Nachweis |
+| HP054, COP-Grenzwert | 1,0–5,0; Schritt 0,1 laut Einstellbildschirm am konkreten Gerät | Lesend; Registerbank und Schreibwirkung nicht verifiziert |
+| HP062–064, Strom- und Gas-/Ölpreise | jeweils 1–250 laut Einstellbildschirmen am konkreten Gerät; Schritt 1 | Lesend; Registerbank und Schreibwirkung nicht verifiziert |
+| HP065–067, CO₂-Faktoren | jeweils 0–100 laut Einstellbildschirmen am konkreten Gerät; Schritt 1 | Lesend; Registerbank und Schreibwirkung nicht verifiziert |
+| HP068, Wirkungsgrad des Zusatzgeräts | 50–150 % laut Einstellbildschirm am konkreten Gerät | Lesend; Registerbank und Schreibwirkung nicht verifiziert |
+| HP094/095, Beginn/Ende Leisemodus | Display zeigt Stunden 00–23 und Minuten in Zehn-Minuten-Schritten | Busrohwerte passen lokal zum Zehn-Minuten-Raster; nur lesend, keine Schreibfreigabe |
 | HP047/048, Verzögerung bei Außen-Temperaturgrenzen | 0–60 min | Lesend |
 | HP049/050, Außen-Temperaturgrenzen | −30–0 °C / −30–20 °C | Lesend |
 | HP087, Pufferspeicher-Hysterese | 0–30 °C | Lesend |
@@ -30,11 +37,11 @@
 
 ## Nur in verwandten Unterlagen beziffert
 
-Die [Brötje-Anleitung BLW Split-K 6–16 C, 7682766 v07](https://polo.broetje.de/pdf/7682766.pdf) nennt DP070 40–65 °C, DP080 10–60 °C, DP160 60–75 °C und DP337 10–60 °C. Diese Werte wurden als enge HA-Schutzbereiche für die bereits freigegebenen TWW-Sollwerte verwendet; die Modellanleitung für BLW Split C beziffert sie nicht selbst. Dieselbe Split-K-Anleitung nennt HP031 0–600 min, HP054 1–5, HP062–064 jeweils 1–250 Cent, HP065–067 jeweils 0–100 und HP068 50–150 %. Für HP094/095 nennt sie 0–143 als Zeitraster; 132 entspricht dort 22:00 Uhr und 36 entspricht 06:00 Uhr (rechnerisch zehn Minuten je Rohschritt). **Das sind Anhaltspunkte für ein verwandtes Modell, keine nachgewiesenen Grenzen oder eine verifizierte Bus-Zeitkodierung der BLW Split C.** CP200 wird in anderen Brötje-Anleitungen mit 5–30 °C angegeben; auch das bleibt für BLW Split C ein konservativer HA-Schutzbereich, keine nachgewiesene HMI-Grenze.
+Die [Brötje-Anleitung BLW Split-K 6–16 C, 7682766 v07](https://polo.broetje.de/pdf/7682766.pdf) nennt DP070 40–65 °C, DP080 10–60 °C, DP160 60–75 °C und DP337 10–60 °C. Diese Werte wurden als enge HA-Schutzbereiche für die bereits freigegebenen TWW-Sollwerte verwendet; die Modellanleitung für BLW Split C beziffert sie nicht selbst. Dieselbe Split-K-Anleitung nennt auch die Bereiche für HP031, HP054 und HP062–068, die **inzwischen durch die Displayvideos der konkreten Anlage bestätigt** sind. Für HP094/095 nennt sie 0–143 als Zeitraster; die Busrohwerte stimmen lokal mit dem angezeigten Zehn-Minuten-Raster überein. Das bestätigt die Dekodierung stichprobenartig, aber noch keinen sicheren Schreibablauf. CP200 wird in anderen Brötje-Anleitungen mit 5–30 °C angegeben; auch das bleibt für BLW Split C ein konservativer HA-Schutzbereich, keine nachgewiesene HMI-Grenze.
 
-Die BLW-Split-C-Anleitung selbst nennt für HP031 nur den Werkswert 4 min, für HP054 den Funktionszweck und für HP062–064 Cent als Preiseinheit sowie Werkswerte. Sie nennt dort **keine** Einstellgrenzen. Die GTW-08-Registerliste belegt Speicherformat und R/W-Kennzeichnung, aber keine HMI-Grenzen. Die vorhandenen Videos zeigen eingestellte Werte, nicht die beim Verstellen erreichbaren Endpunkte.
+Die BLW-Split-C-Anleitung selbst nennt für HP031 nur den Werkswert 4 min, für HP054 den Funktionszweck und für HP062–064 Cent als Preiseinheit sowie Werkswerte. Sie nennt dort **keine** Einstellgrenzen. Die neuen Displayvideos vom 12. Dezember 2026 zeigen die oben genannten Grenzen direkt in den Eingabemasken. Die GTW-08-Registerliste belegt Speicherformat und R/W-Kennzeichnung, aber keine sichere Schreibwirkung. Die Heizkennlinien-Grafik für CIRCB zeigt die eingestellte Steilheit und Basisstellung, jedoch **keine** Eingabemaske mit ihren Grenzwerten.
 
-**Nicht als geklärt behandeln:** maximale Vorlauftemperatur von CIRCB (nicht gesondert beziffert), HP031, HP054, Hybrid-Kosten/-CO₂-Koeffizienten, zeitliche Kodierung der Leisemodus-Uhrzeiten HP094/095, Schrittweiten, Sicherheits-/Sperrparameter und mögliche Firmware-Abweichungen. Die frühere BLW-Mono-Tabelle ist keine Modellquelle für diese Anlage. Neuere Brötje-Anleitungen weichen teils deutlich ab; ihre Werte dürfen nicht ungeprüft auf BLW Split C übertragen werden.
+**Nicht als geklärt behandeln:** Heizkurven-Steigung und -Fußpunkte, GTW-08-Zuordnung für HP031, führende Hybrid-Registerbank und Live-Schreibwirkung, Sicherheit/Sperrparameter sowie mögliche Firmware-Abweichungen. Die zeitliche HMI-Auflösung des Leisemodus und die lokalen Busrohwerte passen zusammen, aber ein Schreibablauf ist nicht verifiziert. Die frühere BLW-Mono-Tabelle ist keine Modellquelle für diese Anlage. Neuere Brötje-Anleitungen weichen teils deutlich ab; ihre Werte dürfen nicht ungeprüft auf BLW Split C übertragen werden.
 
 ## Noch nicht als HA-Schreibregler freigegebene R/W-Gruppen
 
@@ -45,7 +52,7 @@ pauschalen Warnhinweis auf einem ungeprüften Schreibfeld zu ersetzen:
 | Parametergruppe | Offener Nachweis vor Schreibfreigabe |
 |---|---|
 | Komfort-Sollwerte 1–5, Ferien- und temporärer Raum-Sollwert | Modellbezogene HMI-Grenzen, Schrittweiten und Zuordnung der Aktivitäten. |
-| Heizkurven-Steigung und -Fußpunkte; maximaler Vorlauf CIRCB | Modell- und kreisspezifische Grenzen; die 7–90 °C für CIRCA dürfen nicht auf CIRCB übertragen werden. |
+| Heizkurven-Steigung und -Fußpunkte | Eingabemasken mit Modell- und kreisspezifischen Grenzen fehlen; die Grafik zeigt nur die aktuelle Einstellung. |
 | Ferienbeginn/-ende und Wochenprogramme | Verifizierte mehrteilige Zeitkodierung, vollständiger Schreib- und Rückleseablauf. |
 | Maximale Warmwassertemperatur DP046, Lade-Offsets und weitere Hysteresen | Eindeutige Registerzuordnung und getrennte Grenzen für jeden Parameter. |
 | Legionellenschutz-Sollwert | Gerätespezifische Schutzgrenzen und sichere Einbindung in das Hygieneprogramm. |

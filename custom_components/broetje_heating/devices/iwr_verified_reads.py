@@ -67,7 +67,8 @@ _HYBRID_FIELDS: Final = {
     "electricity_co2_heat": ("uint8", 1),
     "electricity_co2_dhw": ("uint8", 1),
     "fossil_co2": ("uint8", 1),
-    "boiler_efficiency": ("uint8", 0.01),
+    # Vendor factor 0.01 yields a fraction; the HMI and HA show percent.
+    "boiler_efficiency": ("uint8", 1),
     "primary_energy_cop_threshold": ("uint16", 0.01),
 }
 
@@ -89,14 +90,14 @@ _DESCRIPTIONS: Final = {
     "backup_block_outdoor_temperature": "Bivalenztemperatur HP000: Oberhalb dieses Außenwerts bleibt der Zusatzerzeuger im normalen Heizbetrieb gesperrt. Herstellerbereich −10 bis +20 °C; HA-Schrittweite 0,1 °C (Display-Schrittweite nicht verifiziert). Das aktuelle Buswort steht im Attribut modbus_rohwert.",
     "backup_stage_start_delay": "Wartezeit vor dem Start der nächsten Zusatzerzeuger-Stufe im Heizbetrieb; Minuten.",
     "mode": "Strategie, nach der die Hybridregelung zwischen Wärmepumpe und Zusatzerzeuger entscheidet.",
-    "electricity_high_tariff": "Hinterlegter Strompreis im Hochtarif in Cent laut BLW-Split-C-Anleitung; angezeigter Registerwert. Der zulässige Einstellbereich dieser Anlage ist nicht dokumentiert.",
-    "electricity_low_tariff": "Hinterlegter Strompreis im Niedertarif in Cent laut BLW-Split-C-Anleitung; angezeigter Registerwert. Der zulässige Einstellbereich dieser Anlage ist nicht dokumentiert.",
-    "fossil_price": "Hinterlegter Gaspreis in Cent je m³ oder Ölpreis in Cent je Liter laut BLW-Split-C-Anleitung; angezeigter Registerwert. Der zulässige Einstellbereich dieser Anlage ist nicht dokumentiert.",
-    "electricity_co2_heat": "Hinterlegter CO₂-Faktor für Strom im Heizbetrieb; die Herstellertabelle nennt keine eindeutige Einheit, daher Rohwert.",
-    "electricity_co2_dhw": "Hinterlegter CO₂-Faktor für Strom bei der Warmwasserbereitung; ohne gesicherte Einheit, daher Rohwert.",
-    "fossil_co2": "Hinterlegter CO₂-Faktor für Gas oder Öl; ohne gesicherte Einheit, daher Rohwert.",
-    "boiler_efficiency": "In der Hybridregelung hinterlegter Kesselwirkungsgrad; Skalierung 0,01 laut Hersteller.",
-    "primary_energy_cop_threshold": "COP-Grenze, oberhalb der die Wärmepumpe bei der Strategie Primärenergie freigegeben wird.",
+    "electricity_high_tariff": "Strompreis im Hochtarif (HP062) in Cent laut Anleitung; Displaybereich 1–250. Registerwert nur lesend; führende Bank und Schreibwirkung nicht verifiziert.",
+    "electricity_low_tariff": "Strompreis im Niedertarif (HP063) in Cent laut Anleitung; Displaybereich 1–250. Registerwert nur lesend; führende Bank und Schreibwirkung nicht verifiziert.",
+    "fossil_price": "Gaspreis je m³ oder Ölpreis je Liter (HP064) in Cent laut Anleitung; Displaybereich 1–250. Registerwert nur lesend; führende Bank und Schreibwirkung nicht verifiziert.",
+    "electricity_co2_heat": "CO₂-Faktor für Strom im Heizbetrieb (HP065); Displaybereich 0–100. Die physikalische Einheit ist nicht belegt; Registerrohwert nur lesend.",
+    "electricity_co2_dhw": "CO₂-Faktor für Strom bei der Warmwasserbereitung (HP066); Displaybereich 0–100. Die physikalische Einheit ist nicht belegt; Registerrohwert nur lesend.",
+    "fossil_co2": "CO₂-Faktor für Gas oder Öl (HP067); Displaybereich 0–100. Die physikalische Einheit ist nicht belegt; Registerrohwert nur lesend.",
+    "boiler_efficiency": "Hyb η Gerät (HP068): Wirkungsgrad des Zusatzgeräts in Prozent; Displaybereich 50–150 %. Das Display nennt ein Elektrogerät, die GTW-08-Liste einen Kessel. Die konkrete Zuordnung und Schreibwirkung sind nicht geklärt; nur lesend.",
+    "primary_energy_cop_threshold": "COP-Grenze HP054, oberhalb der die Wärmepumpe bei primärenergiegeführtem Hybridbetrieb freigegeben wird. Am Gerät 1,0–5,0 in 0,1-Schritten; nur lesend, Registerbank und Schreibwirkung ungeprüft.",
 }
 
 _DESCRIPTIONS_EN: Final = {
@@ -112,8 +113,8 @@ _DESCRIPTIONS_EN: Final = {
     "electricity_co2_heat": "Configured CO₂ factor for electricity in heating mode; vendor unit unspecified, raw value.",
     "electricity_co2_dhw": "Configured CO₂ factor for electricity in domestic-hot-water mode; vendor unit unspecified, raw value.",
     "fossil_co2": "Configured CO₂ factor for gas or oil; vendor unit unspecified, raw value.",
-    "boiler_efficiency": "Boiler efficiency configured in the hybrid controller; vendor scale factor 0.01.",
-    "primary_energy_cop_threshold": "COP threshold above which the heat pump is allowed when primary-energy strategy is selected.",
+    "boiler_efficiency": "Hybrid device efficiency HP068 in percent, displayed range 50–150%. The HMI says electric device, the GTW-08 list says boiler; exact bank and write effect remain unverified. Read only.",
+    "primary_energy_cop_threshold": "COP threshold HP054 for primary-energy hybrid mode; appliance display range 1.0–5.0 in 0.1 steps. Read only pending bank and write verification.",
 }
 
 IWR_VERIFIED_READ_SENSORS: Final[dict[str, dict[str, Any]]] = {}
@@ -138,7 +139,9 @@ for _key in IWR_VERIFIED_READ_REGISTERS:
         _config.update(device_class="duration", unit="h", state_class="measurement")
     elif _key == "backup_stage_start_delay":
         _config.update(device_class="duration", unit="min", state_class="measurement")
-    elif _field in {"boiler_efficiency", "primary_energy_cop_threshold"}:
+    elif _field == "boiler_efficiency":
+        _config.update(unit="%", state_class="measurement")
+    elif _field == "primary_energy_cop_threshold":
         _config["state_class"] = "measurement"
     # Keep prices as plain diagnostics: the manual supplies a tariff unit,
     # but the Modbus bank/scale has not been validated on this installation.

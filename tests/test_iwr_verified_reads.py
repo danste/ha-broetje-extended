@@ -54,7 +54,7 @@ class VerifiedIwrReadsTest(unittest.TestCase):
             "backup_stage_start_delay": (488, "uint16", 1),
             "hybrid_mode_appliance": (464, "uint8", 1),
             "hybrid_mode_backup": (9221, "uint8", 1),
-            "hybrid_boiler_efficiency_appliance": (471, "uint8", 0.01),
+            "hybrid_boiler_efficiency_appliance": (471, "uint8", 1),
             "hybrid_primary_energy_cop_threshold_backup": (9229, "uint16", 0.01),
         }
         for key, (address, dtype, scale) in expected.items():
@@ -136,7 +136,7 @@ class VerifiedIwrReadsTest(unittest.TestCase):
             "dhw_maximum_production_time": (1, 10),
             "backup_stage_start_delay": (0, 600),
             "zone1_night_setback": (5.0, 30.0),
-            "zone1_max_flow_setpoint": (7.0, 90.0),
+            "zone1_max_flow_setpoint": (7.0, 95.0),
             "zone2_dhw_hysteresis": (0.0, 40.0),
         }
         for key, bounds in expected.items():
@@ -146,6 +146,14 @@ class VerifiedIwrReadsTest(unittest.TestCase):
                 self.assertTrue(register["writable"])
                 self.assertIn(key, config["numbers"])
                 self.assertNotIn(key, config["sensors"])
+        self.assertEqual(
+            config["register_map"]["zone3_max_flow_setpoint"]["max_by_zone_type"],
+            {1: 90.0, 2: 95.0},
+        )
+        self.assertEqual(
+            config["register_map"]["zone3_max_flow_setpoint"]["step_by_zone_type"],
+            {1: 0.1, 2: 1.0},
+        )
         for key in ("ch_enabled", "dhw_enabled", "force_summer_mode"):
             with self.subTest(key=key):
                 self.assertIn(key, config["selects"])

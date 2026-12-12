@@ -74,6 +74,22 @@ class IwrWritePolicyTest(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 policy.validate_value(key, value, config)
 
+    def test_mixed_circuit_display_bounds_do_not_expand_direct_circuit(self):
+        config = {
+            "type": "holding", "count": 1, "writable": True,
+            "data_type": "uint16", "scale": 0.01,
+            "min": 7.0, "max": 95.0, "step": 0.1,
+            "max_by_zone_type": {1: 90.0, 2: 95.0},
+            "step_by_zone_type": {1: 0.1, 2: 1.0},
+        }
+        key = "zone3_max_flow_setpoint"
+        self.assertEqual(policy.validate_zone_value(key, 90.0, config, 1), 9000)
+        self.assertEqual(policy.validate_zone_value(key, 95.0, config, 2), 9500)
+        for value, zone_type in ((90.1, 1), (95.1, 2), (94.5, 2)):
+            with self.subTest(value=value, zone_type=zone_type):
+                with self.assertRaises(ValueError):
+                    policy.validate_zone_value(key, value, config, zone_type)
+
     def test_additional_allowlist_is_exact(self):
         for key in (
             "dhw_minimum_heating_time", "dhw_maximum_production_time",
@@ -83,7 +99,7 @@ class IwrWritePolicyTest(unittest.TestCase):
             "zone1_heating_control_strategy",
         ):
             self.assertTrue(policy.is_permitted_control(key))
-        self.assertEqual(policy.permitted_zone_types("zone1_max_flow_setpoint"), {1})
+        self.assertEqual(policy.permitted_zone_types("zone1_max_flow_setpoint"), {1, 2})
         self.assertEqual(policy.permitted_zone_types("zone2_dhw_hysteresis"), {3})
         for key in ("zone1_holiday_start", "zone2_dhw_antilegionella_setpoint", "hybrid_mode_appliance"):
             self.assertFalse(policy.is_permitted_control(key))

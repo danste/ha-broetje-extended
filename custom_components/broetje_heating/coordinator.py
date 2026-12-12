@@ -38,6 +38,7 @@ from .iwr_write_policy import (
     is_permitted_control,
     permitted_zone_types,
     validate_value,
+    validate_zone_value,
     zone_number,
 )
 from .zone_display import (
@@ -699,6 +700,10 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     raise HomeAssistantError(
                         "Bedienelement passt nicht zum aktiven Heizkreis"
                     )
+                try:
+                    validate_zone_value(register_key, value, config, zone_words[0])
+                except ValueError as err:
+                    raise HomeAssistantError(str(err)) from err
                 if register_key.endswith(
                     (
                         "dhw_comfort_setpoint",

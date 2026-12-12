@@ -95,6 +95,17 @@ class BroetjeNumber(BroetjeEntity, NumberEntity):
             self._attr_native_max_value = reg_config["max"]
         if "step" in reg_config:
             self._attr_native_step = reg_config["step"]
+        if (max_by_zone_type := reg_config.get("max_by_zone_type")) and (
+            zone_number := entity_config.get("zone_number")
+        ):
+            zone_type = (coordinator.data or {}).get(f"zone{zone_number}_zone_type")
+            if zone_type is not None:
+                self._attr_native_max_value = max_by_zone_type.get(
+                    int(zone_type), self._attr_native_max_value
+                )
+                self._attr_native_step = reg_config.get("step_by_zone_type", {}).get(
+                    int(zone_type), reg_config.get("step", 1)
+                )
 
     @property
     def native_value(self) -> float | None:

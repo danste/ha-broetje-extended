@@ -321,7 +321,7 @@ _DOCUMENTED_HMI_RANGES: Final = {
     "dhw_maximum_production_time": "1 bis 10 h (BLW-Split-C-Anleitung)",
     "backup_stage_start_delay": "0 = Automatik oder 1 bis 600 min (BLW-Split-C-Anleitung)",
     "zone_night_setback": "5 bis 30 °C (BLW-Split-C-Anleitung)",
-    "zone_max_flow_setpoint": "7 bis 90 °C, nur direkter Heizkreis A (BLW-Split-C-Anleitung)",
+    "zone_max_flow_setpoint": "Direkter Heizkreis: 7 bis 90 °C (BLW-Split-C-Anleitung); Mischerheizkreis: 7 bis 95 °C (Display der BLW Split C)",
     "zone_dhw_hysteresis": "0 bis 40 °C (BLW-Split-C-Anleitung)",
 }
 
@@ -2849,8 +2849,10 @@ def _build_zone_registers(zones: list[int]) -> dict[str, Any]:
             "scale": IWR_SCALE_TEMP,
             "writable": True,
             "min": 7.0,
-            "max": 90.0,
+            "max": 95.0,
             "step": 0.1,
+            "max_by_zone_type": {1: 90.0, 2: 95.0},
+            "step_by_zone_type": {1: 0.1, 2: 1.0},
         }
         # 673 - Cooling mixing circuit flow setpoint (UINT16, 0.01°C)
         registers[f"{prefix}_cooling_mixing_setpoint"] = {

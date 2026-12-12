@@ -18,7 +18,7 @@ _ZONE_CONTROL_TYPES = {
     "dhw_reduced_setpoint": {3},
     "dhw_holiday_setpoint": {3},
     "night_setback": {1, 2},
-    "max_flow_setpoint": {1},
+    "max_flow_setpoint": {1, 2},
     "dhw_hysteresis": {3},
     "heating_control_strategy": {1, 2},
 }
@@ -94,3 +94,25 @@ def validate_value(register_key: str, value: float, config: dict[str, Any]) -> i
     if register_key in {"ch_enabled", "dhw_enabled", "force_summer_mode"} and raw not in {0, 1}:
         raise ValueError("Unbekannter Schaltzustand")
     return raw & 0xFFFF if dtype == "int16" else raw
+
+
+def validate_zone_value(
+    register_key: str, value: float, config: dict[str, Any], zone_type: int
+) -> int:
+    """Apply live zone-type-specific bounds before a Modbus write."""
+    max_by_type = config.get("max_by_zone_type")
+    if not max_by_type:
+        return validate_value(register_key, value, config)
+    if zone_type not in max_by_type:
+        raise ValueError("Heizkreistyp hat keinen freigegebenen Wertebereich")
+    return validate_value(
+        register_key,
+        value,
+        {
+            **config,
+            "max": max_by_type[zone_type],
+            "step": config.get("step_by_zone_type", {}).get(
+                zone_type, config.get("step", 1)
+            ),
+        },
+    )

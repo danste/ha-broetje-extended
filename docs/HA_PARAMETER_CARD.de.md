@@ -33,12 +33,16 @@ bestätigt zusätzlich Bereiche für die TWW-Zusatzerzeuger-Verzögerungen
 Sommer-/Winter- und Frostschutzschwellen (AP073: 10–30,5 °C,
 AP075: 0–20 °C, AP080: −30–30,5 °C). Ihre HA-Registerzuordnung ist noch
 nicht verifiziert; eine HMI-Grenze allein ist keine geprüfte
-Modbus-Schreibfreigabe. Für HP031, HP054, Hybridpreise/-faktoren,
-Leisemodus-Uhrzeiten und den maximalen Vorlauf von CIRCB fehlen weiterhin
-modellgenaue Grenzen oder die verifizierte Buskodierung. Die Videos zeigen
-hier aktuelle Einstellungen, keine Endpunkte der Eingabefelder. Bereiche
-aus der verwandten Split-K-Anleitung sind im Grenzwertdokument getrennt
-gekennzeichnet.
+Modbus-Schreibfreigabe. Neue Videos vom 12. Dezember 2026 zeigen die
+Eingabegrenzen am konkreten Gerät: CIRCB-Vorlauf 7–95 °C, HP031
+0–600 min, HP054 1,0–5,0, HP062–064 je 1–250, HP065–067 je 0–100
+und HP068 50–150 %. Der CIRCB-Vorlauf ist nun auch in HA mit
+kreistypabhängiger Obergrenze schreibbar. Für HP031 fehlt die eindeutige
+GTW-08-Registerzuordnung; Hybridwerte bleiben wegen ungeklärter führender
+Registerbank und Schreibwirkung lesend. Die Leisemodus-Uhrzeiten zeigen
+zehnminütige HMI-Schritte, sind aber nicht zum Schreiben freigegeben.
+Die Heizkennlinien-Grafik zeigt nur aktuelle Werte und keine
+Eingabegrenzen für Steigung oder Fußpunkte.
 
 Die normale Home-Assistant-Entitätenkarte zeigt das Attribut `beschreibung`
 nicht dauerhaft. Diese Integration liefert deshalb die optionale Karte
@@ -47,9 +51,9 @@ einer Zeile; „Einstellung öffnen“ öffnet für Zahlen und Auswahlen die nor
 HA-Bedienoberfläche. Ohne diese Dashboard-Karte bleiben die Erklärungen in den
 Entitätsdetails abrufbar, aber nicht ständig sichtbar.
 
-Nach Installation von Version 0.4.22b1 und HA-Neustart unter **Einstellungen →
+Nach Installation von Version 0.4.22b2 und HA-Neustart unter **Einstellungen →
 Dashboards → Ressourcen** die JavaScript-Ressource
-`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.22b1` als
+`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.22b2` als
 **JavaScript-Modul** ergänzen. Dann eine manuelle Dashboard-Karte anlegen:
 
 ```yaml
@@ -78,7 +82,7 @@ Nur folgende IWR-Register sind als Standard-Bedienelemente freigegeben:
 | TWW Mindest-Heizzeit / Höchstdauer | 477 / 478 | 0–10 h bzw. 1–10 h; ganze Stunden |
 | Startverzögerung Zusatzstufe | 488 | 0 = Automatik oder 1–600 min |
 | Nacht-Sollwert Heizkreis | 655 + 512 je Zone | Nur Heizkreise, 5–30 °C; HA-Schritt 0,1 °C |
-| Maximaler Vorlauf Heizkreis A | 672 | Nur direkter Heizkreis A, 7–90 °C; HA-Schritt 0,1 °C |
+| Maximaler Vorlauf Heizkreis A/B | 672 + 512 je Zone | Direkter Kreis 7–90 °C (HA-Schritt 0,1 °C); Mischerheizkreis 7–95 °C in ganzen Grad laut Display |
 | Warmwasser-Hysterese | 680 + 512 je Zone | Nur Warmwasserzone, 0–40 °C; HA-Schritt 0,1 °C |
 | Bivalenztemperatur HP000 | 487 | −10 bis +20 °C; HA-Schritt 0,1 °C |
 | Heizen / Warmwasser freigeben | 500 / 501 | Aus/Ein; WARNUNG: Abschalten unterbricht die jeweilige Versorgung |
@@ -111,7 +115,7 @@ fünf Sekunden. Der Debug-Schreibdienst bleibt gesperrt. **Es wurde kein
 Schreibvorgang an der realen Heizung getestet.**
 
 Die Videos zeigen weitere am Display bedienbare Installateurparameter, unter
-anderem Heizkurve, maximale Vorlauftemperatur, Hybridpreise,
+anderem Heizkurve, Hybridpreise,
 Pumpengrenzen, Sperreingänge, Legionellenschutz und Zeitprogramme. Diese sind
 derzeit nicht als HA-Schreibbefehle freigegeben: Für sie fehlen teils genaue
 HMI-Grenzen, Auswirkungen/Abhängigkeiten, eine geprüfte Bank-Zuordnung oder
