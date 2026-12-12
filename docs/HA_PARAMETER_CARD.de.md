@@ -49,6 +49,8 @@ auch die Leisemodus-Stufe HP058 ist als Auswahl verfügbar. Ein physischer
 Schreibtest an der laufenden Anlage wurde nicht durchgeführt.
 Die Heizkennlinien-Grafik zeigt nur aktuelle Werte und keine
 Eingabegrenzen für Steigung oder Fußpunkte.
+Der genaue Nachweis- und Freigabeweg für diese und weitere offene Werte steht
+in [WRITE_RELEASE_PLAN.de.md](./WRITE_RELEASE_PLAN.de.md).
 
 Die normale Home-Assistant-Entitätenkarte zeigt das Attribut `beschreibung`
 nicht dauerhaft. Diese Integration liefert deshalb die optionale Karte
