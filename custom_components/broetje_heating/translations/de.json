@@ -192,60 +192,60 @@
         "name": "Startverzögerung der nächsten Zusatzstufe"
       },
       "hybrid_mode_appliance": {
-        "name": "Hybridmodus (Gerät)",
+        "name": "Hybridmodus (Gerätebank)",
         "state": {"disabled":"Aus","cost":"Kostenoptimiert","primary_energy":"Primärenergieoptimiert","co2":"CO₂-optimiert"}
       },
       "hybrid_electricity_high_tariff_appliance": {
-        "name": "Strompreis Hochtarif (Gerät)"
+        "name": "Strompreis Hochtarif (Gerätebank)"
       },
       "hybrid_electricity_low_tariff_appliance": {
-        "name": "Strompreis Niedertarif (Gerät)"
+        "name": "Strompreis Niedertarif (Gerätebank)"
       },
       "hybrid_fossil_price_appliance": {
-        "name": "Gas- oder Ölpreis (Gerät)"
+        "name": "Gas- oder Ölpreis (Gerätebank)"
       },
       "hybrid_electricity_co2_heat_appliance": {
-        "name": "CO₂-Faktor Strom Heizen (Gerät)"
+        "name": "CO₂-Faktor Strom Heizen (Gerätebank)"
       },
       "hybrid_electricity_co2_dhw_appliance": {
-        "name": "CO₂-Faktor Strom Warmwasser (Gerät)"
+        "name": "CO₂-Faktor Strom Warmwasser (Gerätebank)"
       },
       "hybrid_fossil_co2_appliance": {
-        "name": "CO₂-Faktor Gas/Öl (Gerät)"
+        "name": "CO₂-Faktor Gas/Öl (Gerätebank)"
       },
       "hybrid_boiler_efficiency_appliance": {
-        "name": "Kesselwirkungsgrad (Gerät)"
+        "name": "HP068 Wirkungsgrad (Gerätebank; Nutzung unklar)"
       },
       "hybrid_primary_energy_cop_threshold_appliance": {
-        "name": "COP-Grenze Primärenergie (Gerät)"
+        "name": "COP-Grenze Primärenergie (Gerätebank)"
       },
       "hybrid_mode_backup": {
-        "name": "Hybridmodus (Zusatzerzeuger)",
+        "name": "Hybridmodus (Hybrid-Bank)",
         "state": {"disabled":"Aus","cost":"Kostenoptimiert","primary_energy":"Primärenergieoptimiert","co2":"CO₂-optimiert"}
       },
       "hybrid_electricity_high_tariff_backup": {
-        "name": "Strompreis Hochtarif (Zusatzerzeuger)"
+        "name": "Strompreis Hochtarif (Hybrid-Bank)"
       },
       "hybrid_electricity_low_tariff_backup": {
-        "name": "Strompreis Niedertarif (Zusatzerzeuger)"
+        "name": "Strompreis Niedertarif (Hybrid-Bank)"
       },
       "hybrid_fossil_price_backup": {
-        "name": "Gas- oder Ölpreis (Zusatzerzeuger)"
+        "name": "Gas- oder Ölpreis (Hybrid-Bank)"
       },
       "hybrid_electricity_co2_heat_backup": {
-        "name": "CO₂-Faktor Strom Heizen (Zusatzerzeuger)"
+        "name": "CO₂-Faktor Strom Heizen (Hybrid-Bank)"
       },
       "hybrid_electricity_co2_dhw_backup": {
-        "name": "CO₂-Faktor Strom Warmwasser (Zusatzerzeuger)"
+        "name": "CO₂-Faktor Strom Warmwasser (Hybrid-Bank)"
       },
       "hybrid_fossil_co2_backup": {
-        "name": "CO₂-Faktor Gas/Öl (Zusatzerzeuger)"
+        "name": "CO₂-Faktor Gas/Öl (Hybrid-Bank)"
       },
       "hybrid_boiler_efficiency_backup": {
-        "name": "Kesselwirkungsgrad (Zusatzerzeuger)"
+        "name": "HP068 Wirkungsgrad (Hybrid-Bank; Nutzung unklar)"
       },
       "hybrid_primary_energy_cop_threshold_backup": {
-        "name": "COP-Grenze Primärenergie (Zusatzerzeuger)"
+        "name": "COP-Grenze Primärenergie (Hybrid-Bank)"
       },
       "hc1_operating_mode": {
         "name": "HK1 Betriebsart",

@@ -98,6 +98,15 @@ class VerifiedIwrReadsTest(unittest.TestCase):
                     platform = "number" if key in {"backup_block_outdoor_temperature", "dhw_minimum_heating_time", "dhw_maximum_production_time", "backup_stage_start_delay"} else "sensor"
                     self.assertTrue(names[platform][key]["name"])
 
+    def test_unproven_hp068_read_only_and_mirrored_bank_hidden_by_default(self):
+        classification = self.extra.IWR_VERIFIED_READ_CLASSIFICATION
+        self.assertEqual(classification["hybrid_mode_appliance"], ("diagnostic", False))
+        self.assertEqual(classification["hybrid_mode_backup"], ("diagnostic", True))
+        for key, enabled in (("hybrid_boiler_efficiency_appliance", False), ("hybrid_boiler_efficiency_backup", True)):
+            self.assertEqual(classification[key], ("diagnostic", enabled))
+            self.assertFalse(self.extra.IWR_VERIFIED_READ_REGISTERS[key]["writable"])
+            self.assertIn("ungeklärt", self.extra.IWR_VERIFIED_READ_SENSORS[key]["description_de"])
+
     def test_absent_precise_price_registers_not_added(self):
         config = self.iwr.get_iwr_device_config(zones=[1, 2, 3])
         for key in (

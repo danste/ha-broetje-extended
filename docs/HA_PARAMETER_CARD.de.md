@@ -39,7 +39,11 @@ Eingabegrenzen am konkreten Gerät: CIRCB-Vorlauf 7–95 °C, HP031
 und HP068 50–150 %. Der CIRCB-Vorlauf ist nun auch in HA mit
 kreistypabhängiger Obergrenze schreibbar. Für HP031 fehlt die eindeutige
 GTW-08-Registerzuordnung; Hybridwerte bleiben wegen ungeklärter führender
-Registerbank und Schreibwirkung lesend. Die Leisemodus-Uhrzeiten zeigen
+Registerbank und Schreibwirkung lesend. Bei HP068 widersprechen sich
+verwandte Modellanleitungen („Kesselwirkungsgrad im Hybridsystem“ versus
+„Nicht verwendet“); die modellgenaue Anleitung nennt ihn nicht in der
+Hybridstrategie-Tabelle. Daher bleibt HP068 in der Hybrid-Bank lesbar, aber
+nicht schreibbar; eine Regelwirkung ist nicht belegt. Die Leisemodus-Uhrzeiten zeigen
 zehnminütige HMI-Schritte, sind aber nicht zum Schreiben freigegeben.
 Die Heizkennlinien-Grafik zeigt nur aktuelle Werte und keine
 Eingabegrenzen für Steigung oder Fußpunkte.
@@ -51,9 +55,9 @@ einer Zeile; „Einstellung öffnen“ öffnet für Zahlen und Auswahlen die nor
 HA-Bedienoberfläche. Ohne diese Dashboard-Karte bleiben die Erklärungen in den
 Entitätsdetails abrufbar, aber nicht ständig sichtbar.
 
-Nach Installation von Version 0.4.22b2 und HA-Neustart unter **Einstellungen →
+Nach Installation von Version 0.4.22b3 und HA-Neustart unter **Einstellungen →
 Dashboards → Ressourcen** die JavaScript-Ressource
-`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.22b2` als
+`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.22b3` als
 **JavaScript-Modul** ergänzen. Dann eine manuelle Dashboard-Karte anlegen:
 
 ```yaml

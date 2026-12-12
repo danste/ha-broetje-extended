@@ -192,60 +192,60 @@
         "name": "Backup stage start delay"
       },
       "hybrid_mode_appliance": {
-        "name": "Hybrid mode (appliance)",
+        "name": "Hybrid mode (appliance bank)",
         "state": {"disabled":"Off","cost":"Cost optimized","primary_energy":"Primary-energy optimized","co2":"CO₂ optimized"}
       },
       "hybrid_electricity_high_tariff_appliance": {
-        "name": "Electricity price, high tariff (appliance)"
+        "name": "Electricity price, high tariff (appliance bank)"
       },
       "hybrid_electricity_low_tariff_appliance": {
-        "name": "Electricity price, low tariff (appliance)"
+        "name": "Electricity price, low tariff (appliance bank)"
       },
       "hybrid_fossil_price_appliance": {
-        "name": "Gas or oil price (appliance)"
+        "name": "Gas or oil price (appliance bank)"
       },
       "hybrid_electricity_co2_heat_appliance": {
-        "name": "Electricity CO₂ factor, heating (appliance)"
+        "name": "Electricity CO₂ factor, heating (appliance bank)"
       },
       "hybrid_electricity_co2_dhw_appliance": {
-        "name": "Electricity CO₂ factor, hot water (appliance)"
+        "name": "Electricity CO₂ factor, hot water (appliance bank)"
       },
       "hybrid_fossil_co2_appliance": {
-        "name": "Gas/oil CO₂ factor (appliance)"
+        "name": "Gas/oil CO₂ factor (appliance bank)"
       },
       "hybrid_boiler_efficiency_appliance": {
-        "name": "Boiler efficiency (appliance)"
+        "name": "HP068 efficiency (appliance bank; usage unproven)"
       },
       "hybrid_primary_energy_cop_threshold_appliance": {
-        "name": "Primary-energy COP threshold (appliance)"
+        "name": "Primary-energy COP threshold (appliance bank)"
       },
       "hybrid_mode_backup": {
-        "name": "Hybrid mode (backup controller)",
+        "name": "Hybrid mode (Hybrid bank)",
         "state": {"disabled":"Off","cost":"Cost optimized","primary_energy":"Primary-energy optimized","co2":"CO₂ optimized"}
       },
       "hybrid_electricity_high_tariff_backup": {
-        "name": "Electricity price, high tariff (backup controller)"
+        "name": "Electricity price, high tariff (Hybrid bank)"
       },
       "hybrid_electricity_low_tariff_backup": {
-        "name": "Electricity price, low tariff (backup controller)"
+        "name": "Electricity price, low tariff (Hybrid bank)"
       },
       "hybrid_fossil_price_backup": {
-        "name": "Gas or oil price (backup controller)"
+        "name": "Gas or oil price (Hybrid bank)"
       },
       "hybrid_electricity_co2_heat_backup": {
-        "name": "Electricity CO₂ factor, heating (backup controller)"
+        "name": "Electricity CO₂ factor, heating (Hybrid bank)"
       },
       "hybrid_electricity_co2_dhw_backup": {
-        "name": "Electricity CO₂ factor, hot water (backup controller)"
+        "name": "Electricity CO₂ factor, hot water (Hybrid bank)"
       },
       "hybrid_fossil_co2_backup": {
-        "name": "Gas/oil CO₂ factor (backup controller)"
+        "name": "Gas/oil CO₂ factor (Hybrid bank)"
       },
       "hybrid_boiler_efficiency_backup": {
-        "name": "Boiler efficiency (backup controller)"
+        "name": "HP068 efficiency (Hybrid bank; usage unproven)"
       },
       "hybrid_primary_energy_cop_threshold_backup": {
-        "name": "Primary-energy COP threshold (backup controller)"
+        "name": "Primary-energy COP threshold (Hybrid bank)"
       },
       "hc1_operating_mode": {
         "name": "HC1 Operating mode",

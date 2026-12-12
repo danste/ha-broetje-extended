@@ -74,6 +74,8 @@ _HYBRID_FIELDS: Final = {
 
 for _bank, _addresses in {
     "appliance": (464, 465, 466, 467, 468, 469, 470, 471, 472),
+    # Keep the legacy key suffix for stable HA unique IDs. The XLSX sheet
+    # calls this the Hybrid bank, not a backup-controller bank.
     "backup": (9221, 9222, 9223, 9224, 9225, 9226, 9227, 9228, 9229),
 }.items():
     for (_field, (_dtype, _scale)), _address in zip(
@@ -96,7 +98,7 @@ _DESCRIPTIONS: Final = {
     "electricity_co2_heat": "CO₂-Faktor für Strom im Heizbetrieb (HP065); Displaybereich 0–100. Die physikalische Einheit ist nicht belegt; Registerrohwert nur lesend.",
     "electricity_co2_dhw": "CO₂-Faktor für Strom bei der Warmwasserbereitung (HP066); Displaybereich 0–100. Die physikalische Einheit ist nicht belegt; Registerrohwert nur lesend.",
     "fossil_co2": "CO₂-Faktor für Gas oder Öl (HP067); Displaybereich 0–100. Die physikalische Einheit ist nicht belegt; Registerrohwert nur lesend.",
-    "boiler_efficiency": "Hyb η Gerät (HP068): Wirkungsgrad des Zusatzgeräts in Prozent; Displaybereich 50–150 %. Das Display nennt ein Elektrogerät, die GTW-08-Liste einen Kessel. Die konkrete Zuordnung und Schreibwirkung sind nicht geklärt; nur lesend.",
+    "boiler_efficiency": "HP068: Wirkungsgrad in Prozent; Displaybereich 50–150 %. Die BLW-Split-C-Anleitung nennt HP068 nicht in der Hybridstrategie-Tabelle. Die verwandte Split-K-Anleitung nennt ihn Kesselwirkungsgrad im Hybridsystem; die Split-P-Anleitung nennt ihn nicht verwendet. Die Wirkung für diese konkrete Anlage ist daher ungeklärt. Nur lesend, nicht schreibbar.",
     "primary_energy_cop_threshold": "COP-Grenze HP054, oberhalb der die Wärmepumpe bei primärenergiegeführtem Hybridbetrieb freigegeben wird. Am Gerät 1,0–5,0 in 0,1-Schritten; nur lesend, Registerbank und Schreibwirkung ungeprüft.",
 }
 
@@ -113,7 +115,7 @@ _DESCRIPTIONS_EN: Final = {
     "electricity_co2_heat": "Configured CO₂ factor for electricity in heating mode; vendor unit unspecified, raw value.",
     "electricity_co2_dhw": "Configured CO₂ factor for electricity in domestic-hot-water mode; vendor unit unspecified, raw value.",
     "fossil_co2": "Configured CO₂ factor for gas or oil; vendor unit unspecified, raw value.",
-    "boiler_efficiency": "Hybrid device efficiency HP068 in percent, displayed range 50–150%. The HMI says electric device, the GTW-08 list says boiler; exact bank and write effect remain unverified. Read only.",
+    "boiler_efficiency": "HP068: efficiency in percent, HMI range 50–150%. The BLW Split C hybrid-strategy table omits it; the related Split-K manual calls it boiler efficiency in the hybrid system, whereas the Split-P manual marks it unused. Its effect on this installation is unresolved. Read only; not writable.",
     "primary_energy_cop_threshold": "COP threshold HP054 for primary-energy hybrid mode; appliance display range 1.0–5.0 in 0.1 steps. Read only pending bank and write verification.",
 }
 
@@ -127,6 +129,24 @@ for _key in IWR_VERIFIED_READ_REGISTERS:
         "description_en": _DESCRIPTIONS_EN.get(_key, _DESCRIPTIONS_EN.get(_field)),
         "icon": "mdi:information-outline",
     }
+    if _key.startswith("hybrid_"):
+        if _key.endswith("_backup"):
+            _config["description_de"] += (
+                " Quelle: GTW-08-Hybrid-Bank (92xx); Vorrang bei Änderungen "
+                "nicht nachgewiesen."
+            )
+            _config["description_en"] += (
+                " Source: GTW-08 Hybrid bank (92xx); write authority unverified."
+            )
+        else:
+            _config["description_de"] += (
+                " Quelle: GTW-08-Gerätebank (46x/47x); kann die "
+                "Hybrid-Bank spiegeln und ist standardmäßig ausgeblendet."
+            )
+            _config["description_en"] += (
+                " Source: GTW-08 appliance bank (46x/47x); may mirror "
+                "the Hybrid bank and is hidden by default."
+            )
     if _key.endswith("_backup"):
         _config["sub_device"] = SUBDEV_HYBRID
     if _field == "mode":
@@ -153,6 +173,9 @@ IWR_VERIFIED_READ_CLASSIFICATION: Final = {
         "dhw_minimum_heating_time",
         "dhw_maximum_production_time",
         "backup_stage_start_delay",
-    } else ("diagnostic", True)
+    } else (
+        "diagnostic",
+        not key.startswith("hybrid_") or key.endswith("_backup"),
+    )
     for key in IWR_VERIFIED_READ_SENSORS
 }

@@ -163,7 +163,7 @@ hybrid_fossil_price_appliance,467,1,holding,code-only,Configured gas or oil pric
 hybrid_electricity_co2_heat_appliance,468,1,holding,code-only,"Configured CO₂ factor for electricity in heating mode; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
 hybrid_electricity_co2_dhw_appliance,469,1,holding,code-only,"Configured CO₂ factor for electricity in domestic-hot-water mode; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
 hybrid_fossil_co2_appliance,470,1,holding,code-only,"Configured CO₂ factor for gas or oil; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
-hybrid_boiler_efficiency_appliance,471,1,holding,code-only,Boiler efficiency configured in the hybrid controller; vendor scale factor 0.01.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_boiler_efficiency_appliance,471,1,holding,code-only,HP068 efficiency; model documents conflict; appliance bank disabled by default.,not in CSV,not in CSV,sensors,no,unverified
 hybrid_primary_energy_cop_threshold_appliance,472,1,holding,code-only,COP threshold above which the heat pump is allowed when primary-energy strategy is selected.,not in CSV,not in CSV,sensors,no,unverified
 xlsx_s5_473,473,1,holding,code-only,Blocking input 1 contact logic; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
 xlsx_s5_474,474,1,holding,code-only,Blocking input 2 contact logic; documented read-only diagnostic display.,not in CSV,not in CSV,sensors,no,unverified
@@ -1404,7 +1404,7 @@ hybrid_fossil_price_backup,9224,1,holding,code-only,Configured gas or oil price.
 hybrid_electricity_co2_heat_backup,9225,1,holding,code-only,"Configured CO₂ factor for electricity in heating mode; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
 hybrid_electricity_co2_dhw_backup,9226,1,holding,code-only,"Configured CO₂ factor for electricity in domestic-hot-water mode; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
 hybrid_fossil_co2_backup,9227,1,holding,code-only,"Configured CO₂ factor for gas or oil; vendor unit unspecified, raw value.",not in CSV,not in CSV,sensors,no,unverified
-hybrid_boiler_efficiency_backup,9228,1,holding,code-only,Boiler efficiency configured in the hybrid controller; vendor scale factor 0.01.,not in CSV,not in CSV,sensors,no,unverified
+hybrid_boiler_efficiency_backup,9228,1,holding,code-only,HP068 efficiency in Hybrid bank; model documents conflict; effect unproven.,not in CSV,not in CSV,sensors,no,unverified
 hybrid_primary_energy_cop_threshold_backup,9229,1,holding,code-only,COP threshold above which the heat pump is allowed when primary-energy strategy is selected.,not in CSV,not in CSV,sensors,no,unverified
 cop,9230,1,holding,Appliance - Efficiency,COP,R,R,sensors,no,unverified
 cop_threshold,9231,1,holding,Appliance - Efficiency,COP threshold,R,R,sensors,no,unverified

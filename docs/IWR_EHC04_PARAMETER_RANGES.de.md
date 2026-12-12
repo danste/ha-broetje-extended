@@ -23,7 +23,7 @@
 | HP054, COP-Grenzwert | 1,0–5,0; Schritt 0,1 laut Einstellbildschirm am konkreten Gerät | Lesend; Registerbank und Schreibwirkung nicht verifiziert |
 | HP062–064, Strom- und Gas-/Ölpreise | jeweils 1–250 laut Einstellbildschirmen am konkreten Gerät; Schritt 1 | Lesend; Registerbank und Schreibwirkung nicht verifiziert |
 | HP065–067, CO₂-Faktoren | jeweils 0–100 laut Einstellbildschirmen am konkreten Gerät; Schritt 1 | Lesend; Registerbank und Schreibwirkung nicht verifiziert |
-| HP068, Wirkungsgrad des Zusatzgeräts | 50–150 % laut Einstellbildschirm am konkreten Gerät | Lesend; Registerbank und Schreibwirkung nicht verifiziert |
+| HP068, Wirkungsgrad laut Display | 50–150 % laut Einstellbildschirm am konkreten Gerät | Hybrid-Bank lesbar, nicht schreibbar; Gerätebank standardmäßig deaktiviert. Die BLW-Split-C-Anleitung erwähnt HP068 nicht in der Hybridstrategie-Tabelle. Die [BLW-Split-K-Anleitung, S. 96](https://polo.broetje.de/pdf/7682766.pdf#page=96) nennt „Kesselwirkungsgrad im Hybridsystem“; die [BLW-Split-P-Anleitung, S. 82](https://polo.broetje.de/pdf/not-7684558-06.pdf#page=82) sagt „Nicht verwendet“. Die Regelwirkung dieser Anlage ist damit ungeklärt. |
 | HP094/095, Beginn/Ende Leisemodus | Display zeigt Stunden 00–23 und Minuten in Zehn-Minuten-Schritten | Busrohwerte passen lokal zum Zehn-Minuten-Raster; nur lesend, keine Schreibfreigabe |
 | HP047/048, Verzögerung bei Außen-Temperaturgrenzen | 0–60 min | Lesend |
 | HP049/050, Außen-Temperaturgrenzen | −30–0 °C / −30–20 °C | Lesend |
