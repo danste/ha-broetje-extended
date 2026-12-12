@@ -188,67 +188,64 @@
         "name": "Backup heater type",
         "state": {"none":"None","electric_one_stage":"Electric, one stage","electric_two_stage":"Electric, two stages","boiler":"Boiler"}
       },
-      "backup_block_outdoor_temperature": {
-        "name": "Backup lockout outdoor temperature"
-      },
       "backup_stage_start_delay": {
         "name": "Backup stage start delay"
       },
       "hybrid_mode_appliance": {
-        "name": "Hybrid mode (appliance)",
+        "name": "Hybrid mode (appliance bank)",
         "state": {"disabled":"Off","cost":"Cost optimized","primary_energy":"Primary-energy optimized","co2":"CO₂ optimized"}
       },
       "hybrid_electricity_high_tariff_appliance": {
-        "name": "Electricity price, high tariff (appliance)"
+        "name": "Electricity price, high tariff (appliance bank)"
       },
       "hybrid_electricity_low_tariff_appliance": {
-        "name": "Electricity price, low tariff (appliance)"
+        "name": "Electricity price, low tariff (appliance bank)"
       },
       "hybrid_fossil_price_appliance": {
-        "name": "Gas or oil price (appliance)"
+        "name": "Gas or oil price (appliance bank)"
       },
       "hybrid_electricity_co2_heat_appliance": {
-        "name": "Electricity CO₂ factor, heating (appliance)"
+        "name": "Electricity CO₂ factor, heating (appliance bank)"
       },
       "hybrid_electricity_co2_dhw_appliance": {
-        "name": "Electricity CO₂ factor, hot water (appliance)"
+        "name": "Electricity CO₂ factor, hot water (appliance bank)"
       },
       "hybrid_fossil_co2_appliance": {
-        "name": "Gas/oil CO₂ factor (appliance)"
+        "name": "Gas/oil CO₂ factor (appliance bank)"
       },
       "hybrid_boiler_efficiency_appliance": {
-        "name": "Boiler efficiency (appliance)"
+        "name": "HP068 efficiency (appliance bank; usage unproven)"
       },
       "hybrid_primary_energy_cop_threshold_appliance": {
-        "name": "Primary-energy COP threshold (appliance)"
+        "name": "Primary-energy COP threshold (appliance bank)"
       },
       "hybrid_mode_backup": {
-        "name": "Hybrid mode (backup controller)",
+        "name": "Hybrid mode (Hybrid bank)",
         "state": {"disabled":"Off","cost":"Cost optimized","primary_energy":"Primary-energy optimized","co2":"CO₂ optimized"}
       },
       "hybrid_electricity_high_tariff_backup": {
-        "name": "Electricity price, high tariff (backup controller)"
+        "name": "Electricity price, high tariff (Hybrid bank)"
       },
       "hybrid_electricity_low_tariff_backup": {
-        "name": "Electricity price, low tariff (backup controller)"
+        "name": "Electricity price, low tariff (Hybrid bank)"
       },
       "hybrid_fossil_price_backup": {
-        "name": "Gas or oil price (backup controller)"
+        "name": "Gas or oil price (Hybrid bank)"
       },
       "hybrid_electricity_co2_heat_backup": {
-        "name": "Electricity CO₂ factor, heating (backup controller)"
+        "name": "Electricity CO₂ factor, heating (Hybrid bank)"
       },
       "hybrid_electricity_co2_dhw_backup": {
-        "name": "Electricity CO₂ factor, hot water (backup controller)"
+        "name": "Electricity CO₂ factor, hot water (Hybrid bank)"
       },
       "hybrid_fossil_co2_backup": {
-        "name": "Gas/oil CO₂ factor (backup controller)"
+        "name": "Gas/oil CO₂ factor (Hybrid bank)"
       },
       "hybrid_boiler_efficiency_backup": {
-        "name": "Boiler efficiency (backup controller)"
+        "name": "HP068 efficiency (Hybrid bank; usage unproven)"
       },
       "hybrid_primary_energy_cop_threshold_backup": {
-        "name": "Primary-energy COP threshold (backup controller)"
+        "name": "Primary-energy COP threshold (Hybrid bank)"
       },
       "hc1_operating_mode": {
         "name": "HC1 Operating mode",
@@ -1659,6 +1656,15 @@
       }
     },
     "number": {
+      "dhw_minimum_heating_time": {"name": "Minimum heating time before DHW (DP048)"},
+      "dhw_maximum_production_time": {"name": "Maximum DHW production time (DP047)"},
+      "backup_stage_start_delay": {"name": "Backup stage start delay (HP030)"},
+      "zone_night_setback": {"name": "Night setback setpoint"},
+      "zone_max_flow_setpoint": {"name": "Maximum flow setpoint (CP000)"},
+      "zone_dhw_hysteresis": {"name": "DHW hysteresis (DP120)"},
+      "backup_block_outdoor_temperature": {
+        "name": "Bivalence temperature (HP000)"
+      },
       "buffer_hysteresis_start": {
         "name": "Buffer tank hysteresis start"
       },
@@ -1703,6 +1709,13 @@
       }
     },
     "select": {
+      "zone_heating_control_strategy": {"name": "Heating control strategy", "state": {"auto": "Automatic", "room": "Room", "outdoor": "Outdoor", "outdoor_and_room": "Outdoor and room"}},
+      "ch_enabled": {"name": "Enable space heating", "state": {"off": "Off", "on": "On"}},
+      "dhw_enabled": {"name": "Enable hot water", "state": {"off": "Off", "on": "On"}},
+      "force_summer_mode": {"name": "Force summer mode", "state": {"off": "Off", "on": "On"}},
+      "quiet_mode_level": {"name": "Quiet mode level (HP058)", "state": {"off": "Off", "level_1": "Level 1", "level_2": "Level 2", "level_3": "Level 3", "level_4": "Level 4", "level_5": "Level 5"}},
+      "quiet_start_time": {"name": "Quiet mode start (HP094)"},
+      "quiet_end_time": {"name": "Quiet mode end (HP095)"},
       "buffer_control_strategy": {
         "name": "Buffer tank control strategy",
         "state": {

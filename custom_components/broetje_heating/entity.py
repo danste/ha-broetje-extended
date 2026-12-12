@@ -121,11 +121,28 @@ class BroetjeEntity(CoordinatorEntity[BroetjeModbusCoordinator]):
         )
         if description := entity_config.get("description_de"):
             attrs["beschreibung"] = description
+        if self._register_key == "backup_block_outdoor_temperature" and (
+            raw := self.coordinator.raw_register_words.get(self._register_key)
+        ) is not None:
+            attrs["modbus_rohwert"] = raw
         if self._entity_key in self.coordinator.numbers:
-            attrs["hmi_wertebereich"] = "nicht verifiziert"
+            attrs["hmi_wertebereich"] = entity_config.get("hmi_range", "nicht verifiziert")
+            max_value = reg_config.get("max")
+            step_value = reg_config.get("step")
+            if (max_by_zone_type := reg_config.get("max_by_zone_type")) and (
+                self._zone_number is not None
+            ):
+                zone_type = (self.coordinator.data or {}).get(
+                    f"zone{self._zone_number}_zone_type"
+                )
+                if zone_type is not None:
+                    max_value = max_by_zone_type.get(int(zone_type), max_value)
+                    step_value = reg_config.get("step_by_zone_type", {}).get(
+                        int(zone_type), step_value
+                    )
             attrs["ha_schutzbereich"] = (
-                f"{reg_config['min']}–{reg_config['max']} "
-                f"(Schritt {reg_config['step']}; keine bestätigten Display-Grenzen)"
+                f"{reg_config['min']}–{max_value} "
+                f"(Schritt {step_value}; HA-Begrenzung)"
             ) if all(key in reg_config for key in ("min", "max", "step")) else "nicht festgelegt"
         elif self._entity_key in self.coordinator.sensors and reg_config.get("writable"):
             attrs["hmi_wertebereich"] = "nicht verifiziert; nur lesend in HA"

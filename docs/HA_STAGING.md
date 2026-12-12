@@ -1,66 +1,25 @@
 # Home Assistant staging and comparison
 
-This development branch builds an installable **read-only preview**. All Modbus
-write methods reject calls before connecting to the gateway; the raw debug
-write service is not registered. Existing number, select and climate entities
-may still be visible, but their write actions intentionally fail in this
-preview. New diagnostic entities are sensors only.
+This development branch contains a small, allowlisted set of IWR controls,
+including the HP000 bivalence temperature. Other installer and protection
+parameters remain read-only. The unrestricted debug-write service is disabled.
+No live write test on the owner's appliance has been performed. See the
+[German staging guide](HA_STAGING.de.md) for the detailed installation steps.
 
-## Parallel installation?
+The upstream integration and this fork use the same Home Assistant domain,
+`broetje_heating`. Do not install them as separate live integrations against
+one gateway. Compare before and after using the existing config entry.
 
-The upstream integration and this fork both use the same Home Assistant domain,
-`broetje_heating`. They cannot coexist as two independent installations in one
-HA configuration: installing the fork replaces the files loaded for that
-domain. A second config entry in the same domain would also use this same code.
-Renaming the fork to another domain would make its entities separate, but would
-create a second Modbus TCP client. Do not run two live clients against a gateway
-whose connection concurrency has not been demonstrated. For this installation,
-the safe comparison is a **before/after swap using the same config entry**.
+## Git-only installation
 
-## Build and validate locally
+1. Back up Home Assistant and the existing integration files. Record the
+   current entity list and values privately.
+2. Check out the reviewed Git commit, copy
+   `custom_components/broetje_heating/` into the existing HA configuration,
+   and restart Home Assistant. Do not create a second Brötje config entry.
+3. Check logs and representative appliance, DHW, hybrid and zone values.
+   Compare the HP000 raw word and displayed temperature against the appliance
+   display before relying on the control. Do not perform a live write as a
+   staging test.
 
-From the repository root:
-
-```text
-python -m unittest discover -s tests -v
-python tools/build_ha_package.py
-```
-
-The second command produces `dist/broetje-heating-0.4.16b1.zip` with exactly
-`custom_components/broetje_heating/` inside. `dist/` and private `diagnostics/`
-are git-ignored; no connection details or bus capture enter the archive.
-Check the SHA-256 printed by the builder before installation.
-
-## Later installation procedure (not performed by this branch)
-
-1. Make a Home Assistant backup and preserve the current
-   `config/custom_components/broetje_heating/` directory separately. Record the
-   current entity list/status for comparison. The existing private read-only
-   registry/recorder inspector in `tools/inspect_ha_entities.py` can do that;
-   its output must remain in ignored `diagnostics/`.
-2. Stop Home Assistant or schedule a maintenance window. Extract the archive
-   into the HA configuration directory so that its `custom_components` folder
-   overlays the existing one. Do **not** create a second Brötje config entry.
-   Restart Home Assistant. The existing entry and unique IDs should be reused.
-3. Check the integration log for import/setup errors, then inspect representative
-   temperatures, DHW, hybrid and zone values. Enable opt-in critical sensors
-   individually, not all schedule blocks at once. Do not call number, select,
-   climate or debug write actions; the preview also rejects them in code.
-4. Compare the newly registered and unavailable entities with the preserved
-   baseline. A `unavailable` result may mean a sentinel, an inactive subsystem,
-   or a read error; it is not proof of a defective implementation.
-
-   With two private snapshots from the registry/recorder inspector, run:
-
-   ```text
-   python tools/compare_ha_snapshots.py --before diagnostics/ha-before.json --after diagnostics/ha-after.json --output diagnostics/ha-staging-diff.csv
-   ```
-
-   The comparison file stays private under ignored `diagnostics/`.
-5. To roll back, restore the saved integration directory and restart HA. Do not
-   delete the existing config entry or its entity registry entries.
-
-Do not let HACS update the original integration during this manual test, since
-that could overwrite the preview files. A separate HA test instance can be used
-for UI testing only when it has a replay/simulated Modbus source or verified
-independent gateway access.
+No ZIP package is produced. Private diagnostics remain outside Git.

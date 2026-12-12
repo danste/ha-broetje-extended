@@ -3,6 +3,7 @@
 Dieser Entwicklungsbranch enthält jetzt eine **eng begrenzte IWR-Schreibfreigabe**
 für alltägliche Sollwerte und Betriebsarten. Der rohe Debug-Schreibdienst wird
 weiterhin nicht registriert; die entsprechende Methode bleibt gesperrt.
+HP000 ist jetzt ebenfalls als begrenzter Zahlenregler freigegeben. Andere
 Installateur- und Schutzparameter sind nur lesend. An der realen Heizung wurde
 kein Schreibtest durchgeführt. Vor produktivem Einsatz die Änderungen und die
 [HA-Parameteransicht](HA_PARAMETER_CARD.de.md) prüfen.

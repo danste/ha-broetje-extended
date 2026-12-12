@@ -23,18 +23,21 @@ Bedienelemente**.
 | Warmwasser | Mindest-Heizzeit vor Warmwasser | Mindestdauer des Heizbetriebs vor einer Warmwasserbereitung, in Stunden. |
 | Warmwasser | Maximale Warmwasserbereitungszeit | Obergrenze für einen Warmwasser-Bereitungszyklus, in Stunden. |
 | Zusatzerzeuger | Art des Zusatzerzeugers | Keiner, einstufige/zweistufige Elektroheizung oder Heizkessel. |
-| Zusatzerzeuger | Sperrtemperatur | Oberhalb dieser Außentemperatur ist der Zusatzerzeuger im normalen Heizbetrieb gesperrt. Das ist keine universelle Bivalenztemperatur. |
+| Zusatzerzeuger | Bivalenztemperatur HP000 | Die GTW-08-Herstellerliste ordnet Register 487 ausdrücklich HP000 zu. Oberhalb dieser Außentemperatur bleibt der Zusatzerzeuger im normalen Heizbetrieb gesperrt. In HA als Zahlenregler von −10 bis +20 °C verfügbar; aktuelle Display-Anzeige und Buswert sind noch abzugleichen. Kein Live-Schreibtest. |
 | Zusatzerzeuger | Startverzögerung | Wartezeit bis zur nächsten Zusatzstufe, in Minuten. |
 | Hybridregelung | Hybridmodus | Auswahlstrategie: aus, Kosten, Primärenergie oder CO₂. |
-| Hybridregelung | Strompreis Hoch-/Niedertarif | Hinterlegte Tarifwerte. Die Herstellerliste nennt keine eindeutige Währungseinheit; deshalb werden sie als Rohwerte ohne Währung angezeigt. |
-| Hybridregelung | Gas- oder Ölpreis | Hinterlegter Brennstoffpreis, ebenfalls ohne gesicherte Währungseinheit. |
+| Hybridregelung | Strompreis Hoch-/Niedertarif | Hinterlegte Tarifwerte. Die BLW-Split-C-Anleitung nennt Cent; die Buswerte bleiben bis zum Displayabgleich Rohwerte ohne Währungseinheit. |
+| Hybridregelung | Gas- oder Ölpreis | Hinterlegter Brennstoffpreis in Cent je m³ oder Liter laut BLW-Split-C-Anleitung; Buswert bis zum Displayabgleich ohne Währungseinheit. |
 | Hybridregelung | CO₂-Faktoren | Hinterlegte Faktoren für Strom beim Heizen, Strom bei Warmwasserbereitung und Gas/Öl; ohne gesicherte Einheit als Rohwerte angezeigt. |
-| Hybridregelung | Kesselwirkungsgrad | In der Regelung verwendeter Wert, mit Herstellerfaktor 0,01 skaliert. |
+| Hybridregelung | HP068 Wirkungsgrad | Am Display einstellbarer Prozentwert. Die BLW-Split-C-Anleitung erwähnt ihn nicht in der Hybridstrategie-Tabelle. Die verwandte Split-K-Anleitung nennt „Kesselwirkungsgrad im Hybridsystem“, die Split-P-Anleitung „Nicht verwendet“. Wirkung an dieser Anlage ungeklärt; Hybrid-Bank lesbar, Gerätebank standardmäßig deaktiviert. |
 | Hybridregelung | COP-Grenze Primärenergie | Mindest-COP für die Freigabe der Wärmepumpe bei der Strategie „Primärenergie“. |
 
-Die Hybridparameter existieren in einer **Gerätebank** und einer
-**Zusatzerzeugerbank**. Beide werden getrennt angezeigt; identische Namen
-beweisen nicht, welche Bank die Regelentscheidung steuert. Präzise
+Die Hybridparameter existieren laut GTW-08-Tabellenblättern in einer
+**Gerätebank** (464–472) und einer **Hybrid-Bank** (9221–9229).
+Die möglicherweise gespiegelte Gerätebank ist standardmäßig deaktiviert;
+der interne Schlüssel `_backup` bleibt für stabile HA-Entitäts-IDs bestehen,
+bezeichnet aber keine nachgewiesene Zusatzerzeuger-Regelung. Identische Werte
+beweisen nicht, welche Bank Änderungen steuert. Präzise
 Preisregister werden derzeit nicht als Entitäten angeboten, wenn die Anlage
 dafür nur „kein Wert“ liefert. Ebenso bedeutet eine lesbare Registerantwort
 keine Freigabe zum Schreiben.

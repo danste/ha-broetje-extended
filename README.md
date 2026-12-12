@@ -10,7 +10,7 @@
 
 | Hardware or interface | Status in this fork |
 | --- | --- |
-| BLWSI1116OHC + AWHP 11 TR-2 via IWR/GTW-08 | Primary development target. Display menus, manufacturer documentation and read-only register observations have been compared. Home Assistant operation and live writes still need validation on the installed version. |
+| BLWSI1116OHC + AWHP 11 TR-2 via IWR/GTW-08 | Primary development target. Display menus, manufacturer documentation and read-only register observations have been compared. The owner has used an earlier fork version in Home Assistant; this branch version and live writes remain unvalidated. |
 | Other Brötje systems using IWR/GTW-08 | Register definitions and setup paths remain, but this fork has **not** revalidated their availability, limits or behavior. Do not treat a listed register as proof of support on another appliance. |
 | ISR Plus systems | The inherited ISR code path remains. This fork has not retested the original author's ISR model list. |
 
@@ -21,14 +21,14 @@ The original project lists additional tested models; those are **upstream report
 - Detects active IWR zones using both zone type and function. Normal automatic setup presents only active circuits; manual selection of the 12 technically possible zones remains available for exceptional cases.
 - Lets you give each selected zone an installation-local name during setup or later in integration options. Home Assistant also shows its detected function, such as a direct heating circuit, mixing circuit or domestic-hot-water tank.
 - Creates only type-appropriate, readable entities in a fresh IWR setup. Unmapped enum values, missing first-poll values and unrelated zone register families are omitted. A temporary read error may require reloading the integration to rediscover a value.
-- Adds read-only diagnostics and plain-language descriptions for reviewed parameters. An [optional dashboard card](docs/HA_PARAMETER_CARD.de.md) keeps descriptions visible; Home Assistant's standard entity list does not display them permanently.
-- Exposes a **small, reviewed set** of IWR `number`/`select` controls for room and hot-water setpoints, operating mode, time-program selection and DHW ECO/comfort. Most installer, protection and scheduling parameters remain read-only. **No live write test on the owner's heating system has been performed.**
+- Adds read-only diagnostics and explanations for all created IWR entities. An [optional dashboard card](docs/HA_PARAMETER_CARD.de.md) keeps explanations and write warnings visible; Home Assistant's standard entity list does not display them permanently.
+- Exposes a **small, reviewed set** of IWR `number`/`select` controls for room and hot-water setpoints, operating mode, time-program selection, DHW ECO/comfort, HP000 bivalence temperature, quiet-mode level and times, and documented night, flow, DHW timing/hysteresis and backup-stage limits. Most installer, protection and scheduling parameters remain read-only. **No live write test on the owner's heating system has been performed.**
 
-A successful Modbus read establishes readability, not that remote writing is safe. For model-specific documented ranges and unresolved limits, see [parameter ranges](docs/IWR_EHC04_PARAMETER_RANGES.de.md). The [zone and parameter overview](docs/ZONES_AND_PARAMETERS.md) explains the register coverage; [HA parameter card instructions](docs/HA_PARAMETER_CARD.de.md) explain the controls and descriptions.
+A successful Modbus read establishes readability, not that remote writing is safe. For model-specific documented ranges and unresolved limits, see [parameter ranges](docs/IWR_EHC04_PARAMETER_RANGES.de.md). The [write-release plan](docs/WRITE_RELEASE_PLAN.de.md) lists the exact missing evidence for remaining controls. The [zone and parameter overview](docs/ZONES_AND_PARAMETERS.md) explains the register coverage; [HA parameter card instructions](docs/HA_PARAMETER_CARD.de.md) explain the controls and descriptions.
 
 ## Installation and setup
 
-This fork uses the same Home Assistant integration domain, `broetje_heating`, as upstream. **Do not install upstream and this fork as separate live integrations for the same gateway.** The installation-focused version `0.4.18b1` is available on this repository's default `main` branch. HACS uses that branch unless a release is selected; later development-branch changes become available there only after they are merged.
+This fork uses the same Home Assistant integration domain, `broetje_heating`, as upstream. **Do not install upstream and this fork as separate live integrations for the same gateway.** HACS uses the default `main` branch unless a release is selected; development-branch changes become available there only after they are merged. The installed integration version is defined in its manifest.
 
 1. In HACS, add `https://github.com/danste/ha-broetje-extended` as a custom **Integration** repository and install it. Alternatively, copy the version-controlled `custom_components/broetje_heating` directory into your Home Assistant configuration.
 2. Restart Home Assistant and add **Brötje Heating Systems** under **Settings → Devices & services**.

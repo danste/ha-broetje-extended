@@ -26,6 +26,32 @@ fest eingebaut, weil dieselbe Integration andere IWR/GTW-08-Anlagen bedienen
 kann. Die Zuordnung und Grenzen der für dieses Modell belegten Parameter
 stehen in [IWR_EHC04_PARAMETER_RANGES.de.md](./IWR_EHC04_PARAMETER_RANGES.de.md).
 
+**Stand der Grenzwertprüfung:** Die modellgenaue BLW-Split-C-Anleitung
+bestätigt zusätzlich Bereiche für die TWW-Zusatzerzeuger-Verzögerungen
+(DP090/100: 0–120 min, DP110: 0–255 min), den TWW-Pumpennachlauf
+(DP213: 0–99 min), den Heizpumpennachlauf (PP015: 0–99 min) sowie
+Sommer-/Winter- und Frostschutzschwellen (AP073: 10–30,5 °C,
+AP075: 0–20 °C, AP080: −30–30,5 °C). Ihre HA-Registerzuordnung ist noch
+nicht verifiziert; eine HMI-Grenze allein ist keine geprüfte
+Modbus-Schreibfreigabe. Neue Videos vom 12. Dezember 2026 zeigen die
+Eingabegrenzen am konkreten Gerät: CIRCB-Vorlauf 7–95 °C, HP031
+0–600 min, HP054 1,0–5,0, HP062–064 je 1–250, HP065–067 je 0–100
+und HP068 50–150 %. Der CIRCB-Vorlauf ist nun auch in HA mit
+kreistypabhängiger Obergrenze schreibbar. Für HP031 fehlt die eindeutige
+GTW-08-Registerzuordnung; Hybridwerte bleiben wegen ungeklärter führender
+Registerbank und Schreibwirkung lesend. Bei HP068 widersprechen sich
+verwandte Modellanleitungen („Kesselwirkungsgrad im Hybridsystem“ versus
+„Nicht verwendet“); die modellgenaue Anleitung nennt ihn nicht in der
+Hybridstrategie-Tabelle. Daher bleibt HP068 in der Hybrid-Bank lesbar, aber
+nicht schreibbar; eine Regelwirkung ist nicht belegt. Die Leisemodus-Uhrzeiten zeigen
+zehnminütige HMI-Schritte und sind jetzt als Uhrzeit-Auswahl in HA schreibbar;
+auch die Leisemodus-Stufe HP058 ist als Auswahl verfügbar. Ein physischer
+Schreibtest an der laufenden Anlage wurde nicht durchgeführt.
+Die Heizkennlinien-Grafik zeigt nur aktuelle Werte und keine
+Eingabegrenzen für Steigung oder Fußpunkte.
+Der genaue Nachweis- und Freigabeweg für diese und weitere offene Werte steht
+in [WRITE_RELEASE_PLAN.de.md](./WRITE_RELEASE_PLAN.de.md).
+
 Die normale Home-Assistant-Entitätenkarte zeigt das Attribut `beschreibung`
 nicht dauerhaft. Diese Integration liefert deshalb die optionale Karte
 `broetje-parameter-card.js`. Sie zeigt Name, aktuellen Wert und Erklärung in
@@ -33,29 +59,21 @@ einer Zeile; „Einstellung öffnen“ öffnet für Zahlen und Auswahlen die nor
 HA-Bedienoberfläche. Ohne diese Dashboard-Karte bleiben die Erklärungen in den
 Entitätsdetails abrufbar, aber nicht ständig sichtbar.
 
-Nach Installation von Version 0.4.18b1 und HA-Neustart unter **Einstellungen →
+Nach Installation von Version 0.4.22b4 und HA-Neustart unter **Einstellungen →
 Dashboards → Ressourcen** die JavaScript-Ressource
-`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.18b1` als
+`/local/broetje_heatpump/broetje-parameter-card.js?v=0.4.22b4` als
 **JavaScript-Modul** ergänzen. Dann eine manuelle Dashboard-Karte anlegen:
 
 ```yaml
 type: custom:broetje-parameter-card
-title: Brötje – wichtigste Einstellungen
-entities:
-  - number.brotje_zone_1_zone_1_room_setpoint
-  - select.brotje_zone_1_zone_1_control_mode
-  - number.brotje_zone_2_zone_2_dhw_comfort_setpoint
-  - number.brotje_zone_2_zone_2_dhw_reduced_setpoint
-  - number.brotje_zone_2_zone_2_dhw_holiday_setpoint
-  - select.brotje_iwr_gtw_08_hybrid_dhw_mode
-  - number.brotje_zone_3_zone_3_room_setpoint
-  - select.brotje_zone_3_zone_3_control_mode
+title: Brötje – Parameter und Signale
 ```
 
-Die Kennungen stammen aus einem früheren HA-Snapshot und können bei manuellen
-Umbenennungen abweichen. Ohne `entities` zeigt die Karte alle geladenen
-Zahlen, Auswahlen und Sensoren mit einem `beschreibung`-Attribut. Für Werte ohne
-Beschreibung zeigt sie ausdrücklich „Keine Beschreibung hinterlegt“.
+Ohne `entities` zeigt die Karte automatisch alle geladenen Brötje-Zahlen,
+Auswahlen und Sensoren mit einem `beschreibung`-Attribut – also auch die neu
+hinzugefügten Bedienelemente. Wer nur eine Auswahl sehen möchte, kann später
+eine explizite `entities`-Liste ergänzen. Für Werte ohne Beschreibung zeigt
+die Karte ausdrücklich „Keine Beschreibung hinterlegt“.
 
 ## Schreibfreigabe dieses Entwicklungsstands
 
@@ -69,6 +87,23 @@ Nur folgende IWR-Register sind als Standard-Bedienelemente freigegeben:
 | TWW Komfort | 665 + 512 je Zone | Nur Warmwasserzone, 40–65 °C, 0,5 °C |
 | TWW Reduziert / Ferien | 666–667 + 512 je Zone | Nur Warmwasserzone, 10–60 °C, 0,5 °C |
 | TWW ECO / Komfort | 479 | Nur bei erkanntem Hybrid-Zusatzerzeuger, Werte 0/1 |
+| TWW Mindest-Heizzeit / Höchstdauer | 477 / 478 | 0–10 h bzw. 1–10 h; ganze Stunden |
+| Startverzögerung Zusatzstufe | 488 | 0 = Automatik oder 1–600 min |
+| Nacht-Sollwert Heizkreis | 655 + 512 je Zone | Nur Heizkreise, 5–30 °C; HA-Schritt 0,1 °C |
+| Maximaler Vorlauf Heizkreis A/B | 672 + 512 je Zone | Direkter Kreis 7–90 °C (HA-Schritt 0,1 °C); Mischerheizkreis 7–95 °C in ganzen Grad laut Display |
+| Warmwasser-Hysterese | 680 + 512 je Zone | Nur Warmwasserzone, 0–40 °C; HA-Schritt 0,1 °C |
+| Bivalenztemperatur HP000 | 487 | −10 bis +20 °C; HA-Schritt 0,1 °C |
+| Heizen / Warmwasser freigeben | 500 / 501 | Aus/Ein; WARNUNG: Abschalten unterbricht die jeweilige Versorgung |
+| Sommerbetrieb erzwingen | 389 | Aus/Ein; WARNUNG: Raumheizung wird unterdrückt |
+| Regelstrategie Heizkreis | 671 + 512 je Zone | Automatisch, Raum-, Außen- oder kombinierte Regelung; nur Heizkreise |
+| Leisemodus-Stufe und Uhrzeiten HP058/094/095 | 490–492 | Stufe Aus/1–5 und Uhrzeiten 00:00–23:50 in 10-Minuten-Schritten; WARNUNG, kein Live-Schreibtest |
+
+Alle in HA geladenen IWR-Sensoren, Binärsensoren und Bedienelemente besitzen
+ein Attribut `beschreibung`. Die Karte zeigt es dauerhaft direkt beim Wert.
+Jedes Bedienelement trägt eine sichtbare **WARNUNG**, die die Karte farblich
+hervorhebt. Wo eine technische Bedeutung nicht verifiziert ist, wird das
+ausdrücklich gesagt. Ein R/W-Vermerk in der Herstellerliste allein schaltet
+keinen weiteren Schreibregler frei.
 
 **Wichtige Einordnung:** Die Typenschilder ordnen die Anlage der
 [Brötje BLW Split 6–16 C](https://polo.broetje.de/pdf/not-7685648-08.pdf)
@@ -80,7 +115,8 @@ Gleiches gilt für die 0,5-°C-Schrittweite und den manuellen Raum-Sollwert
 5–30 °C. Die Parameterkarte kennzeichnet das dauerhaft. Die Enum-Werte der
 Betriebsarten und Zeitprogrammauswahl sind in der Registerliste beschrieben.
 
-Vor jedem Schreiben werden Zonentyp und aktueller Registerwert neu gelesen.
+Vor jedem Schreiben wird der aktuelle Registerwert neu gelesen; bei
+Zonenparametern zusätzlich der Zonentyp.
 Der Schreibwert wird auf Grenzen, Schrittweite, Datenbreite und exakte
 Skalierung geprüft. Nach dem Schreiben muss derselbe Rohwert zurückgelesen
 werden; sonst meldet HA einen Fehler. Zwischen Änderungen liegen mindestens
@@ -88,11 +124,20 @@ fünf Sekunden. Der Debug-Schreibdienst bleibt gesperrt. **Es wurde kein
 Schreibvorgang an der realen Heizung getestet.**
 
 Die Videos zeigen weitere am Display bedienbare Installateurparameter, unter
-anderem Heizkurve, maximale Vorlauftemperatur, Bivalenz, Hybridpreise,
+anderem Heizkurve, Hybridpreise,
 Pumpengrenzen, Sperreingänge, Legionellenschutz und Zeitprogramme. Diese sind
 derzeit nicht als HA-Schreibbefehle freigegeben: Für sie fehlen teils genaue
 HMI-Grenzen, Auswirkungen/Abhängigkeiten, eine geprüfte Bank-Zuordnung oder
 ein sicheres mehrteiliges Schreibverfahren. Lesbare Werte bleiben Sensoren.
+Die GTW-08-Herstellerliste identifiziert die bisher als „Sperrtemperatur des
+Zusatzerzeugers“ bezeichnete Adresse 487 als **HP000, Bivalenztemperatur**.
+Der HA-Zahlenregler erlaubt −10 bis +20 °C in 0,1-°C-Schritten; die
+Display-Schrittweite ist noch nicht verifiziert. Das unskalierte 16-Bit-Wort
+steht im Attribut `modbus_rohwert`, der Reglerwert ist mit 0,01 °C pro
+Rohschritt skaliert. Der aktuelle Buswert muss noch mit dem Display abgeglichen
+werden. Ein Live-Schreibtest wurde nicht durchgeführt.
+Der vorhandene „Steuerungsmodus“ einer Zone bietet nur Zeitprogramm,
+Manuell und Aus; er ist kein Ferienmodus.
 Zeitprogramme und Ferien-Zeitstempel sind nur lesend; leere Blöcke bleiben
 nicht verfügbar. Änderungen dieser Funktionen gehören in eine separat
 geprüfte Ausbaustufe, nicht in eine pauschale Registerfreigabe.

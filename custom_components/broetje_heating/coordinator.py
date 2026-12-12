@@ -38,6 +38,7 @@ from .iwr_write_policy import (
     is_permitted_control,
     permitted_zone_types,
     validate_value,
+    validate_zone_value,
     zone_number,
 )
 from .zone_display import (
@@ -97,6 +98,8 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # Sub-devices active for this installation; populated during _async_setup
         self.active_sub_devices: set[str] = set()
         self.startup_hidden_entities: set[str] = set()
+        # Preserve the unscaled HP000 register word for display comparison.
+        self.raw_register_words: dict[str, int] = {}
 
     def simplify_iwr_entities(self) -> None:
         """Keep only relevant, readable entities in a fresh IWR setup.
@@ -126,6 +129,9 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if not should_expose_iwr_entity(
                     key, zone_type, raw_value, enabled_by_default,
                     enum_valid=enum_valid,
+                ) or (
+                    (platform is self.numbers or platform is self.selects)
+                    and not self.is_control_available(config["register"])
                 ):
                     del platform[key]
                     self.startup_hidden_entities.add(key)
@@ -399,7 +405,18 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return zone_type is not None and int(zone_type) in permitted_zone_types(
                 register_key
             )
-        return (
+        return register_key in {
+            "backup_block_outdoor_temperature",
+            "dhw_minimum_heating_time",
+            "dhw_maximum_production_time",
+            "backup_stage_start_delay",
+            "ch_enabled",
+            "dhw_enabled",
+            "force_summer_mode",
+            "quiet_mode_level",
+            "quiet_start_time",
+            "quiet_end_time",
+        } or (
             register_key == "dhw_eco_comfort_mode"
             and SUBDEV_HYBRID in self.active_sub_devices
         )
@@ -490,6 +507,7 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def _async_update_data(self) -> dict[str, Any]:
         """Fetch data from the Modbus device."""
         data: dict[str, Any] = {}
+        self.raw_register_words = {}
 
         # Get only the registers needed by enabled entities
         needed_registers = self._get_needed_registers()
@@ -533,6 +551,8 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                             reg_values = result[offset : offset + reg_count]
 
                             if len(reg_values) == reg_count:
+                                if reg["key"] == "backup_block_outdoor_temperature":
+                                    self.raw_register_words[reg["key"]] = reg_values[0]
                                 data[reg["key"]] = self._process_register_value(
                                     reg_values, reg["config"]
                                 )
@@ -683,6 +703,10 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     raise HomeAssistantError(
                         "Bedienelement passt nicht zum aktiven Heizkreis"
                     )
+                try:
+                    validate_zone_value(register_key, value, config, zone_words[0])
+                except ValueError as err:
+                    raise HomeAssistantError(str(err)) from err
                 if register_key.endswith(
                     (
                         "dhw_comfort_setpoint",
@@ -703,7 +727,21 @@ class BroetjeModbusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         raise HomeAssistantError(
                             "Sollwert überschreitet die aktuelle Warmwasser-Obergrenze"
                         )
-            elif SUBDEV_HYBRID not in self.active_sub_devices:
+            elif (
+                register_key not in {
+                    "backup_block_outdoor_temperature",
+                    "dhw_minimum_heating_time",
+                    "dhw_maximum_production_time",
+                    "backup_stage_start_delay",
+                    "ch_enabled",
+                    "dhw_enabled",
+                    "force_summer_mode",
+                    "quiet_mode_level",
+                    "quiet_start_time",
+                    "quiet_end_time",
+                }
+                and SUBDEV_HYBRID not in self.active_sub_devices
+            ):
                 raise HomeAssistantError("Hybrid-Baugruppe ist nicht aktiv")
 
             current = await self._read_registers(address, 1, REG_HOLDING)

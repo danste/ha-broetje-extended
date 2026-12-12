@@ -15,7 +15,7 @@ import struct
 import sys
 import time
 import types
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from source_catalog import load_xlsx_catalog
@@ -44,10 +44,11 @@ def load_catalog(zones: list[int]) -> list[dict]:
     from broetje_probe.devices.iwr import get_iwr_device_config
 
     config = get_iwr_device_config(zones=zones)
-    descriptions = {
-        sensor["register"]: sensor.get("description_en", "")
-        for sensor in config["sensors"].values()
-    }
+    descriptions = {}
+    for platform in ("sensors", "binary_sensors", "numbers", "selects"):
+        for entity in config[platform].values():
+            if description := entity.get("description_en"):
+                descriptions.setdefault(entity["register"], description)
     platforms = {key: set() for key in config["register_map"]}
     for platform in ("sensors", "binary_sensors", "numbers", "selects"):
         for definition in config[platform].values():
@@ -238,7 +239,7 @@ def main() -> int:
         return 2
     # Deliberately omit host, port and unit ID from the report; raw values may
     # still contain installation-specific information and must remain private.
-    report = {"timestamp_utc": datetime.now(timezone.utc).isoformat(), "zones": sorted(set(args.zones)), "planned": len(catalog), "completed": len(results), "results": results}
+    report = {"timestamp_utc": datetime.now(UTC).isoformat(), "zones": sorted(set(args.zones)), "planned": len(catalog), "completed": len(results), "results": results}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf-8") as handle:
         json.dump(report, handle, indent=2)
